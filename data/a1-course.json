@@ -1,0 +1,635 @@
+{
+  "meta": {
+    "title": "MARUGOTO+ A1 — Rio Edition",
+    "subtitle": "Online Japanese Lesson Studio (Starter A1 · Topic 1–9 / All 18 Lessons)",
+    "edition": "Rio Edition",
+    "version": "1.0.0",
+    "lastUpdated": "2026-12-13",
+    "ratioGuide": {
+      "studentTarget": 60,
+      "teacherTarget": 40,
+      "tips": [
+        "講師の説明は15秒以内にとどめ、すぐに生徒へ発話ターンを渡す",
+        "沈黙しても3〜5秒は待ってからヒント（最初の1拍・キーワード）を出す",
+        "Practice（シャドーイング/ロールプレイ）→ Challenge（5秒POV即答）の順で発話量を確保"
+      ]
+    },
+    "correctionPhrases": [
+      {
+        "id": "recast",
+        "label": "自然な言い直し（リキャスト）",
+        "ja": "いいですね！自然な日本語だと「＿＿＿」と言います。もういちど言ってみましょう。",
+        "en": "Great! In natural Japanese we say '___'. Let's try saying it once more."
+      },
+      {
+        "id": "pitch_mora",
+        "label": "拍・ピッチの微調整",
+        "ja": "ばっちり伝わりました！リズムを少しだけ整えて「＿＿＿」と区切って言ってみましょう。",
+        "en": "That came across clearly! Let's adjust the rhythm slightly and try '___'."
+      },
+      {
+        "id": "praise_extend",
+        "label": "褒めて1ステップ拡張",
+        "ja": "ナイスです！今の文に「＿＿＿」を足して、もうすこし詳しく言ってみましょう。",
+        "en": "Nice! Let's add '___' to that sentence to make it a bit more detailed."
+      }
+    ]
+  },
+  "introTabs": {
+    "sov": {
+      "titleJa": "語順（SOV）",
+      "titleEn": "Word Order (SOV)",
+      "summaryJa": "日本語は「主語（S）＋目的語（O）＋動詞（V）」の順。動詞がいちばん最後に来ます。助詞（は・を・で・に）が言葉の役割を決めるので、語順の自由度も高いのが特徴です。",
+      "examples": [
+        {"en": "I drink coffee.", "enParts": ["I (S)", "drink (V)", "coffee (O)"], "jaParts": ["わたし は (S)", "コーヒー を (O)", "のみます (V)"], "romaji": "Watashi wa koohii o nomimasu."},
+        {"en": "I eat sushi at a restaurant.", "enParts": ["I (S)", "eat (V)", "sushi (O)", "at a restaurant"], "jaParts": ["わたし は (S)", "レストラン で", "すし を (O)", "たべます (V)"], "romaji": "Watashi wa resutoran de sushi o tabemasu."},
+        {"en": "I go to Kyoto on Sunday.", "enParts": ["I (S)", "go (V)", "to Kyoto", "on Sunday"], "jaParts": ["にちようび に", "きょうと へ", "いきます (V)"], "romaji": "Nichiyoubi ni Kyouto e ikimasu."}
+      ]
+    },
+    "homophones": {
+      "titleJa": "かみ同音異義語",
+      "titleEn": "Homophones & Pitch",
+      "summaryJa": "同じ「かみ」でも、音の高さ（ピッチ）と漢字で意味が変わります。日本語では文脈＋ピッチ高低で聞き分けます。",
+      "groups": [
+        {
+          "reading": "かみ (kami)",
+          "items": [
+            {"kanji": "紙", "en": "Paper", "pitch": "L-H (尾高)", "pattern": [0, 1, 0], "example": "かみ が あります（紙がある）"},
+            {"kanji": "髪", "en": "Hair", "pitch": "L-H (尾高)", "pattern": [0, 1, 0], "example": "かみ が ながい（髪が長い）"},
+            {"kanji": "神", "en": "God / Deity", "pitch": "H-L (頭高)", "pattern": [1, 0, 0], "example": "かみ さま（神様）"}
+          ]
+        },
+        {
+          "reading": "あめ (ame)",
+          "items": [
+            {"kanji": "雨", "en": "Rain", "pitch": "H-L (頭高)", "pattern": [1, 0, 0], "example": "あめ が ふります"},
+            {"kanji": "飴", "en": "Candy", "pitch": "L-H (平板)", "pattern": [0, 1, 1], "example": "あめ を たべます"}
+          ]
+        },
+        {
+          "reading": "はし (hashi)",
+          "items": [
+            {"kanji": "箸", "en": "Chopsticks", "pitch": "H-L (頭高)", "pattern": [1, 0, 0], "example": "はし で たべます"},
+            {"kanji": "橋", "en": "Bridge", "pitch": "L-H (尾高)", "pattern": [0, 1, 0], "example": "はし を わたります"},
+            {"kanji": "端", "en": "Edge", "pitch": "L-H (平板)", "pattern": [0, 1, 1], "example": "はし に すわります"}
+          ]
+        }
+      ]
+    },
+    "mora": {
+      "titleJa": "拍（モーラ）",
+      "titleEn": "Mora Rhythm",
+      "summaryJa": "日本語のリズムは「拍（モーラ）」で等間隔に刻みます。長音（ー・あ）、促音（っ）、撥音（ん）もすべて独立した1拍として数えます。",
+      "pairs": [
+        {"a": {"word": "おばさん", "moras": ["お", "ば", "さ", "ん"], "en": "Aunt (4拍)"}, "b": {"word": "おばあさん", "moras": ["お", "ば", "あ", "さ", "ん"], "en": "Grandmother (5拍)"}},
+        {"a": {"word": "きて", "moras": ["き", "て"], "en": "Come (2拍)"}, "b": {"word": "きって", "moras": ["き", "っ", "て"], "en": "Stamp (3拍)"}},
+        {"a": {"word": "ビル", "moras": ["ビ", "ル"], "en": "Building (2拍)"}, "b": {"word": "ビール", "moras": ["ビ", "ー", "ル"], "en": "Beer (3拍)"}},
+        {"a": {"word": "かんぱい", "moras": ["か", "ん", "ぱ", "い"], "en": "Cheers! (4拍)"}, "b": {"word": "とうきょう", "moras": ["と", "う", "きょ", "う"], "en": "Tokyo (4拍)"}}
+      ]
+    },
+    "pitch": {
+      "titleJa": "ピッチ高低SVG",
+      "titleEn": "Pitch Accent Patterns",
+      "summaryJa": "標準語（東京式）のピッチアクセントは「1拍目と2拍目の高さが必ず違う」「下がり目は1語に最大1回」という2大ルールで決まります。",
+      "patterns": [
+        {"type": "平板型 (Heiban)", "desc": "低く始まり、2拍目で上がってそのまま平坦（助詞も高い）", "word": "さくら", "particle": "が", "moras": ["さ", "く", "ら", "が"], "levels": [0, 1, 1, 1], "en": "Cherry blossom"},
+        {"type": "頭高型 (Atamadaka)", "desc": "1拍目だけ高く、2拍目から下がる", "word": "いのち", "particle": "が", "moras": ["い", "の", "ち", "が"], "levels": [1, 0, 0, 0], "en": "Life"},
+        {"type": "中高型 (Nakadaka)", "desc": "2拍目で上がり、語の途中で下がる", "word": "たまご", "particle": "が", "moras": ["た", "ま", "ご", "が"], "levels": [0, 1, 0, 0], "en": "Egg"},
+        {"type": "尾高型 (Odaka)", "desc": "語尾まで高く、次の助詞で下がる", "word": "おとこ", "particle": "が", "moras": ["お", "と", "こ", "が"], "levels": [0, 1, 1, 0], "en": "Man"}
+      ]
+    },
+    "scripts": {
+      "titleJa": "3つの文字",
+      "titleEn": "Three Writing Systems",
+      "summaryJa": "日本語は「ひらがな」「カタカナ」「漢字」の3種類を組み合わせて書きます。それぞれの役割を知ると一気に読みやすくなります。",
+      "cards": [
+        {"name": "ひらがな (Hiragana)", "role": "文法・助詞・基本の日本語", "sample": "わたし は すし を たべます。", "color": "#e11d48"},
+        {"name": "カタカナ (Katakana)", "role": "外来語・カフェメニュー・音", "sample": "コーヒー と ケーキ を ください。", "color": "#0284c7"},
+        {"name": "漢字 (Kanji)", "role": "意味の核（名詞・動詞の語幹）", "sample": "私 は 日本語 を 勉強 します。", "color": "#059669"}
+      ]
+    }
+  },
+  "hiragana": [
+    {"row": "あ行", "chars": [["あ","a"],["い","i"],["う","u"],["え","e"],["お","o"]]},
+    {"row": "か行", "chars": [["か","ka"],["き","ki"],["く","ku"],["け","ke"],["こ","ko"]]},
+    {"row": "さ行", "chars": [["さ","sa"],["し","shi"],["す","su"],["せ","se"],["そ","so"]]},
+    {"row": "た行", "chars": [["た","ta"],["ち","chi"],["つ","tsu"],["て","te"],["と","to"]]},
+    {"row": "な行", "chars": [["な","na"],["に","ni"],["ぬ","nu"],["ね","ne"],["の","no"]]},
+    {"row": "は行", "chars": [["は","ha"],["ひ","hi"],["ふ","fu"],["へ","he"],["ほ","ho"]]},
+    {"row": "ま行", "chars": [["ま","ma"],["み","mi"],["む","mu"],["め","me"],["も","mo"]]},
+    {"row": "や行", "chars": [["や","ya"],["",""],["ゆ","yu"],["",""],["よ","yo"]]},
+    {"row": "ら行", "chars": [["ら","ra"],["り","ri"],["る","ru"],["れ","re"],["ろ","ro"]]},
+    {"row": "わ行", "chars": [["わ","wa"],["",""],["を","o/wo"],["",""],["ん","n"]]},
+    {"row": "濁音・半濁音", "chars": [["が","ga"],["ざ","za"],["だ","da"],["ば","ba"],["ぱ","pa"]]}
+  ],
+  "katakana": [
+    {"row": "ア行", "chars": [["ア","a"],["イ","i"],["ウ","u"],["エ","e"],["オ","o"]]},
+    {"row": "カ行", "chars": [["カ","ka"],["キ","ki"],["ク","ku"],["ケ","ke"],["コ","ko"]]},
+    {"row": "サ行", "chars": [["サ","sa"],["シ","shi"],["ス","su"],["セ","se"],["ソ","so"]]},
+    {"row": "タ行", "chars": [["タ","ta"],["チ","chi"],["ツ","tsu"],["テ","te"],["ト","to"]]},
+    {"row": "ナ行", "chars": [["ナ","na"],["ニ","ni"],["ヌ","nu"],["ネ","ne"],["ノ","no"]]},
+    {"row": "ハ行", "chars": [["ハ","ha"],["ヒ","hi"],["フ","fu"],["ヘ","he"],["ホ","ho"]]},
+    {"row": "マ行", "chars": [["マ","ma"],["ミ","mi"],["ム","mu"],["メ","me"],["モ","mo"]]},
+    {"row": "ヤ行", "chars": [["ヤ","ya"],["",""],["ユ","yu"],["",""],["ヨ","yo"]]},
+    {"row": "ラ行", "chars": [["ラ","ra"],["リ","ri"],["ル","ru"],["レ","re"],["ロ","ro"]]},
+    {"row": "ワ行", "chars": [["ワ","wa"],["",""],["ヲ","o/wo"],["",""],["ン","n"]]},
+    {"row": "カフェ頻出", "chars": [["コ","ko"],["ー","—"],["ヒ","hi"],["ケ","ke"],["キ","ki"]]}
+  ],
+  "lessons": [
+    {
+      "id": "L1", "topicNumber": 1, "topicJa": "にほんご", "topicEn": "Japanese",
+      "titleJa": "こんにちは", "titleKanji": "こんにちは", "titleRomaji": "Konnichiwa", "titleEn": "Hello",
+      "canDo": {"ja": "時間帯に合わせてあいさつし、お礼や別れの言葉が言える", "en": "Exchange greetings according to the time of day, thank someone, and say goodbye."},
+      "videoSlot": {"enabled": false, "url": "", "title": "L1 Greeting Video Slot", "notes": "必要に応じて動画URLを設定できます"},
+      "dialogues": [
+        {"speaker": "A", "roleJa": "りょうた", "roleEn": "Ryota", "kana": "こんにちは！", "kanji": "こんにちは！", "romaji": "Konnichiwa!", "en": "Hello!"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "こんにちは。おげんきですか。", "kanji": "こんにちは。お元気ですか。", "romaji": "Konnichiwa. Ogenki desu ka?", "en": "Hello. How are you?"},
+        {"speaker": "A", "roleJa": "りょうた", "roleEn": "Ryota", "kana": "はい、げんきです。ありがとうございます。", "kanji": "はい、元気です。ありがとうございます。", "romaji": "Hai, genki desu. Arigatou gozaimasu.", "en": "Yes, I'm fine. Thank you."},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "じゃあ、またね！", "kanji": "じゃあ、またね！", "romaji": "Jaa, mata ne!", "en": "Well then, see you!"}
+      ],
+      "challenge": {
+        "sceneTitle": "レッスン開始のあいさつ (POV)", "countdownSec": 5,
+        "turns": [
+          {"npcJa": "おはようございます！おげんきですか。", "npcKanji": "おはようございます！お元気ですか。", "npcRomaji": "Ohayou gozaimasu! Ogenki desu ka?", "npcEn": "Good morning! How are you?", "hintJa": "はい、げんきです…", "modelJa": "おはようございます！はい、げんきです。", "modelRomaji": "Ohayou gozaimasu! Hai, genki desu."},
+          {"npcJa": "きょうも よろしくおねがいします。", "npcKanji": "今日も よろしくお願いします。", "npcRomaji": "Kyou mo yoroshiku onegaishimasu.", "npcEn": "Looking forward to today's lesson too.", "hintJa": "こちらこそ…", "modelJa": "こちらこそ、よろしくおねがいします。", "modelRomaji": "Kochira koso, yoroshiku onegaishimasu."}
+        ]
+      },
+      "grammar": [{"pattern": "おはようございます / こんにちは / こんばんは", "meaningEn": "Good morning / Hello / Good evening", "explanationJa": "時間帯によって使い分ける基本のあいさつです。", "examples": [{"kana": "おはようございます。", "kanji": "おはようございます。", "romaji": "Ohayou gozaimasu.", "en": "Good morning."}]}],
+      "vocabulary": [
+        {"id": "v1_1", "kana": "おはようございます", "kanji": "おはようございます", "romaji": "ohayou gozaimasu", "en": "Good morning"},
+        {"id": "v1_2", "kana": "こんにちは", "kanji": "こんにちは", "romaji": "konnichiwa", "en": "Hello"},
+        {"id": "v1_3", "kana": "ありがとうございます", "kanji": "ありがとうございます", "romaji": "arigatou gozaimasu", "en": "Thank you"},
+        {"id": "v1_4", "kana": "すみません", "kanji": "すみません", "romaji": "sumimasen", "en": "Excuse me / Sorry"}
+      ],
+      "culture": {"titleJa": "おじぎ（お辞儀）", "titleEn": "Bowing in Japan", "summaryJa": "握手よりもお辞儀が一般的です。軽い会釈（15度）から丁寧なお辞儀（30度）まで場面で使い分けます。", "tips": ["オンラインでも軽くうなずくと自然な印象になります"]},
+      "kanji": [{"char": "日", "reading": "にち / ひ", "meaningEn": "day / sun", "words": ["にほん (日本)", "きょう (今日)"]}]
+    },
+    {
+      "id": "L2", "topicNumber": 1, "topicJa": "にほんご", "topicEn": "Japanese",
+      "titleJa": "もういちど おねがいします", "titleKanji": "もう一度 お願いします", "titleRomaji": "Mou ichido onegaishimasu", "titleEn": "Would you say that again?",
+      "canDo": {"ja": "聞き取れなかったときに聞き返したり、日本語で何と言うか尋ねられる", "en": "Ask someone to repeat or speak slowly, and ask how to say a word in Japanese."},
+      "videoSlot": {"enabled": false, "url": "", "title": "L2 Classroom Expressions", "notes": ""},
+      "dialogues": [
+        {"speaker": "A", "roleJa": "せんせい", "roleEn": "Teacher", "kana": "これは にほんごで 「えんぴつ」 です。", "kanji": "これは 日本語で 「鉛筆」 です。", "romaji": "Kore wa Nihongo de 'enpitsu' desu.", "en": "This is 'enpitsu' in Japanese."},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "すみません、もういちど おねがいします。", "kanji": "すみません、もう一度 お願いします。", "romaji": "Sumimasen, mou ichido onegaishimasu.", "en": "Excuse me, once more please."},
+        {"speaker": "A", "roleJa": "せんせい", "roleEn": "Teacher", "kana": "えんぴつ です。", "kanji": "鉛筆 です。", "romaji": "Enpitsu desu.", "en": "It's enpitsu."},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "わかりました。ありがとうございます。", "kanji": "わかりました。ありがとうございます。", "romaji": "Wakarimashita. Arigatou gozaimasu.", "en": "I understand. Thank you."}
+      ],
+      "challenge": {
+        "sceneTitle": "聞き返しチャレンジ (POV)", "countdownSec": 5,
+        "turns": [
+          {"npcJa": "つぎは さんじゅうごページを あけてください。", "npcKanji": "次は 35ページを 開けてください。", "npcRomaji": "Tsugi wa sanjuugo-peeji o akete kudasai.", "npcEn": "Please open to page 35.", "hintJa": "もう少しゆっくり…", "modelJa": "すみません、もうすこし ゆっくり おねがいします。", "modelRomaji": "Sumimasen, mou sukoshi yukkuri onegaishimasu."}
+        ]
+      },
+      "grammar": [{"pattern": "もういちど / もうすこし ゆっくり おねがいします", "meaningEn": "Once more / A little more slowly, please", "explanationJa": "レッスン中に最も役立つサバイバル表現です。", "examples": [{"kana": "もうすこし ゆっくり おねがいします。", "kanji": "もう少し ゆっくり お願いします。", "romaji": "Mou sukoshi yukkuri onegaishimasu.", "en": "A little more slowly, please."}]}],
+      "vocabulary": [
+        {"id": "v2_1", "kana": "もういちど", "kanji": "もう一度", "romaji": "mou ichido", "en": "once more"},
+        {"id": "v2_2", "kana": "ゆっくり", "kanji": "ゆっくり", "romaji": "yukkuri", "en": "slowly"},
+        {"id": "v2_3", "kana": "わかりました", "kanji": "わかりました", "romaji": "wakarimashita", "en": "I understood"},
+        {"id": "v2_4", "kana": "にほんご", "kanji": "日本語", "romaji": "Nihongo", "en": "Japanese language"}
+      ],
+      "culture": {"titleJa": "あいづち（相槌）", "titleEn": "Backchanneling (Aizuchi)", "summaryJa": "聞いている間に「はい」「そうですね」「なるほど」と短く反応すると会話がスムーズになります。", "tips": ["分からなくても黙らず「もういちど」と言うのが一番効果的です"]},
+      "kanji": [{"char": "本", "reading": "ほん / ぼん", "meaningEn": "book / origin", "words": ["ほん (本)", "にほんご (日本語)"]}]
+    },
+    {
+      "id": "L3", "topicNumber": 2, "topicJa": "わたし", "topicEn": "Myself",
+      "titleJa": "どうぞ よろしく", "titleKanji": "どうぞ よろしく", "titleRomaji": "Douzo yoroshiku", "titleEn": "Nice to meet you",
+      "canDo": {"ja": "名前・出身・仕事など簡単な自己紹介ができる", "en": "Give a simple self-introduction including your name, country, and occupation."},
+      "videoSlot": {"enabled": false, "url": "", "title": "L3 Self-Introduction", "notes": ""},
+      "dialogues": [
+        {"speaker": "A", "roleJa": "リオ", "roleEn": "Rio", "kana": "はじめまして。リオです。", "kanji": "はじめまして。リオです。", "romaji": "Hajimemashite. Rio desu.", "en": "Nice to meet you. I'm Rio."},
+        {"speaker": "B", "roleJa": "たなか", "roleEn": "Tanaka", "kana": "たなかです。おくには どちらですか。", "kanji": "田中です。お国は どちらですか。", "romaji": "Tanaka desu. Okuni wa dochira desu ka?", "en": "I'm Tanaka. Where are you from?"},
+        {"speaker": "A", "roleJa": "リオ", "roleEn": "Rio", "kana": "エンジニアです。どうぞ よろしく おねがいします。", "kanji": "エンジニアです。どうぞ よろしく お願いします。", "romaji": "Enjinia desu. Douzo yoroshiku onegaishimasu.", "en": "I'm an engineer. Pleased to meet you."},
+        {"speaker": "B", "roleJa": "たなか", "roleEn": "Tanaka", "kana": "こちらこそ、よろしく おねがいします。", "kanji": "こちらこそ、よろしく お願いします。", "romaji": "Kochira koso, yoroshiku onegaishimasu.", "en": "Pleased to meet you too."}
+      ],
+      "challenge": {
+        "sceneTitle": "初対面の自己紹介 (POV)", "countdownSec": 5,
+        "turns": [
+          {"npcJa": "はじめまして！おなまえは なんですか。", "npcKanji": "はじめまして！お名前は 何ですか。", "npcRomaji": "Hajimemashite! Onamae wa nan desu ka?", "npcEn": "Nice to meet you! What is your name?", "hintJa": "はじめまして。〇〇です。", "modelJa": "はじめまして。リオです。どうぞよろしく。", "modelRomaji": "Hajimemashite. Rio desu. Douzo yoroshiku."},
+          {"npcJa": "おしごとは なんですか。", "npcKanji": "お仕事は 何ですか。", "npcRomaji": "Oshigoto wa nan desu ka?", "npcEn": "What is your job?", "hintJa": "〇〇です。", "modelJa": "かいしゃいんです。", "modelRomaji": "Kaishain desu."}
+        ]
+      },
+      "grammar": [{"pattern": "N1 は N2 です / じゃありません", "meaningEn": "N1 is / is not N2", "explanationJa": "主語を「は」で提示し、文末に「です」を置きます。", "examples": [{"kana": "わたしは リオ です。", "kanji": "私は リオ です。", "romaji": "Watashi wa Rio desu.", "en": "I am Rio."}]}],
+      "vocabulary": [
+        {"id": "v3_1", "kana": "はじめまして", "kanji": "はじめまして", "romaji": "hajimemashite", "en": "Nice to meet you (first time)"},
+        {"id": "v3_2", "kana": "しごと", "kanji": "仕事", "romaji": "shigoto", "en": "job / work"},
+        {"id": "v3_3", "kana": "かいしゃいん", "kanji": "会社員", "romaji": "kaishain", "en": "office worker"},
+        {"id": "v3_4", "kana": "がくせい", "kanji": "学生", "romaji": "gakusei", "en": "student"}
+      ],
+      "culture": {"titleJa": "名刺交換（めいしこうかん）", "titleEn": "Exchanging Business Cards", "summaryJa": "両手で受け取り、相手の名前を読み上げてテーブルの上に丁寧に置きます。", "tips": ["「さん」は自分の名前には付けません"]},
+      "kanji": [{"char": "人", "reading": "じん / ひと", "meaningEn": "person", "words": ["にほんじん (日本人)", "ひと (人)"]}]
+    },
+    {
+      "id": "L4", "topicNumber": 2, "topicJa": "わたし", "topicEn": "Myself",
+      "titleJa": "かぞくは さんにんです", "titleKanji": "家族は 三人です", "titleRomaji": "Kazoku wa sannin desu", "titleEn": "There are three people in my family",
+      "canDo": {"ja": "家族の人数や住んでいる場所について簡単に話せる", "en": "Talk briefly about your family members and where they live."},
+      "videoSlot": {"enabled": false, "url": "", "title": "L4 Family", "notes": ""},
+      "dialogues": [
+        {"speaker": "A", "roleJa": "ともだち", "roleEn": "Friend", "kana": "かぞくは なんにんですか。", "kanji": "家族は 何人ですか。", "romaji": "Kazoku wa nannin desu ka?", "en": "How many people are in your family?"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "さんにんです。ちちと ははと わたしです。", "kanji": "三人です。父と 母と 私です。", "romaji": "Sannin desu. Chichi to haha to watashi desu.", "en": "Three people. My father, my mother, and me."},
+        {"speaker": "A", "roleJa": "ともだち", "roleEn": "Friend", "kana": "ごかぞくは どこに すんでいますか。", "kanji": "ご家族は どこに 住んでいますか。", "romaji": "Gokazoku wa doko ni sunde imasu ka?", "en": "Where does your family live?"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "とうきょうに すんでいます。", "kanji": "東京に 住んでいます。", "romaji": "Toukyou ni sunde imasu.", "en": "They live in Tokyo."}
+      ],
+      "challenge": {
+        "sceneTitle": "家族について紹介する (POV)", "countdownSec": 5,
+        "turns": [
+          {"npcJa": "ごかぞくは なんにんですか。", "npcKanji": "ご家族は 何人ですか。", "npcRomaji": "Gokazoku wa nannin desu ka?", "npcEn": "How many people are in your family?", "hintJa": "〇にんです。", "modelJa": "よにんです。ちちと ははと あにと わたしです。", "modelRomaji": "Yonin desu. Chichi to haha to ani to watashi desu."}
+        ]
+      },
+      "grammar": [{"pattern": "［場所］に すんでいます", "meaningEn": "live in [place]", "explanationJa": "居住地を表すときは「に すんでいます」を使います。", "examples": [{"kana": "おおさかに すんでいます。", "kanji": "大阪に 住んでいます。", "romaji": "Oosaka ni sunde imasu.", "en": "I live in Osaka."}]}],
+      "vocabulary": [
+        {"id": "v4_1", "kana": "かぞく", "kanji": "家族", "romaji": "kazoku", "en": "family"},
+        {"id": "v4_2", "kana": "ちち / はは", "kanji": "父 / 母", "romaji": "chichi / haha", "en": "my father / my mother"},
+        {"id": "v4_3", "kana": "すんでいます", "kanji": "住んでいます", "romaji": "sunde imasu", "en": "live / residing"},
+        {"id": "v4_4", "kana": "ひとり / ふたり / さんにん", "kanji": "一人 / 二人 / 三人", "romaji": "hitori / futari / sannin", "en": "1 / 2 / 3 people"}
+      ],
+      "culture": {"titleJa": "自分の家族と相手の家族", "titleEn": "Uchi vs Soto Family Terms", "summaryJa": "自分の父は「ちち」、相手の父は「おとうさん」と呼び分けます。", "tips": ["1人(ひとり)・2人(ふたり)だけ特別な数え方になります"]},
+      "kanji": [{"char": "父", "reading": "ちち / ふ", "meaningEn": "father", "words": ["ちち (父)", "おとうさん (お父さん)"]}, {"char": "母", "reading": "はは / ぼ", "meaningEn": "mother", "words": ["はは (母)", "おかあさん (お母さん)"]}]
+    },
+    {
+      "id": "L5", "topicNumber": 3, "topicJa": "たべもの", "topicEn": "Food",
+      "titleJa": "なにが すきですか", "titleKanji": "何が 好きですか", "titleRomaji": "Nani ga suki desu ka", "titleEn": "What kind of food do you like?",
+      "canDo": {"ja": "好きな食べ物や飲み物、ふだんの朝ごはんについて話せる", "en": "Talk about your favorite foods, drinks, and what you usually have for breakfast."},
+      "videoSlot": {"enabled": false, "url": "", "title": "L5 Favorite Food", "notes": ""},
+      "dialogues": [
+        {"speaker": "A", "roleJa": "りょうた", "roleEn": "Ryota", "kana": "リオさんは どんな たべものが すきですか。", "kanji": "リオさんは どんな 食べ物が 好きですか。", "romaji": "Rio-san wa donna tabemono ga suki desu ka?", "en": "What kind of food do you like, Rio?"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "ラーメンが すきです。でも、からい たべものは あまり すきじゃないです。", "kanji": "ラーメンが 好きです。でも、辛い 食べ物は あまり 好きじゃないです。", "romaji": "Raamen ga suki desu. Demo, karai tabemono wa amari suki ja nai desu.", "en": "I like ramen. However, I don't really like spicy food."},
+        {"speaker": "A", "roleJa": "りょうた", "roleEn": "Ryota", "kana": "あさごはんは いつも なにを たべますか。", "kanji": "朝ごはんは いつも 何を 食べますか。", "romaji": "Asagohan wa itsumo nani o tabemasu ka?", "en": "What do you usually eat for breakfast?"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "パンと コーヒーを のみます。", "kanji": "パンと コーヒーを 飲みます。", "romaji": "Pan to koohii o nomimasu.", "en": "I have bread and coffee."}
+      ],
+      "challenge": {
+        "sceneTitle": "好きな食べ物を伝える (POV)", "countdownSec": 5,
+        "turns": [
+          {"npcJa": "にほんりょうりで なにが いちばん すきですか。", "npcKanji": "日本料理で 何が 一番 好きですか。", "npcRomaji": "Nihon-ryouri de nani ga ichiban suki desu ka?", "npcEn": "What is your favorite Japanese food?", "hintJa": "〇〇が すきです。", "modelJa": "すしが いちばん すきです。", "modelRomaji": "Sushi ga ichiban suki desu."}
+        ]
+      },
+      "grammar": [{"pattern": "N が すきです / あまり すきじゃないです", "meaningEn": "like N / don't like N very much", "explanationJa": "「すき」の対象には助詞「が」を使います。", "examples": [{"kana": "さかなが すきです。", "kanji": "魚が 好きです。", "romaji": "Sakana ga suki desu.", "en": "I like fish."}]}],
+      "vocabulary": [
+        {"id": "v5_1", "kana": "たべもの", "kanji": "食べ物", "romaji": "tabemono", "en": "food"},
+        {"id": "v5_2", "kana": "すき", "kanji": "好き", "romaji": "suki", "en": "like / favorite"},
+        {"id": "v5_3", "kana": "あさごはん", "kanji": "朝ごはん", "romaji": "asagohan", "en": "breakfast"},
+        {"id": "v5_4", "kana": "コーヒー", "kanji": "コーヒー", "romaji": "koohii", "en": "coffee"}
+      ],
+      "culture": {"titleJa": "日本の朝ごはん", "titleEn": "Japanese Breakfast", "summaryJa": "ごはん・みそ汁・焼き魚の「和食」派と、トースト・コーヒーの「洋食」派に分かれます。", "tips": ["食べる前は「いただきます」、食後は「ごちそうさまでした」と言います"]},
+      "kanji": [{"char": "食", "reading": "た(べる) / しょく", "meaningEn": "eat / food", "words": ["たべます (食べます)", "わしょく (和食)"]}, {"char": "飲", "reading": "の(む)", "meaningEn": "drink", "words": ["のみます (飲みます)", "のみもの (飲み物)"]}]
+    },
+    {
+      "id": "L6", "topicNumber": 3, "topicJa": "たべもの", "topicEn": "Food",
+      "titleJa": "どこで たべますか（カフェ注文）", "titleKanji": "どこで 食べますか（カフェ注文）", "titleRomaji": "Doko de tabemasu ka (Cafe Order)", "titleEn": "Where are you going to eat? (Ordering at a Cafe)",
+      "canDo": {"ja": "カフェやレストランでメニューを見て、サイズ・ホット/アイス・店内/持ち帰りを注文できる", "en": "Order drinks and food at a cafe, specifying size, hot/iced, and dine-in or takeout."},
+      "videoSlot": {
+        "enabled": true,
+        "status": "ready_for_url",
+        "url": "",
+        "provider": "youtube_or_drive_or_mp4",
+        "title": "L6 カフェ注文 実動画スロット (Cafe Ordering Real Video)",
+        "notes": "data/a1-course.json の L6.videoSlot.url に YouTube URL / Google Drive プレビューURL / MP4 URL を入れると自動で実動画プレイヤーが展開されます。",
+        "cuePoints": [
+          {"label": "0:00 入店・注文開始", "sec": 0},
+          {"label": "0:08 ホット / アイス確認", "sec": 8},
+          {"label": "0:15 店内 / 持ち帰り確認", "sec": 15},
+          {"label": "0:22 会計・受け取り", "sec": 22}
+        ]
+      },
+      "dialogues": [
+        {"speaker": "A", "roleJa": "てんいん", "roleEn": "Cafe Staff", "kana": "いらっしゃいませ！ごちゅうもんは おきまりですか。", "kanji": "いらっしゃいませ！ご注文は お決まりですか。", "romaji": "Irasshaimase! Gochuumon wa okimari desu ka?", "en": "Welcome! Are you ready to order?", "startSec": 0, "endSec": 5},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "はい。カフェラテを ひとつ ください。", "kanji": "はい。カフェラテを 一つ ください。", "romaji": "Hai. Kaferate o hitotsu kudasai.", "en": "Yes. One cafe latte, please.", "startSec": 5, "endSec": 9},
+        {"speaker": "A", "roleJa": "てんいん", "roleEn": "Cafe Staff", "kana": "ホットと アイス、どちらに なさいますか。", "kanji": "ホットと アイス、どちらに なさいますか。", "romaji": "Hotto to aisu, dochira ni nasaimasu ka?", "en": "Would you like hot or iced?", "startSec": 9, "endSec": 13},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "アイスの エムサイズを おねがいします。", "kanji": "アイスの Mサイズを お願いします。", "romaji": "Aisu no emu-saizu o onegaishimasu.", "en": "Iced, medium size, please.", "startSec": 13, "endSec": 17},
+        {"speaker": "A", "roleJa": "てんいん", "roleEn": "Cafe Staff", "kana": "てんない で おめしあがりですか。", "kanji": "店内で お召し上がりですか。", "romaji": "Tennai de omeshiagari desu ka?", "en": "For here (dining in)?", "startSec": 17, "endSec": 21},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "はい、ここで のみます。あと、チーズケーキも ひとつ ください。", "kanji": "はい、ここで 飲みます。あと、チーズケーキも 一つ ください。", "romaji": "Hai, koko de nomimasu. Ato, chiizukeeki mo hitotsu kudasai.", "en": "Yes, for here. Also, one cheesecake please.", "startSec": 21, "endSec": 26}
+      ],
+      "challenge": {
+        "sceneTitle": "東京のカフェで注文チャレンジ (一人称POV)", "countdownSec": 5,
+        "turns": [
+          {"npcJa": "いらっしゃいませ！ごちゅうもんを どうぞ。", "npcKanji": "いらっしゃいませ！ご注文を どうぞ。", "npcRomaji": "Irasshaimase! Gochuumon o douzo.", "npcEn": "Welcome! Your order, please.", "hintJa": "〇〇を ひとつ ください。", "modelJa": "アイスコーヒーを ひとつ ください。", "modelRomaji": "Aisu koohii o hitotsu kudasai."},
+          {"npcJa": "サイズは いかがなさいますか。", "npcKanji": "サイズは いかがなさいますか。", "npcRomaji": "Saizu wa ikaga nasaimasu ka?", "npcEn": "What size would you like?", "hintJa": "Mサイズ / Lサイズ を おねがいします。", "modelJa": "エムサイズを おねがいします。", "modelRomaji": "Emu-saizu o onegaishimasu."},
+          {"npcJa": "こちらで おめしあがりですか。おもちかえりですか。", "npcKanji": "こちらで お召し上がりですか。お持ち帰りですか。", "npcRomaji": "Kochira de omeshiagari desu ka? Omochikaeri desu ka?", "npcEn": "For here or to go?", "hintJa": "ここで / もちかえりで おねがいします。", "modelJa": "おもちかえりで おねがいします。", "modelRomaji": "Omochikaeri de onegaishimasu."}
+        ]
+      },
+      "grammar": [{"pattern": "N を ［数］ ください / おねがいします", "meaningEn": "Please give me [number] of N", "explanationJa": "注文の基本フレーズ。ひとつ(1)・ふたつ(2)・みっつ(3)と一緒に使います。", "examples": [{"kana": "コーヒーを ふたつ ください。", "kanji": "コーヒーを 二つ ください。", "romaji": "Koohii o futatsu kudasai.", "en": "Two coffees, please."}]}],
+      "vocabulary": [
+        {"id": "v6_1", "kana": "ちゅうもん", "kanji": "注文", "romaji": "chuumon", "en": "order"},
+        {"id": "v6_2", "kana": "ひとつ / ふたつ", "kanji": "一つ / 二つ", "romaji": "hitotsu / futatsu", "en": "one / two (items)"},
+        {"id": "v6_3", "kana": "もちかえり", "kanji": "持ち帰り", "romaji": "mochikaeri", "en": "takeout / to go"},
+        {"id": "v6_4", "kana": "てんない", "kanji": "店内", "romaji": "tennai", "en": "dine-in / inside the shop"}
+      ],
+      "culture": {"titleJa": "日本のカフェと軽減税率", "titleEn": "Dine-in vs Takeout in Japan", "summaryJa": "店内飲食（10%）と持ち帰り（8%）で消費税が変わるため、必ず「店内ですか？持ち帰りですか？」と聞かれます。", "tips": ["「ここで」または「もちかえりで」と答えれば100%通じます"]},
+      "kanji": [{"char": "店", "reading": "みせ / てん", "meaningEn": "shop / store", "words": ["てんない (店内)", "みせ (店)"]}, {"char": "円", "reading": "えん", "meaningEn": "yen", "words": ["ごひゃくえん (500円)"]}]
+    },
+    {
+      "id": "L7", "topicNumber": 4, "topicJa": "いえ", "topicEn": "Home",
+      "titleJa": "へやが みっつ あります", "titleKanji": "部屋が 三つ あります", "titleRomaji": "Heya ga mittsu arimasu", "titleEn": "There are three rooms in my home",
+      "canDo": {"ja": "自分の家や部屋の特徴（広さ・部屋数・ある物）を説明できる", "en": "Describe your home, its size, and how many rooms it has."},
+      "videoSlot": {"enabled": false, "url": "", "title": "L7 My Home", "notes": ""},
+      "dialogues": [
+        {"speaker": "A", "roleJa": "ともだち", "roleEn": "Friend", "kana": "リオさんの いえは どんな いえですか。", "kanji": "リオさんの 家は どんな 家ですか。", "romaji": "Rio-san no ie wa donna ie desu ka?", "en": "What kind of home do you live in?"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "あたらしい アパートです。へやが みっつ あります。", "kanji": "新しい アパートです。部屋が 三つ あります。", "romaji": "Atarashii apaato desu. Heya ga mittsu arimasu.", "en": "It's a new apartment. There are three rooms."},
+        {"speaker": "A", "roleJa": "ともだち", "roleEn": "Friend", "kana": "いいですね！ひろいですか。", "kanji": "いいですね！広いですか。", "romaji": "Ii desu ne! Hiroi desu ka?", "en": "Sounds nice! Is it spacious?"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "いいえ、あまり ひろくないです。でも、あかるいです。", "kanji": "いいえ、あまり 広くないです。でも、明るいです。", "romaji": "Iie, amari hirokunai desu. Demo, akarui desu.", "en": "No, it's not very big. But it's bright."}
+      ],
+      "challenge": {
+        "sceneTitle": "自分の家を紹介する (POV)", "countdownSec": 5,
+        "turns": [
+          {"npcJa": "リオさんの いえは どんな いえですか。", "npcKanji": "リオさんの 家は どんな 家ですか。", "npcRomaji": "Rio-san no ie wa donna ie desu ka?", "npcEn": "What kind of house do you live in?", "hintJa": "〇〇な いえです。へやが 〇つ あります。", "modelJa": "しずかな マンションです。へやが ふたつ あります。", "modelRomaji": "Shizuka na manshon desu. Heya ga futatsu arimasu."}
+        ]
+      },
+      "grammar": [{"pattern": "N が ［数］ あります", "meaningEn": "There are [number] of N", "explanationJa": "物や部屋の存在を伝える基本構文です。", "examples": [{"kana": "エアコンが ふたつ あります。", "kanji": "エアコンが 二つ あります。", "romaji": "Eakon ga futatsu arimasu.", "en": "There are two air conditioners."}]}],
+      "vocabulary": [
+        {"id": "v7_1", "kana": "へや", "kanji": "部屋", "romaji": "heya", "en": "room"},
+        {"id": "v7_2", "kana": "ひろい / せまい", "kanji": "広い / 狭い", "romaji": "hiroi / semai", "en": "spacious / narrow"},
+        {"id": "v7_3", "kana": "あかるい", "kanji": "明るい", "romaji": "akarui", "en": "bright"},
+        {"id": "v7_4", "kana": "しずか", "kanji": "静か", "romaji": "shizuka", "en": "quiet"}
+      ],
+      "culture": {"titleJa": "日本の間取り（1LDKなど）", "titleEn": "Japanese Floor Plans", "summaryJa": "L=リビング、D=ダイニング、K=キッチン。数字は寝室などの部屋数を表します。", "tips": ["玄関で靴を脱ぐのが基本マナーです"]},
+      "kanji": [{"char": "家", "reading": "いえ / うち", "meaningEn": "house / home", "words": ["いえ (家)", "かぞく (家族)"]}]
+    },
+    {
+      "id": "L8", "topicNumber": 4, "topicJa": "いえ", "topicEn": "Home",
+      "titleJa": "いい へやですね", "titleKanji": "いい 部屋ですね", "titleRomaji": "Ii heya desu ne", "titleEn": "It's a nice room",
+      "canDo": {"ja": "部屋にある物の位置（上・下・中・隣）を言ったり、友達の家を訪問できる", "en": "Say where things are in a room and visit a friend's home."},
+      "videoSlot": {"enabled": false, "url": "", "title": "L8 Visiting a Home", "notes": ""},
+      "dialogues": [
+        {"speaker": "A", "roleJa": "リオ", "roleEn": "Rio", "kana": "おじゃまします！わあ、いい へやですね。", "kanji": "おじゃまします！わあ、いい 部屋ですね。", "romaji": "Ojamashimasu! Waa, ii heya desu ne.", "en": "Excuse me for intruding! Wow, what a nice room."},
+        {"speaker": "B", "roleJa": "さとう", "roleEn": "Sato", "kana": "ありがとうございます。どうぞ すわってください。", "kanji": "ありがとうございます。どうぞ 座ってください。", "romaji": "Arigatou gozaimasu. Douzo suwatte kudasai.", "en": "Thank you. Please have a seat."},
+        {"speaker": "A", "roleJa": "リオ", "roleEn": "Rio", "kana": "あれ、リモコンは どこに ありますか。", "kanji": "あれ、リモコンは どこに ありますか。", "romaji": "Are, rimokon wa doko ni arimasu ka?", "en": "Oh, where is the remote control?"},
+        {"speaker": "B", "roleJa": "さとう", "roleEn": "Sato", "kana": "テーブルの うえに ありますよ。", "kanji": "テーブルの 上に ありますよ。", "romaji": "Teeburu no ue ni arimasu yo.", "en": "It's on the table."}
+      ],
+      "challenge": {
+        "sceneTitle": "友達の家に訪問 (POV)", "countdownSec": 5,
+        "turns": [
+          {"npcJa": "いらっしゃい！どうぞ はいってください。", "npcKanji": "いらっしゃい！どうぞ 入ってください。", "npcRomaji": "Irasshai! Douzo haitte kudasai.", "npcEn": "Welcome! Please come in.", "hintJa": "おじゃまします！", "modelJa": "おじゃまします！きれいな へやですね。", "modelRomaji": "Ojamashimasu! Kirei na heya desu ne."}
+        ]
+      },
+      "grammar": [{"pattern": "N1 は N2 の ［上・下・中・となり］ に あります", "meaningEn": "N1 is [on/under/in/next to] N2", "explanationJa": "物の場所を正確に説明する位置名詞の組み合わせです。", "examples": [{"kana": "ほんは かばんの なかに あります。", "kanji": "本は かばんの 中に あります。", "romaji": "Hon wa kaban no naka ni arimasu.", "en": "The book is in the bag."}]}],
+      "vocabulary": [
+        {"id": "v8_1", "kana": "うえ / した", "kanji": "上 / 下", "romaji": "ue / shita", "en": "on / under"},
+        {"id": "v8_2", "kana": "なか / となり", "kanji": "中 / 隣", "romaji": "naka / tonari", "en": "inside / next to"},
+        {"id": "v8_3", "kana": "おじゃまします", "kanji": "おじゃまします", "romaji": "ojamashimasu", "en": "Excuse me for intruding"}
+      ],
+      "culture": {"titleJa": "手土産（てみやげ）", "titleEn": "Small Gift When Visiting", "summaryJa": "人の家を訪問するときはお菓子や飲み物などちょっとした手土産を持っていく習慣があります。", "tips": ["渡すときは「これ、どうぞ」と気軽に渡せます"]},
+      "kanji": [{"char": "上", "reading": "うえ", "meaningEn": "up / on", "words": ["うえ (上)"]}, {"char": "下", "reading": "した", "meaningEn": "down / under", "words": ["した (下)"]}, {"char": "中", "reading": "なか", "meaningEn": "inside", "words": ["なか (中)"]}]
+    },
+    {
+      "id": "L9", "topicNumber": 5, "topicJa": "せいかつ", "topicEn": "Daily Life",
+      "titleJa": "なんじに おきますか", "titleKanji": "何時に 起きますか", "titleRomaji": "Nanji ni okimasu ka", "titleEn": "What time do you get up?",
+      "canDo": {"ja": "起きる時間・寝る時間・仕事の開始と終了など1日のルーティンを話せる", "en": "Talk about your daily routine and what time you do things."},
+      "videoSlot": {"enabled": false, "url": "", "title": "L9 Daily Routine", "notes": ""},
+      "dialogues": [
+        {"speaker": "A", "roleJa": "りょうた", "roleEn": "Ryota", "kana": "まいにち なんじに おきますか。", "kanji": "毎日 何時に 起きますか。", "romaji": "Mainichi nanji ni okimasu ka?", "en": "What time do you get up every day?"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "しちじごろ おきます。", "kanji": "7時ごろ 起きます。", "romaji": "Shichiji-goro okimasu.", "en": "I get up around 7 o'clock."},
+        {"speaker": "A", "roleJa": "りょうた", "roleEn": "Ryota", "kana": "しごとは なんじから なんじまで ですか。", "kanji": "仕事は 何時から 何時まで ですか。", "romaji": "Shigoto wa nanji kara nanji made desu ka?", "en": "From what time to what time is your work?"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "くじから ろくじまで です。", "kanji": "9時から 6時まで です。", "romaji": "Kuji kara rokuji made desu.", "en": "It's from 9 to 6."}
+      ],
+      "challenge": {
+        "sceneTitle": "1日のスケジュールを話す (POV)", "countdownSec": 5,
+        "turns": [
+          {"npcJa": "いつも なんじごろ ねますか。", "npcKanji": "いつも 何時ごろ 寝ますか。", "npcRomaji": "Itsumo nanji-goro nemasu ka?", "npcEn": "Around what time do you usually go to bed?", "hintJa": "〇じごろ ねます。", "modelJa": "じゅういちじごろ ねます。", "modelRomaji": "Juuichiji-goro nemasu."}
+        ]
+      },
+      "grammar": [{"pattern": "［時間］に Vます / ［時間］から ［時間］まで", "meaningEn": "do V at [time] / from [time] to [time]", "explanationJa": "具体的な時刻には「に」を付けます。「ごろ」を付けると「だいたい〜時」になります。", "examples": [{"kana": "はちじはんに いえを でます。", "kanji": "8時半に 家を 出ます。", "romaji": "Hachiji-han ni ie o demasu.", "en": "I leave home at 8:30."}]}],
+      "vocabulary": [
+        {"id": "v9_1", "kana": "おきます / ねます", "kanji": "起きます / 寝ます", "romaji": "okimasu / nemasu", "en": "wake up / sleep"},
+        {"id": "v9_2", "kana": "なんじ", "kanji": "何時", "romaji": "nanji", "en": "what time"},
+        {"id": "v9_3", "kana": "まいにち", "kanji": "毎日", "romaji": "mainichi", "en": "every day"}
+      ],
+      "culture": {"titleJa": "時間厳守（5分前行動）", "titleEn": "Punctuality in Japan", "summaryJa": "電車や待ち合わせは分単位で正確です。少し遅れるときは事前にメッセージを送るのが一般的です。", "tips": ["4時(よじ)・7時(しちじ)・9時(くじ)の読み方に注意"]},
+      "kanji": [{"char": "時", "reading": "じ / とき", "meaningEn": "time / hour", "words": ["なんじ (何時)", "じかん (時間)"]}, {"char": "半", "reading": "はん", "meaningEn": "half", "words": ["しちじはん (7時半)"]}]
+    },
+    {
+      "id": "L10", "topicNumber": 5, "topicJa": "せいかつ", "topicEn": "Daily Life",
+      "titleJa": "いつが いいですか", "titleKanji": "いつが いいですか", "titleRomaji": "Itsu ga ii desu ka", "titleEn": "When is convenient for you?",
+      "canDo": {"ja": "曜日や日付を使って、レッスンや食事の日程を相談できる", "en": "Arrange a convenient day and time for a meeting or party."},
+      "videoSlot": {"enabled": false, "url": "", "title": "L10 Scheduling", "notes": ""},
+      "dialogues": [
+        {"speaker": "A", "roleJa": "りょうた", "roleEn": "Ryota", "kana": "つぎの レッスン、いつが いいですか。", "kanji": "次の レッスン、いつが いいですか。", "romaji": "Tsugi no ressun, itsu ga ii desu ka?", "en": "When is good for the next lesson?"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "きんようびは どうですか。", "kanji": "金曜日は どうですか。", "romaji": "Kinyoubi wa dou desu ka?", "en": "How about Friday?"},
+        {"speaker": "A", "roleJa": "りょうた", "roleEn": "Ryota", "kana": "きんようびは ちょっと… どようびの ごぜんは だいじょうぶです。", "kanji": "金曜日は ちょっと… 土曜日の 午前は 大丈夫です。", "romaji": "Kinyoubi wa chotto... Doyoubi no gozen wa daijoubu desu.", "en": "Friday is a bit tough... Saturday morning works."},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "じゃあ、どようびの じゅうじに しましょう！", "kanji": "じゃあ、土曜日の 10時に しましょう！", "romaji": "Jaa, doyoubi no juuji ni shimashou!", "en": "Then let's make it Saturday at 10!"}
+      ],
+      "challenge": {
+        "sceneTitle": "日程調整チャレンジ (POV)", "countdownSec": 5,
+        "turns": [
+          {"npcJa": "らいしゅう ランチに いきませんか。いつが いいですか。", "npcKanji": "来週 ランチに 行きませんか。いつが いいですか。", "npcRomaji": "Raishuu ranchi ni ikimasen ka? Itsu ga ii desu ka?", "npcEn": "Shall we go for lunch next week? When is good?", "hintJa": "〇ようびは どうですか。", "modelJa": "すいようびは どうですか。", "modelRomaji": "Suiyoubi wa dou desu ka?"}
+        ]
+      },
+      "grammar": [{"pattern": "いつが いいですか / ［曜日］は ちょっと…", "meaningEn": "When is good? / [Day] is a bit inconvenient...", "explanationJa": "断るときは「だめです」と言わず「ちょっと…」と柔らかくぼかすのが日本語らしい表現です。", "examples": [{"kana": "にちようびは だいじょうぶです。", "kanji": "日曜日は 大丈夫です。", "romaji": "Nichiyoubi wa daijoubu desu.", "en": "Sunday is fine."}]}],
+      "vocabulary": [
+        {"id": "v10_1", "kana": "げつ・か・すい・もく・きん・ど・にち", "kanji": "月火水木金土日", "romaji": "getsu-ka-sui-moku-kin-do-nichi", "en": "Mon–Sun"},
+        {"id": "v10_2", "kana": "だいじょうぶ", "kanji": "大丈夫", "romaji": "daijoubu", "en": "okay / fine"},
+        {"id": "v10_3", "kana": "らいしゅう", "kanji": "来週", "romaji": "raishuu", "en": "next week"}
+      ],
+      "culture": {"titleJa": "やんわり断る「ちょっと…」", "titleEn": "Soft Refusals", "summaryJa": "「無理です」の代わりに「その日はちょっと…」と語尾を濁し、代替案を出すと好印象です。", "tips": ["月火水木金土日をリズムで覚えると便利です"]},
+      "kanji": [{"char": "月", "reading": "げつ", "meaningEn": "Monday / month", "words": ["げつようび (月曜日)"]}, {"char": "土", "reading": "ど", "meaningEn": "Saturday / earth", "words": ["どようび (土曜日)"]}]
+    },
+    {
+      "id": "L11", "topicNumber": 6, "topicJa": "やすみのひ 1", "topicEn": "Holidays & Days Off 1",
+      "titleJa": "しゅみは なんですか", "titleKanji": "趣味は 何ですか", "titleRomaji": "Shumi wa nan desu ka", "titleEn": "What's your hobby?",
+      "canDo": {"ja": "自分の趣味や休みの日の過ごし方、頻度を話せる", "en": "Talk about your hobbies and how often you do them."},
+      "videoSlot": {"enabled": false, "url": "", "title": "L11 Hobbies", "notes": ""},
+      "dialogues": [
+        {"speaker": "A", "roleJa": "ともだち", "roleEn": "Friend", "kana": "リオさんの しゅみは なんですか。", "kanji": "リオさんの 趣味は 何ですか。", "romaji": "Rio-san no shumi wa nan desu ka?", "en": "What is your hobby, Rio?"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "しゃしんを とることです。よく こうえんに いきます。", "kanji": "写真を 撮ることです。よく 公園に 行きます。", "romaji": "Shashin o toru koto desu. Yoku kouen ni ikimasu.", "en": "Taking photos. I often go to the park."},
+        {"speaker": "A", "roleJa": "ともだち", "roleEn": "Friend", "kana": "へえ、いいですね！えいがも みますか。", "kanji": "へえ、いいですね！映画も 見ますか。", "romaji": "Hee, ii desu ne! Eiga mo mimasu ka?", "en": "Oh, nice! Do you also watch movies?"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "はい、ときどき みます。", "kanji": "はい、ときどき 見ます。", "romaji": "Hai, tokidoki mimasu.", "en": "Yes, I watch them sometimes."}
+      ],
+      "challenge": {
+        "sceneTitle": "趣味を語る (POV)", "countdownSec": 5,
+        "turns": [
+          {"npcJa": "やすみのひは よく なにを しますか。", "npcKanji": "休みの日は よく 何を しますか。", "npcRomaji": "Yasumi no hi wa yoku nani o shimasu ka?", "npcEn": "What do you often do on your days off?", "hintJa": "よく 〇〇を します。", "modelJa": "よく カフェで ほんを よみます。", "modelRomaji": "Yoku kafe de hon o yomimasu."}
+        ]
+      },
+      "grammar": [{"pattern": "よく / ときどき / あまり〜ません", "meaningEn": "often / sometimes / not very often", "explanationJa": "頻度の副詞を動詞の前に置きます。「あまり」は必ず否定形とセットです。", "examples": [{"kana": "あまり テレビを みません。", "kanji": "あまり テレビを 見ません。", "romaji": "Amari terebi o mimasen.", "en": "I don't watch TV very often."}]}],
+      "vocabulary": [
+        {"id": "v11_1", "kana": "しゅみ", "kanji": "趣味", "romaji": "shumi", "en": "hobby"},
+        {"id": "v11_2", "kana": "しゃしん", "kanji": "写真", "romaji": "shashin", "en": "photo"},
+        {"id": "v11_3", "kana": "ときどき", "kanji": "ときどき", "romaji": "tokidoki", "en": "sometimes"}
+      ],
+      "culture": {"titleJa": "日本の休日の過ごし方", "titleEn": "Weekends in Japan", "summaryJa": "カフェ巡り、映画、ジム、旅行、アニメ視聴などが人気の定番です。", "tips": ["「へえ、いいですね！」とリアクションすると会話が広がります"]},
+      "kanji": [{"char": "休", "reading": "やす(み)", "meaningEn": "rest / holiday", "words": ["やすみ (休み)", "やすみのひ (休みの日)"]}]
+    },
+    {
+      "id": "L12", "topicNumber": 6, "topicJa": "やすみのひ 1", "topicEn": "Holidays & Days Off 1",
+      "titleJa": "いっしょに いきませんか", "titleKanji": "一緒に 行きませんか", "titleRomaji": "Issho ni ikimasen ka", "titleEn": "Shall we go together?",
+      "canDo": {"ja": "イベントや遊びに友達を誘い、承諾したり丁寧に断ったりできる", "en": "Invite a friend to an event and accept or politely decline."},
+      "videoSlot": {"enabled": false, "url": "", "title": "L12 Invitations", "notes": ""},
+      "dialogues": [
+        {"speaker": "A", "roleJa": "リオ", "roleEn": "Rio", "kana": "こんしゅうの どようび、コンサートが あります。いっしょに いきませんか。", "kanji": "今週の 土曜日、コンサートが あります。一緒に 行きませんか。", "romaji": "Konshuu no doyoubi, konsaato ga arimasu. Issho ni ikimasen ka?", "en": "There's a concert this Saturday. Shall we go together?"},
+        {"speaker": "B", "roleJa": "ゆき", "roleEn": "Yuki", "kana": "いいですね！ぜひ いきましょう。", "kanji": "いいですね！ぜひ 行きましょう。", "romaji": "Ii desu ne! Zehi ikimashou.", "en": "Sounds great! Let's definitely go."},
+        {"speaker": "A", "roleJa": "リオ", "roleEn": "Rio", "kana": "じゃあ、えきで さんじに あいましょう。", "kanji": "じゃあ、駅で 3時に 会いましょう。", "romaji": "Jaa, eki de sanji ni aimashou.", "en": "Then let's meet at the station at 3."},
+        {"speaker": "B", "roleJa": "ゆき", "roleEn": "Yuki", "kana": "わかりました。たのしみです！", "kanji": "わかりました。楽しみです！", "romaji": "Wakarimashita. Tanoshimi desu!", "en": "Got it. I'm looking forward to it!"}
+      ],
+      "challenge": {
+        "sceneTitle": "友達を誘う (POV)", "countdownSec": 5,
+        "turns": [
+          {"npcJa": "どようび、ひまですよ！なにか ありますか。", "npcKanji": "土曜日、暇ですよ！何か ありますか。", "npcRomaji": "Doyoubi, hima desu yo! Nanika arimasu ka?", "npcEn": "I'm free on Saturday! What's up?", "hintJa": "いっしょに 〇〇に いきませんか。", "modelJa": "いっしょに えいがを みに いきませんか。", "modelRomaji": "Issho ni eiga o mi ni ikimasen ka?"}
+        ]
+      },
+      "grammar": [{"pattern": "いっしょに Vませんか / Vましょう", "meaningEn": "Won't you V together? / Let's V", "explanationJa": "「Vませんか」は丁寧な誘い、「Vましょう」は前向きな提案・承諾です。", "examples": [{"kana": "コーヒーを のみませんか。", "kanji": "コーヒーを 飲みませんか。", "romaji": "Koohii o nomimasen ka?", "en": "Would you like to have coffee?"}]}],
+      "vocabulary": [
+        {"id": "v12_1", "kana": "いっしょに", "kanji": "一緒に", "romaji": "issho ni", "en": "together"},
+        {"id": "v12_2", "kana": "ぜひ", "kanji": "ぜひ", "romaji": "zehi", "en": "by all means / definitely"},
+        {"id": "v12_3", "kana": "たのしみ", "kanji": "楽しみ", "romaji": "tanoshimi", "en": "looking forward to"}
+      ],
+      "culture": {"titleJa": "季節のイベント（花見・花火）", "titleEn": "Seasonal Events", "summaryJa": "春のお花見、夏の花火大会、秋の紅葉など季節イベントに誘い合う文化があります。", "tips": ["別れ際に「たのしみです！」と添えるととても自然です"]},
+      "kanji": [{"char": "行", "reading": "い(く)", "meaningEn": "go", "words": ["いきます (行きます)"]}, {"char": "会", "reading": "あ(う)", "meaningEn": "meet", "words": ["あいます (会います)"]}]
+    },
+    {
+      "id": "L13", "topicNumber": 7, "topicJa": "まち", "topicEn": "Towns",
+      "titleJa": "どうやって いきますか", "titleKanji": "どうやって 行きますか", "titleRomaji": "Douyatte ikimasu ka", "titleEn": "How are you going to get there?",
+      "canDo": {"ja": "交通手段（電車・バス・徒歩）や所要時間を説明できる", "en": "Ask and explain how to get to a place and how long it takes."},
+      "videoSlot": {"enabled": false, "url": "", "title": "L13 Transportation", "notes": ""},
+      "dialogues": [
+        {"speaker": "A", "roleJa": "りょうた", "roleEn": "Ryota", "kana": "くうこうまで どうやって いきますか。", "kanji": "空港まで どうやって 行きますか。", "romaji": "Kuukou made douyatte ikimasu ka?", "en": "How do you get to the airport?"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "でんしゃで いきます。しんじゅくで のりかえます。", "kanji": "電車で 行きます。新宿で 乗り換えます。", "romaji": "Densha de ikimasu. Shinjuku de norikaemasu.", "en": "I go by train. I transfer at Shinjuku."},
+        {"speaker": "A", "roleJa": "りょうた", "roleEn": "Ryota", "kana": "どのくらい かかりますか。", "kanji": "どのくらい かかりますか。", "romaji": "Donokurai kakarimasu ka?", "en": "How long does it take?"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "いちじかんぐらい です。", "kanji": "1時間ぐらい です。", "romaji": "Ichijikan-gurai desu.", "en": "About one hour."}
+      ],
+      "challenge": {
+        "sceneTitle": "行き方を説明する (POV)", "countdownSec": 5,
+        "turns": [
+          {"npcJa": "えきまで どうやって いきますか。", "npcKanji": "駅まで どうやって 行きますか。", "npcRomaji": "Eki made douyatte ikimasu ka?", "npcEn": "How do you go to the station?", "hintJa": "あるいて / バスで いきます。", "modelJa": "あるいて いきます。じゅっぷんぐらい です。", "modelRomaji": "Aruite ikimasu. Juppun-gurai desu."}
+        ]
+      },
+      "grammar": [{"pattern": "［交通手段］で いきます / あるいて いきます", "meaningEn": "go by [transport] / go on foot", "explanationJa": "乗り物には「で」を使いますが、徒歩だけは「あるいて」になります。", "examples": [{"kana": "ちかてつで いきます。", "kanji": "地下鉄で 行きます。", "romaji": "Chikatetsu de ikimasu.", "en": "I go by subway."}]}],
+      "vocabulary": [
+        {"id": "v13_1", "kana": "でんしゃ", "kanji": "電車", "romaji": "densha", "en": "train"},
+        {"id": "v13_2", "kana": "のりかえます", "kanji": "乗り換えます", "romaji": "norikaemasu", "en": "transfer (trains/buses)"},
+        {"id": "v13_3", "kana": "あるいて", "kanji": "歩いて", "romaji": "aruite", "en": "on foot"}
+      ],
+      "culture": {"titleJa": "ICカード（Suica / PASMO）", "titleEn": "Transit IC Cards", "summaryJa": "改札タッチだけでなくコンビニや自販機でも使えて旅行に必須です。", "tips": ["「〜ぐらい」で「約〜分/時間」を表せます"]},
+      "kanji": [{"char": "駅", "reading": "えき", "meaningEn": "station", "words": ["えき (駅)"]}, {"char": "電", "reading": "でん", "meaningEn": "electricity", "words": ["でんしゃ (電車)"]}]
+    },
+    {
+      "id": "L14", "topicNumber": 7, "topicJa": "まち", "topicEn": "Towns",
+      "titleJa": "きれいな おてらですね", "titleKanji": "きれいな お寺ですね", "titleRomaji": "Kirei na otera desu ne", "titleEn": "It's a famous temple",
+      "canDo": {"ja": "道の場所を尋ねたり、町や建物の印象を形容詞で言える", "en": "Ask for directions and describe impressions of places in town."},
+      "videoSlot": {"enabled": false, "url": "", "title": "L14 Directions & Impressions", "notes": ""},
+      "dialogues": [
+        {"speaker": "A", "roleJa": "リオ", "roleEn": "Rio", "kana": "すみません、ゆうびんきょくは どこですか。", "kanji": "すみません、郵便局は どこですか。", "romaji": "Sumimasen, yuubinkyoku wa doko desu ka?", "en": "Excuse me, where is the post office?"},
+        {"speaker": "B", "roleJa": "まちのひと", "roleEn": "Local", "kana": "まっすぐ いって、ぎんこうの となりです。", "kanji": "まっすぐ 行って、銀行の 隣です。", "romaji": "Massugu itte, ginkou no tonari desu.", "en": "Go straight, and it's next to the bank."},
+        {"speaker": "A", "roleJa": "リオ", "roleEn": "Rio", "kana": "ありがとうございます！この まちは きれいで しずかですね。", "kanji": "ありがとうございます！この 町は きれいで 静かですね。", "romaji": "Arigatou gozaimasu! Kono machi wa kirei de shizuka desu ne.", "en": "Thank you! This town is clean and quiet."}
+      ],
+      "challenge": {
+        "sceneTitle": "街中で道を聞く (POV)", "countdownSec": 5,
+        "turns": [
+          {"npcJa": "どうか しましたか。", "npcKanji": "どうか しましたか。", "npcRomaji": "Douka shimashita ka?", "npcEn": "Can I help you?", "hintJa": "すみません、〇〇は どこですか。", "modelJa": "すみません、ちかてつの えきは どこですか。", "modelRomaji": "Sumimasen, chikatetsu no eki wa doko desu ka?"}
+        ]
+      },
+      "grammar": [{"pattern": "まっすぐ いって、みぎに まがります", "meaningEn": "Go straight and turn right", "explanationJa": "て形で動作をつないで道案内をします。", "examples": [{"kana": "かどを ひだりに まがります。", "kanji": "角を 左に 曲がります。", "romaji": "Kado o hidari ni magarimasu.", "en": "Turn left at the corner."}]}],
+      "vocabulary": [
+        {"id": "v14_1", "kana": "まっすぐ", "kanji": "まっすぐ", "romaji": "massugu", "en": "straight"},
+        {"id": "v14_2", "kana": "みぎ / ひだり", "kanji": "右 / 左", "romaji": "migi / hidari", "en": "right / left"},
+        {"id": "v14_3", "kana": "おてら", "kanji": "お寺", "romaji": "otera", "en": "temple"}
+      ],
+      "culture": {"titleJa": "交番（こうばん）", "titleEn": "Koban (Police Box)", "summaryJa": "日本の街角にある交番では、道に迷ったとき親切に地図で案内してもらえます。", "tips": ["「きれい」はな形容詞なので「きれいな おてら」になります"]},
+      "kanji": [{"char": "右", "reading": "みぎ", "meaningEn": "right", "words": ["みぎ (右)"]}, {"char": "左", "reading": "ひだり", "meaningEn": "left", "words": ["ひだり (左)"]}]
+    },
+    {
+      "id": "L15", "topicNumber": 8, "topicJa": "かいもの", "topicEn": "Shopping",
+      "titleJa": "かわいい！", "titleKanji": "かわいい！", "titleRomaji": "Kawaii!", "titleEn": "Cute!",
+      "canDo": {"ja": "欲しい物や買いたい物、プレゼント選びについて話せる", "en": "Talk about what you want to buy and choose gifts."},
+      "videoSlot": {"enabled": false, "url": "", "title": "L15 Wanting Things", "notes": ""},
+      "dialogues": [
+        {"speaker": "A", "roleJa": "ともだち", "roleEn": "Friend", "kana": "きょうは なにを かいたいですか。", "kanji": "今日は 何を 買いたいですか。", "romaji": "Kyou wa nani o kaitai desu ka?", "en": "What do you want to buy today?"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "あたらしい くつが ほしいです。", "kanji": "新しい 靴が 欲しいです。", "romaji": "Atarashii kutsu ga hoshii desu.", "en": "I want new shoes."},
+        {"speaker": "A", "roleJa": "ともだち", "roleEn": "Friend", "kana": "あ、この スニーカー、かわいい！", "kanji": "あ、この スニーカー、かわいい！", "romaji": "A, kono suniikaa, kawaii!", "en": "Oh, these sneakers are cute!"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "ほんとうですね！はいてみたいです。", "kanji": "本当ですね！履いてみたいです。", "romaji": "Hontou desu ne! Haite mitai desu.", "en": "Really! I want to try them on."}
+      ],
+      "challenge": {
+        "sceneTitle": "欲しい物を伝える (POV)", "countdownSec": 5,
+        "turns": [
+          {"npcJa": "にほんの おみやげ、なにが ほしいですか。", "npcKanji": "日本の お土産、何が 欲しいですか。", "npcRomaji": "Nihon no omiyage, nani ga hoshii desu ka?", "npcEn": "What Japanese souvenir do you want?", "hintJa": "〇〇が ほしいです。", "modelJa": "まっちゃの おかしが ほしいです。", "modelRomaji": "Matcha no okashi ga hoshii desu."}
+        ]
+      },
+      "grammar": [{"pattern": "N が ほしいです / Vたいです", "meaningEn": "I want N / I want to V", "explanationJa": "モノが欲しいときは「Nがほしいです」、動作をしたいときは「V(ます形)たいです」。", "examples": [{"kana": "カメラが ほしいです。", "kanji": "カメラが 欲しいです。", "romaji": "Kamera ga hoshii desu.", "en": "I want a camera."}]}],
+      "vocabulary": [
+        {"id": "v15_1", "kana": "ほしい", "kanji": "欲しい", "romaji": "hoshii", "en": "want (a thing)"},
+        {"id": "v15_2", "kana": "おみやげ", "kanji": "お土産", "romaji": "omiyage", "en": "souvenir"},
+        {"id": "v15_3", "kana": "かわいい", "kanji": "かわいい", "romaji": "kawaii", "en": "cute"}
+      ],
+      "culture": {"titleJa": "日本のお土産文化", "titleEn": "Omiyage Culture", "summaryJa": "旅行先で個包装のお菓子を買い、職場や友達に配るのが一般的です。", "tips": ["「かわいい」は物・服・雑貨にも幅広く使えます"]},
+      "kanji": [{"char": "買", "reading": "か(う)", "meaningEn": "buy", "words": ["かいます (買います)", "かいもの (買い物)"]}]
+    },
+    {
+      "id": "L16", "topicNumber": 8, "topicJa": "かいもの", "topicEn": "Shopping",
+      "titleJa": "これ、ください", "titleKanji": "これ、ください", "titleRomaji": "Kore, kudasai", "titleEn": "I'll take this",
+      "canDo": {"ja": "お店で値段を聞き、別の色やサイズを頼み、購入できる", "en": "Ask the price, ask for another color or size, and buy an item at a shop."},
+      "videoSlot": {"enabled": false, "url": "", "title": "L16 At the Shop", "notes": ""},
+      "dialogues": [
+        {"speaker": "A", "roleJa": "リオ", "roleEn": "Rio", "kana": "すみません、この しゃつは いくらですか。", "kanji": "すみません、この シャツは いくらですか。", "romaji": "Sumimasen, kono shatsu wa ikura desu ka?", "en": "Excuse me, how much is this shirt?"},
+        {"speaker": "B", "roleJa": "てんいん", "roleEn": "Shop Staff", "kana": "さんぜんえん です。", "kanji": "3,000円 です。", "romaji": "Sanzen-en desu.", "en": "It's 3,000 yen."},
+        {"speaker": "A", "roleJa": "リオ", "roleEn": "Rio", "kana": "くろは ありますか。", "kanji": "黒は ありますか。", "romaji": "Kuro wa arimasu ka?", "en": "Do you have it in black?"},
+        {"speaker": "B", "roleJa": "てんいん", "roleEn": "Shop Staff", "kana": "はい、こちらです。", "kanji": "はい、こちらです。", "romaji": "Hai, kochira desu.", "en": "Yes, here it is."},
+        {"speaker": "A", "roleJa": "リオ", "roleEn": "Rio", "kana": "じゃあ、これ、ください。カードで はらえますか。", "kanji": "じゃあ、これ、ください。カードで 払えますか。", "romaji": "Jaa, kore, kudasai. Kaado de haraemasu ka?", "en": "Then I'll take this. Can I pay by card?"}
+      ],
+      "challenge": {
+        "sceneTitle": "服屋でショッピング (POV)", "countdownSec": 5,
+        "turns": [
+          {"npcJa": "いらっしゃいませ！なにか おさがしですか。", "npcKanji": "いらっしゃいませ！何か お探しですか。", "npcRomaji": "Irasshaimase! Nanika osagashi desu ka?", "npcEn": "Welcome! Are you looking for something?", "hintJa": "これは いくらですか。", "modelJa": "すみません、この ジャケットは いくらですか。", "modelRomaji": "Sumimasen, kono jaketto wa ikura desu ka?"},
+          {"npcJa": "ごせんえん です。", "npcKanji": "5,000円 です。", "npcRomaji": "Gosen-en desu.", "npcEn": "It's 5,000 yen.", "hintJa": "これ、ください。", "modelJa": "じゃあ、これ、ください。", "modelRomaji": "Jaa, kore, kudasai."}
+        ]
+      },
+      "grammar": [{"pattern": "これ / それ / あれ は いくらですか", "meaningEn": "How much is this / that?", "explanationJa": "話し手に近いものは「これ」、聞き手に近いものは「それ」、両方から遠いものは「あれ」。", "examples": [{"kana": "その かばんは いくらですか。", "kanji": "その かばんは いくらですか。", "romaji": "Sono kaban wa ikura desu ka?", "en": "How much is that bag?"}]}],
+      "vocabulary": [
+        {"id": "v16_1", "kana": "いくら", "kanji": "いくら", "romaji": "ikura", "en": "how much"},
+        {"id": "v16_2", "kana": "しろ / くろ / あか / あお", "kanji": "白 / 黒 / 赤 / 青", "romaji": "shiro / kuro / aka / ao", "en": "white / black / red / blue"},
+        {"id": "v16_3", "kana": "はらいます", "kanji": "払います", "romaji": "haraimasu", "en": "pay"}
+      ],
+      "culture": {"titleJa": "免税（Tax-Free）とレジ袋", "titleEn": "Tax-Free & Shopping Bags", "summaryJa": "レジで「ふくろは いりますか？（Do you need a bag?）」と聞かれます。不要なら「だいじょうぶです」でOK。", "tips": ["千(せん)・万(まん)の単位に慣れると値段が一瞬で分かります"]},
+      "kanji": [{"char": "百", "reading": "ひゃく", "meaningEn": "100", "words": ["さんびゃくえん (300円)"]}, {"char": "千", "reading": "せん", "meaningEn": "1,000", "words": ["さんぜんえん (3,000円)"]}]
+    },
+    {
+      "id": "L17", "topicNumber": 9, "topicJa": "やすみのひ 2", "topicEn": "Holidays & Days Off 2",
+      "titleJa": "たのしかったです", "titleKanji": "楽しかったです", "titleRomaji": "Tanoshikatta desu", "titleEn": "It was fun",
+      "canDo": {"ja": "休みの日にしたことや旅行の感想を過去形で話せる", "en": "Talk about what you did on your day off and share your impressions in the past tense."},
+      "videoSlot": {"enabled": false, "url": "", "title": "L17 Past Impressions", "notes": ""},
+      "dialogues": [
+        {"speaker": "A", "roleJa": "りょうた", "roleEn": "Ryota", "kana": "しゅうまつは どうでしたか。", "kanji": "週末は どうでしたか。", "romaji": "Shuumatsu wa dou deshita ka?", "en": "How was your weekend?"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "ともだちと うみに いきました。とても たのしかったです！", "kanji": "友達と 海に 行きました。とても 楽しかったです！", "romaji": "Tomodachi to umi ni ikimashita. Totemo tanoshikatta desu!", "en": "I went to the beach with a friend. It was so much fun!"},
+        {"speaker": "A", "roleJa": "りょうた", "roleEn": "Ryota", "kana": "いいですね！なにを たべましたか。", "kanji": "いいですね！何を 食べましたか。", "romaji": "Ii desu ne! Nani o tabemashita ka?", "en": "Nice! What did you eat?"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "おいしい シーフードを たべました。", "kanji": "おいしい シーフードを 食べました。", "romaji": "Oishii shiifuudo o tabemashita.", "en": "I ate delicious seafood."}
+      ],
+      "challenge": {
+        "sceneTitle": "週末の思い出を話す (POV)", "countdownSec": 5,
+        "turns": [
+          {"npcJa": "きのうは なにを しましたか。どうでしたか。", "npcKanji": "昨日は 何を しましたか。どうでしたか。", "npcRomaji": "Kinou wa nani o shimashita ka? Dou deshita ka?", "npcEn": "What did you do yesterday? How was it?", "hintJa": "〇〇しました。〇〇かったです。", "modelJa": "えいがを みました。とても おもしろかったです！", "modelRomaji": "Eiga o mimashita. Totemo omoshirokatta desu!"}
+        ]
+      },
+      "grammar": [{"pattern": "Vました / い形容詞〜かったです", "meaningEn": "Past tense for verbs and i-adjectives", "explanationJa": "い形容詞の過去は「い」を取って「かったです」にします（たのしい → たのしかったです）。", "examples": [{"kana": "りょうりは おいしかったです。", "kanji": "料理は おいしかったです。", "romaji": "Ryouri wa oishikatta desu.", "en": "The food was delicious."}]}],
+      "vocabulary": [
+        {"id": "v17_1", "kana": "しゅうまつ", "kanji": "週末", "romaji": "shuumatsu", "en": "weekend"},
+        {"id": "v17_2", "kana": "たのしかった", "kanji": "楽しかった", "romaji": "tanoshikatta", "en": "was fun"},
+        {"id": "v17_3", "kana": "おいしかった", "kanji": "おいしかった", "romaji": "oishikatta", "en": "was delicious"}
+      ],
+      "culture": {"titleJa": "月曜朝の定番トーク", "titleEn": "Monday Small Talk", "summaryJa": "「週末はどうでしたか？」はレッスン導入のウォーミングアップにも最適なフレーズです。", "tips": ["「いい」の過去形は「よかったです」になる点に注意"]},
+      "kanji": [{"char": "楽", "reading": "たの(しい)", "meaningEn": "fun / enjoyable", "words": ["たのしい (楽しい)", "たのしかったです (楽しかったです)"]}]
+    },
+    {
+      "id": "L18", "topicNumber": 9, "topicJa": "やすみのひ 2", "topicEn": "Holidays & Days Off 2",
+      "titleJa": "つぎは きょうとに いきたいです", "titleKanji": "次は 京都に 行きたいです", "titleRomaji": "Tsugi wa Kyouto ni ikitai desu", "titleEn": "I'd like to visit Kyoto next time",
+      "canDo": {"ja": "次の旅行で行きたい場所や、これからやってみたいことを話せる", "en": "Talk about places you want to visit and things you want to do next time."},
+      "videoSlot": {"enabled": false, "url": "", "title": "L18 Future Travel Plans", "notes": ""},
+      "dialogues": [
+        {"speaker": "A", "roleJa": "りょうた", "roleEn": "Ryota", "kana": "つぎの りょこうは どこに いきたいですか。", "kanji": "次の 旅行は どこに 行きたいですか。", "romaji": "Tsugi no ryokou wa doko ni ikitai desu ka?", "en": "Where do you want to go on your next trip?"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "つぎは きょうとに いきたいです。", "kanji": "次は 京都に 行きたいです。", "romaji": "Tsugi wa Kyouto ni ikitai desu.", "en": "Next time I want to go to Kyoto."},
+        {"speaker": "A", "roleJa": "りょうた", "roleEn": "Ryota", "kana": "きょうとで なにを したいですか。", "kanji": "京都で 何を したいですか。", "romaji": "Kyouto de nani o shitai desu ka?", "en": "What do you want to do in Kyoto?"},
+        {"speaker": "B", "roleJa": "リオ", "roleEn": "Rio", "kana": "おてらを みて、まっちゃを のみたいです！", "kanji": "お寺を 見て、抹茶を 飲みたいです！", "romaji": "Otera o mite, matcha o nomitai desu!", "en": "I want to see temples and drink matcha!"}
+      ],
+      "challenge": {
+        "sceneTitle": "A1卒業スピーチ：次の夢 (POV)", "countdownSec": 5,
+        "turns": [
+          {"npcJa": "A1クリア おめでとうございます！つぎは にほんで なにを したいですか。", "npcKanji": "A1クリア おめでとうございます！次は 日本で 何を したいですか。", "npcRomaji": "A1 kuria omedetou gozaimasu! Tsugi wa Nihon de nani o shitai desu ka?", "npcEn": "Congrats on finishing A1! What do you want to do next in Japan?", "hintJa": "〇〇に いって、〇〇したいです。", "modelJa": "ほっかいどうに いって、おんせんに はいりたいです。", "modelRomaji": "Hokkaidou ni itte, onsen ni hairitai desu."}
+        ]
+      },
+      "grammar": [{"pattern": "［場所］に いきたいです / ［場所］で Vたいです", "meaningEn": "I want to go to [place] / I want to V in [place]", "explanationJa": "A1の総仕上げ。将来の希望や旅行プランを自然に語れます。", "examples": [{"kana": "おおさかで たこやきを たべたいです。", "kanji": "大阪で たこ焼きを 食べたいです。", "romaji": "Oosaka de takoyaki o tabetai desu.", "en": "I want to eat takoyaki in Osaka."}]}],
+      "vocabulary": [
+        {"id": "v18_1", "kana": "りょこう", "kanji": "旅行", "romaji": "ryokou", "en": "travel / trip"},
+        {"id": "v18_2", "kana": "つぎ", "kanji": "次", "romaji": "tsugi", "en": "next"},
+        {"id": "v18_3", "kana": "おんせん", "kanji": "温泉", "romaji": "onsen", "en": "hot spring"}
+      ],
+      "culture": {"titleJa": "日本の四季とベストシーズン", "titleEn": "Japan's Four Seasons", "summaryJa": "春の桜（3-4月）、夏の祭り（7-8月）、秋の紅葉（10-11月）、冬の雪と温泉（12-2月）と一年中見どころがあります。", "tips": ["A1の全18課を完走したら、次はA2-1（りかい・かつどう）へ進めます！"]},
+      "kanji": [{"char": "旅", "reading": "たび / りょ", "meaningEn": "journey / travel", "words": ["りょこう (旅行)"]}]
+    }
+  ]
+}
