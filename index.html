@@ -987,7 +987,7 @@
       position: relative;
       overflow: hidden;
     }
-    .stage-bg-img {
+    .stage-bg-img, .stage-bg-video {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -1347,14 +1347,95 @@
     .countdown-num {
       position: absolute;
       inset: 0;
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 32px;
+      font-size: 24px;
       font-weight: 800;
       color: #ffffff;
+      line-height: 1;
     }
     .countdown-num.urgent { color: #fca5a5; }
+    .countdown-sub {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #cbd5e1;
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+    .pov-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .pov-video-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(16, 185, 129, 0.9);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+    }
+    .pov-phase-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .pov-phase-pill.npc {
+      background: rgba(2, 132, 199, 0.92);
+      border-color: rgba(186, 230, 253, 0.7);
+      color: #fff;
+    }
+    .pov-phase-pill.your-turn {
+      background: rgba(225, 29, 72, 0.94);
+      border-color: rgba(254, 205, 211, 0.85);
+      color: #fff;
+      animation: povPulse 1.05s ease-in-out infinite;
+    }
+    .pov-phase-pill.done {
+      background: rgba(5, 150, 105, 0.92);
+      border-color: rgba(167, 243, 208, 0.75);
+      color: #fff;
+    }
+    @keyframes povPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+      50% { transform: scale(1.03); box-shadow: 0 0 0 8px rgba(244, 63, 94, 0); }
+    }
+    .pov-your-turn-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(225, 29, 72, 0.95), rgba(244, 63, 94, 0.92));
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      color: #fff;
+      font-family: var(--font-round);
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.45);
+    }
+    .pov-your-turn-banner.show {
+      display: flex;
+    }
     .pov-stage-bottom {
       position: relative;
       z-index: 2;
@@ -1629,7 +1710,8 @@
       .culture-hero-banner { aspect-ratio: auto; min-height: 220px; }
       .culture-hero-content { padding: 18px; }
       .scene-poster { aspect-ratio: auto; min-height: 330px; padding: 10px; gap: 112px; }
-      .scene-poster .stage-bg-img, .pov-visual-stage .stage-bg-img { object-position: center 22%; }
+      .scene-poster .stage-bg-img, .pov-visual-stage .stage-bg-img,
+      .scene-poster .stage-bg-video, .pov-visual-stage .stage-bg-video { object-position: center 22%; }
       .stage-pill { font-size: 10.5px; padding: 3px 8px; }
       .stage-bottom-bar { flex-direction: column; align-items: stretch; gap: 8px; }
       .stage-play-actions { justify-content: flex-end; }
@@ -1789,6 +1871,7 @@
           titleJa: "どこで たべますか（カフェ注文）", titleKanji: "どこで 食べますか（カフェ注文）", titleRomaji: "Doko de tabemasu ka", titleEn: "Ordering at a Cafe",
           canDo: { ja: "カフェでサイズ・ホット/アイス・店内/持ち帰りを注文できる", en: "Order drinks at a cafe." },
           videoSlot: { enabled: true, url: "", title: "L6 カフェ注文 シーン", cuePoints: [{ label: "0:00 入店", sec: 0 }] },
+          challengeVideoUrl: "assets/video/L6_challenge.mp4",
           dialogues: [
             { speaker: "A", roleJa: "てんいん", roleEn: "Cafe Staff", kana: "いらっしゃいませ！ごちゅうもんは おきまりですか。", kanji: "いらっしゃいませ！ご注文は お決まりですか。", romaji: "Irasshaimase! Gochuumon wa okimari desu ka?", en: "Welcome! Are you ready to order?" },
             { speaker: "B", roleJa: "さくら", roleEn: "Sakura", kana: "はい。カフェラテを ひとつ ください。", kanji: "はい。カフェラテを 一つ ください。", romaji: "Hai. Kaferate o hitotsu kudasai.", en: "Yes. One cafe latte, please." }
@@ -1822,7 +1905,8 @@
       speakingIdx: null,
       userTurnIdx: null,
       chTurnIdx: 0,
-      chCountdown: 5,
+      chCountdown: 5.0,
+      chPhase: "idle",
       chTimer: null,
       chShowHint: false,
       chShowModel: false,
@@ -1932,12 +2016,29 @@
       window.speechSynthesis.speak(u);
     }
 
+    function pauseStageVideos() {
+      ["challengePovVideo", "practiceSceneVideo"].forEach(id => {
+        const v = document.getElementById(id);
+        if (v) { try { v.pause(); } catch (_) {} }
+      });
+    }
+
+    function playPracticeVideoIfPresent() {
+      const v = document.getElementById("practiceSceneVideo");
+      if (v) {
+        v.muted = true;
+        if (v.paused) v.play().catch(() => {});
+      }
+    }
+
     function stopAudio() {
       state.isPlayingAll = false;
       state.loopLineIdx = null;
       state.speakingIdx = null;
       state.userTurnIdx = null;
+      state.chPhase = "idle";
       stopCurrentMedia();
+      pauseStageVideos();
       clearInterval(state.chTimer);
       render();
     }
@@ -2018,6 +2119,7 @@
       state.speakingIdx = idx;
       clearInterval(state.chTimer);
       render();
+      playPracticeVideoIfPresent();
       playAudioFile(line.audioUrl, {
         rate: state.speed,
         muted: false,
@@ -2064,6 +2166,7 @@
         state.speakingIdx = idx;
         state.userTurnIdx = null;
         render();
+        playPracticeVideoIfPresent();
         playAudioFile(line.audioUrl, {
           rate: state.speed,
           muted: false,
@@ -2104,6 +2207,75 @@
       runLoop();
     }
 
+    function updateChallengeUI() {
+      const lesson = getLesson();
+      const ch = lesson.challenge || { countdownSec: 5, turns: [] };
+      const maxSec = ch.countdownSec || 5;
+      const ratio = Math.max(0, Math.min(1, state.chCountdown / maxSec));
+      const circ = 2 * Math.PI * 36;
+      const dashOffset = circ * (1 - ratio);
+
+      const ringCircle = document.getElementById("chRingCircle");
+      if (ringCircle) {
+        ringCircle.setAttribute("stroke-dashoffset", String(dashOffset));
+        const strokeColor = state.chPhase === "npc"
+          ? "#38bdf8"
+          : (state.chPhase === "done"
+            ? "#10b981"
+            : (state.chCountdown <= 2 ? "#f87171" : "#f472b6"));
+        ringCircle.setAttribute("stroke", strokeColor);
+      }
+
+      const ringVal = document.getElementById("chRingVal");
+      if (ringVal) {
+        ringVal.textContent = state.chPhase === "your_turn"
+          ? state.chCountdown.toFixed(1)
+          : (state.chPhase === "done" ? "0.0" : String(Math.ceil(state.chCountdown)));
+      }
+      const ringNumWrap = document.getElementById("chRingNumWrap");
+      if (ringNumWrap) {
+        ringNumWrap.classList.toggle("urgent", state.chPhase === "your_turn" && state.chCountdown <= 2);
+      }
+      const ringSub = document.getElementById("chRingSub");
+      if (ringSub) {
+        const subMap = { idle: "READY", npc: "LISTEN", your_turn: "YOUR TURN", done: "DONE" };
+        ringSub.textContent = subMap[state.chPhase] || "READY";
+      }
+
+      const phasePill = document.getElementById("chPhasePill");
+      if (phasePill) {
+        phasePill.className = "pov-phase-pill" + (state.chPhase !== "idle" ? " " + state.chPhase.replace("_", "-") : "");
+        if (state.chPhase === "npc") phasePill.textContent = "🔊 相手が話しています...";
+        else if (state.chPhase === "your_turn") phasePill.textContent = "🎤 あなたの番 (YOUR TURN)";
+        else if (state.chPhase === "done") phasePill.textContent = "✅ 模範解答・音声チェック";
+        else phasePill.textContent = "🎬 準備OK (READY)";
+      }
+
+      const banner = document.getElementById("chYourTurnBanner");
+      if (banner) {
+        banner.classList.toggle("show", state.chPhase === "your_turn");
+        const secSpan = document.getElementById("chBannerSec");
+        if (secSpan) secSpan.textContent = state.chCountdown.toFixed(1);
+      }
+
+      const startBtn = document.getElementById("chStartBtn");
+      if (startBtn) {
+        startBtn.textContent = state.chPhase === "idle"
+          ? `▶ チャレンジ開始`
+          : `🔄 もう一度チャレンジ`;
+      }
+      const stopBtn = document.getElementById("chStopBtn");
+      if (stopBtn) {
+        stopBtn.style.display = (state.chPhase === "npc" || state.chPhase === "your_turn") ? "inline-flex" : "none";
+      }
+
+      const hintBox = document.getElementById("chHintBox");
+      if (hintBox) hintBox.style.display = state.chShowHint ? "block" : "none";
+
+      const modelBox = document.getElementById("chModelBox");
+      if (modelBox) modelBox.style.display = state.chShowModel ? "block" : "none";
+    }
+
     function startChallengeTurn() {
       stopCurrentMedia();
       clearInterval(state.chTimer);
@@ -2115,26 +2287,72 @@
       const ch = lesson.challenge || { countdownSec: 5, turns: [] };
       const turn = ch.turns[state.chTurnIdx] || ch.turns[0];
       if (!turn) return;
-      state.chCountdown = ch.countdownSec || 5;
+      const maxSec = ch.countdownSec || 5;
+      state.chCountdown = maxSec;
+      state.chPhase = "npc";
       state.chShowHint = false;
       state.chShowModel = false;
-      render();
+
+      const vid = document.getElementById("challengePovVideo");
+      if (vid) {
+        try {
+          vid.muted = true;
+          vid.currentTime = 0;
+          vid.play().catch(() => {});
+        } catch (_) {}
+      }
+      updateChallengeUI();
+
       playAudioFile(turn.audioUrl, {
         rate: state.speed,
         muted: false,
         fallbackText: turn.npcJa,
         onEnd: () => {
+          state.chPhase = "your_turn";
+          state.chCountdown = maxSec;
+          const v2 = document.getElementById("challengePovVideo");
+          if (v2 && v2.paused) {
+            v2.muted = true;
+            v2.play().catch(() => {});
+          }
+          updateChallengeUI();
           state.chTimer = setInterval(() => {
-            state.chCountdown -= 1;
+            state.chCountdown = Math.max(0, Math.round((state.chCountdown - 0.1) * 10) / 10);
             if (state.chCountdown <= 0) {
               state.chCountdown = 0;
               clearInterval(state.chTimer);
-              showToast("⏱ タイムアップ！模範解答をチェックしよう");
+              state.chPhase = "done";
+              state.chShowModel = true;
+              updateChallengeUI();
+              showToast("✅ タイムアップ！模範解答とネイティブ音声を確認しよう");
+              playChallengeModel();
+              return;
             }
-            render();
-          }, 1000);
+            updateChallengeUI();
+          }, 100);
         }
       });
+    }
+
+    function stopChallenge() {
+      clearInterval(state.chTimer);
+      stopCurrentMedia();
+      const vid = document.getElementById("challengePovVideo");
+      if (vid) { try { vid.pause(); } catch (_) {} }
+      const ch = (getLesson().challenge) || { countdownSec: 5 };
+      state.chPhase = "idle";
+      state.chCountdown = ch.countdownSec || 5;
+      updateChallengeUI();
+    }
+
+    function toggleChallengeHint() {
+      state.chShowHint = !state.chShowHint;
+      updateChallengeUI();
+    }
+
+    function toggleChallengeModel() {
+      state.chShowModel = !state.chShowModel;
+      updateChallengeUI();
     }
 
     function playChallengeModel() {
@@ -2215,7 +2433,7 @@
                   <button class="tc-lesson-btn" onclick="openLesson('${l.id}')">
                     <div class="tc-l-top">
                       <span>Lesson ${l.id.replace('L', '')}</span>
-                      ${l.videoSlot && l.videoSlot.enabled ? '<span class="video-chip">🎬 動画</span>' : ''}
+                      ${l.challengeVideoUrl ? '<span class="video-chip">🎬 実写POV</span>' : ((l.practiceVideoUrl || (l.videoSlot && l.videoSlot.enabled)) ? '<span class="video-chip">🎬 動画</span>' : '')}
                     </div>
                     <div class="tc-l-ja">${l.titleJa}</div>
                     <div class="tc-l-en">${l.titleEn}</div>
@@ -2348,9 +2566,13 @@
           : (activeLine ? `🎬 ${lesson.titleEn} · 話者${activeLine.speaker} ${activeLine.roleJa}` : `🎬 ${lesson.titleEn}`));
       const stageHideActive = activeLine && ((activeLine.speaker === "A" && !state.seeA) || (activeLine.speaker === "B" && !state.seeB));
 
+      const practiceVideoUrl = lesson.practiceVideoUrl || "";
+      const practiceBgHtml = practiceVideoUrl
+        ? `<video id="practiceSceneVideo" class="stage-bg-video" src="${practiceVideoUrl}" poster="${lessonImg}" playsinline muted loop preload="metadata"></video>`
+        : `<img class="stage-bg-img" src="${lessonImg}" alt="${lesson.titleKanji}" />`;
       const sceneMedia = vs.url ? buildEmbedHtml(vs.url) : `
         <div class="scene-poster">
-          <img class="stage-bg-img" src="${lessonImg}" alt="${lesson.titleKanji}" />
+          ${practiceBgHtml}
           <div class="stage-scrim"></div>
           <div class="stage-top-bar">
             <span class="stage-pill">Topic ${lesson.topicNumber} · ${lesson.id}</span>
@@ -2421,37 +2643,51 @@
       const ch = lesson.challenge || { sceneTitle: "POV Challenge", countdownSec: 5, turns: [] };
       const turn = ch.turns[state.chTurnIdx] || ch.turns[0];
       const maxSec = ch.countdownSec || 5;
-      const ratio = Math.max(0, state.chCountdown / maxSec);
+      const ratio = Math.max(0, Math.min(1, state.chCountdown / maxSec));
       const circ = 2 * Math.PI * 36;
       const dashOffset = circ * (1 - ratio);
+      const challengeVideoUrl = lesson.challengeVideoUrl || (ch && ch.videoUrl) || "";
+      const challengeBgHtml = challengeVideoUrl
+        ? `<video id="challengePovVideo" class="stage-bg-video" src="${challengeVideoUrl}" poster="${lessonImg}" playsinline muted loop preload="metadata"></video>`
+        : `<img class="stage-bg-img" src="${lessonImg}" alt="${ch.sceneTitle}" />`;
 
       const challengeHtml = turn ? `
         <div class="pov-stage">
           <div class="pov-visual-stage">
-            <img class="stage-bg-img" src="${lessonImg}" alt="${ch.sceneTitle}" />
+            ${challengeBgHtml}
             <div class="stage-scrim"></div>
 
             <div class="pov-stage-top">
               <div>
-                <div class="pov-meta">FIRST-PERSON POV CHALLENGE · TURN ${state.chTurnIdx + 1} / ${ch.turns.length}</div>
+                <div class="pov-badges-row">
+                  <div class="pov-meta">FIRST-PERSON POV CHALLENGE · TURN ${state.chTurnIdx + 1} / ${ch.turns.length}</div>
+                  ${challengeVideoUrl ? `<span class="pov-video-badge">🎬 実写POV動画</span>` : ''}
+                  <span id="chPhasePill" class="pov-phase-pill">🎬 準備OK (READY)</span>
+                </div>
                 <h3 class="pov-scene-title">🎬 ${ch.sceneTitle}</h3>
               </div>
               <div class="pov-ring-box" aria-label="残り${state.chCountdown}秒">
                 <div class="countdown-wrap">
                   <svg width="100%" height="100%" viewBox="0 0 86 86">
                     <circle cx="43" cy="43" r="36" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="7" />
-                    <circle cx="43" cy="43" r="36" fill="none" stroke="${state.chCountdown <= 2 ? '#f87171' : '#f472b6'}" stroke-width="7"
+                    <circle id="chRingCircle" cx="43" cy="43" r="36" fill="none" stroke="#f472b6" stroke-width="7"
                       stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}" stroke-linecap="round"
-                      transform="rotate(-90 43 43)" style="transition: stroke-dashoffset 0.35s linear;" />
+                      transform="rotate(-90 43 43)" style="transition: stroke-dashoffset 0.1s linear, stroke 0.2s ease;" />
                   </svg>
-                  <div class="countdown-num ${state.chCountdown <= 2 ? 'urgent' : ''}">${state.chCountdown}</div>
+                  <div id="chRingNumWrap" class="countdown-num">
+                    <span id="chRingVal">${Math.ceil(state.chCountdown)}</span>
+                    <span id="chRingSub" class="countdown-sub">READY</span>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="pov-stage-bottom">
+              <div id="chYourTurnBanner" class="pov-your-turn-banner">
+                <span>🎤 あなたの番 (YOUR TURN) — 画面の相手に向かって声に出してみよう！（残り <span id="chBannerSec">${maxSec.toFixed(1)}</span>秒）</span>
+              </div>
               <div class="pov-bubble">
-                <div class="pov-npc-label">💬 相手の発話 (NPC)</div>
+                <div class="pov-npc-label">💬 相手の発話 (NPC · ネイティブ音声)</div>
                 <div class="pov-npc-text">${turn.npcKanji}</div>
                 ${turn.npcJa !== turn.npcKanji ? `<div class="pov-npc-kana">${turn.npcJa}</div>` : ''}
                 ${state.showRomaji ? `<div class="pov-npc-kana" style="color:#e2e8f0;">${turn.npcRomaji}</div>` : ''}
@@ -2461,14 +2697,19 @@
           </div>
 
           <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            <button class="btn pink" onclick="startChallengeTurn()">🎤 スタート（${maxSec}秒カウント）</button>
-            <button class="btn" onclick="state.chShowHint=!state.chShowHint;render()">💡 ヒント</button>
-            <button class="btn" onclick="state.chShowModel=!state.chShowModel;render()">✅ 模範解答</button>
+            <button id="chStartBtn" class="btn pink" onclick="startChallengeTurn()">▶ チャレンジ開始</button>
+            <button id="chStopBtn" class="btn" style="display:none;" onclick="stopChallenge()">⏹ 停止</button>
+            <button class="btn" onclick="toggleChallengeHint()">💡 ヒント</button>
+            <button class="btn" onclick="toggleChallengeModel()">✅ 模範解答</button>
             ${ch.turns.length > 1 ? `<button class="btn primary" onclick="nextChallengeTurn()">次のターン →</button>` : ''}
           </div>
 
-          ${state.chShowHint ? `<div class="pov-reveal"><strong>💡 ヒント:</strong> ${turn.hintJa}</div>` : ''}
-          ${state.chShowModel ? `<div class="pov-reveal"><strong>✅ 模範解答:</strong> ${turn.modelJa}<div style="font-size:12.5px; color:var(--muted); margin-top:3px;">${turn.modelRomaji}</div><button class="btn sm" style="margin-top:8px;" onclick="playChallengeModel()">▶ 模範音声を聞く</button></div>` : ''}
+          <div id="chHintBox" class="pov-reveal" style="display:${state.chShowHint ? 'block' : 'none'};"><strong>💡 ヒント:</strong> ${turn.hintJa}</div>
+          <div id="chModelBox" class="pov-reveal" style="display:${state.chShowModel ? 'block' : 'none'};">
+            <strong>✅ 模範解答:</strong> ${turn.modelJa}
+            <div style="font-size:12.5px; color:var(--muted); margin-top:3px;">${turn.modelRomaji}</div>
+            <button class="btn sm pink" style="margin-top:8px;" onclick="playChallengeModel()">▶ 模範音声を聞く</button>
+          </div>
         </div>
       ` : `<p style="color:var(--muted);">この課のチャレンジデータはまだありません。</p>`;
 
@@ -2940,6 +3181,8 @@
       state.activeMod = "topic";
       state.drawerOpen = false;
       state.chTurnIdx = 0;
+      state.chPhase = "idle";
+      state.chCountdown = 5.0;
       state.chShowHint = false;
       state.chShowModel = false;
       render();
@@ -2964,10 +3207,17 @@
     window.toggleLoopLine = toggleLoopLine;
     window.toggleMyList = toggleMyList;
     window.startChallengeTurn = startChallengeTurn;
+    window.stopChallenge = stopChallenge;
+    window.toggleChallengeHint = toggleChallengeHint;
+    window.toggleChallengeModel = toggleChallengeModel;
     window.playChallengeModel = playChallengeModel;
     window.nextChallengeTurn = () => {
+      clearInterval(state.chTimer);
+      stopCurrentMedia();
+      pauseStageVideos();
       const turns = (getLesson().challenge && getLesson().challenge.turns) || [];
       state.chTurnIdx = (state.chTurnIdx + 1) % Math.max(1, turns.length);
+      state.chPhase = "idle";
       state.chCountdown = (getLesson().challenge && getLesson().challenge.countdownSec) || 5;
       state.chShowHint = false;
       state.chShowModel = false;
