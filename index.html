@@ -336,6 +336,114 @@
       font-weight: 500;
     }
 
+    /* ===== HOME VIEW: Wide Illustrated Hero Banner ===== */
+    .home-hero {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 16 / 7;
+      min-height: 300px;
+      max-height: 430px;
+      display: flex;
+      align-items: center;
+      background: #1e293b;
+    }
+    .home-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      display: block;
+    }
+    .home-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        95deg,
+        rgba(15, 23, 42, 0.86) 0%,
+        rgba(15, 23, 42, 0.66) 46%,
+        rgba(15, 23, 42, 0.16) 100%
+      );
+    }
+    .home-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+      padding: 28px 36px;
+      color: #fff;
+    }
+    .home-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fef3c7;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .home-hero-title {
+      font-family: var(--font-round);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0 0 10px;
+      text-shadow: 0 2px 12px rgba(15, 23, 42, 0.35);
+    }
+    .home-hero-sub {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(248, 250, 252, 0.92);
+      margin: 0 0 20px;
+      font-weight: 500;
+    }
+    .home-hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-btn-primary {
+      background: var(--pink);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(226, 69, 133, 0.38);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .hero-btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .hero-btn-ghost {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.52);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .hero-btn-ghost:hover { background: rgba(255, 255, 255, 0.28); transform: translateY(-1px); }
+
     /* ===== HOME VIEW: Topic 1–9 Color Cards (Official Marugoto+ faithful) ===== */
     .topic-cards-grid {
       display: grid;
@@ -401,28 +509,23 @@
       line-height: 1.3;
     }
     .tc-visual {
-      height: 104px;
+      aspect-ratio: 4 / 3;
+      width: 100%;
       background: var(--tc-bg, #fef2f2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
       position: relative;
       overflow: hidden;
-      border-top: 1px solid rgba(0,0,0,0.04);
-      border-bottom: 1px solid rgba(0,0,0,0.04);
+      border-top: 1px solid rgba(0,0,0,0.05);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
     }
-    .tc-visual-emoji {
-      font-size: 46px;
-      line-height: 1;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.08));
-      z-index: 1;
+    .tc-visual-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
     }
-    .tc-visual-deco {
-      position: absolute;
-      inset: 0;
-      opacity: 0.14;
-      background-image: radial-gradient(var(--tc) 1.5px, transparent 1.5px);
-      background-size: 16px 16px;
+    .topic-card:hover .tc-visual-img {
+      transform: scale(1.04);
     }
     .tc-lessons {
       padding: 12px 14px 14px;
@@ -532,12 +635,98 @@
     }
     .mod-tile.culture-tile .mod-tile-art {
       height: 100%;
-      min-height: 190px;
-      background: linear-gradient(135deg, #fff1f2 0%, #ffedd5 55%, #fef3c7 100%);
+      min-height: 200px;
+      background: #fff7ed;
       color: var(--coral);
       flex-direction: column;
-      gap: 8px;
-      padding: 16px;
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .culture-tile-img {
+      width: 100%;
+      height: 100%;
+      min-height: 185px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .mod-tile.culture-tile:hover .culture-tile-img {
+      transform: scale(1.03);
+    }
+    .culture-tile-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 10px 12px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.78) 100%);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: left;
+    }
+    .culture-hero-banner {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      aspect-ratio: 16 / 7;
+      min-height: 230px;
+      max-height: 360px;
+      display: flex;
+      align-items: flex-end;
+      background: #1e293b;
+      box-shadow: var(--shadow-md);
+    }
+    .culture-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .culture-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(15, 23, 42, 0.84) 0%,
+        rgba(15, 23, 42, 0.55) 52%,
+        rgba(15, 23, 42, 0.12) 100%
+      );
+    }
+    .culture-hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 24px 28px;
+      max-width: 560px;
+      color: #fff;
+    }
+    .culture-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+    .culture-card-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-soft);
+    }
+    .culture-card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
     }
 
     /* Official Wide Introduction Box */
@@ -789,24 +978,107 @@
     }
     .scene-poster {
       aspect-ratio: 16 / 9;
-      background: linear-gradient(135deg, var(--tc-bg, #eff6ff) 0%, #ffffff 55%, var(--tc-bg, #eff6ff) 100%);
+      background: #0f172a;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      text-align: left;
       position: relative;
+      overflow: hidden;
     }
-    .scene-poster-emoji { font-size: 56px; line-height: 1; margin-bottom: 10px; }
-    .scene-poster-title {
-      font-family: var(--font-round);
-      font-size: 18px;
+    .stage-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+    }
+    .stage-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.52) 0%,
+        rgba(15, 23, 42, 0.06) 36%,
+        rgba(15, 23, 42, 0.22) 60%,
+        rgba(15, 23, 42, 0.84) 100%
+      );
+      pointer-events: none;
+    }
+    .stage-top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-size: 11.5px;
       font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 4px;
+      padding: 4px 11px;
+      border-radius: 999px;
     }
-    .scene-poster-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+    .stage-pill.speaking {
+      background: rgba(13, 71, 161, 0.88);
+      border-color: rgba(147, 197, 253, 0.6);
+    }
+    .stage-pill.user-turn {
+      background: rgba(226, 69, 133, 0.92);
+      border-color: rgba(251, 207, 232, 0.7);
+    }
+    .stage-bottom-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .stage-subtitle-box {
+      flex: 1;
+      min-width: 0;
+      background: rgba(15, 23, 42, 0.74);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: #fff;
+    }
+    .stage-sub-jp {
+      font-family: var(--font-round);
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.38;
+      color: #fff;
+    }
+    .stage-sub-kana {
+      font-size: 12px;
+      color: #bfdbfe;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .stage-sub-en {
+      font-size: 12px;
+      color: rgba(226, 232, 240, 0.9);
+      margin-top: 2px;
+    }
+    .stage-play-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
     .video-frame-wrap {
       position: relative;
       width: 100%;
@@ -1004,62 +1276,73 @@
     }
     .next-step-bar:hover { background: var(--pink-bar-hover); }
 
-    /* ===== Step 2 Challenge (Bright, Clean POV Stage) ===== */
+    /* ===== Step 2 Challenge (Rich 16:9 Illustrated POV Stage) ===== */
     .pov-stage {
-      background: linear-gradient(180deg, #f5f8ff 0%, #ffffff 100%);
-      border: 2px solid #c7d7f4;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border: 2px solid #cbd5e1;
       border-radius: 16px;
-      padding: 24px 20px;
+      padding: 18px;
       text-align: center;
+    }
+    .pov-visual-stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      max-width: 900px;
+      margin: 0 auto 16px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f172a;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 18px;
+      text-align: left;
+    }
+    .pov-stage-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
     }
     .pov-meta {
       display: inline-block;
-      background: var(--step-blue-soft);
-      color: var(--step-blue);
-      font-size: 11.5px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fde68a;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.06em;
-      padding: 4px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
     }
     .pov-scene-title {
       font-family: var(--font-round);
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
-      color: var(--ink);
-      margin: 10px 0 16px;
+      color: #fff;
+      margin: 6px 0 0;
+      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.7);
     }
-    .pov-bubble {
-      max-width: 620px;
-      margin: 0 auto 18px;
-      background: #fff;
-      border: 2px solid #bfdbfe;
-      border-radius: 14px;
-      padding: 16px 20px;
-      box-shadow: var(--shadow-sm);
-    }
-    .pov-npc-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--step-blue);
-      margin-bottom: 4px;
-    }
-    .pov-npc-text {
-      font-family: var(--font-round);
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .pov-npc-en {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 4px;
+    .pov-ring-box {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.45);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
     }
     .countdown-wrap {
       position: relative;
-      width: 116px;
-      height: 116px;
-      margin: 0 auto 16px;
+      width: 86px;
+      height: 86px;
     }
     .countdown-num {
       position: absolute;
@@ -1067,11 +1350,53 @@
       display: grid;
       place-items: center;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 38px;
+      font-size: 32px;
       font-weight: 800;
-      color: var(--step-blue);
+      color: #ffffff;
     }
-    .countdown-num.urgent { color: #dc2626; }
+    .countdown-num.urgent { color: #fca5a5; }
+    .pov-stage-bottom {
+      position: relative;
+      z-index: 2;
+    }
+    .pov-bubble {
+      max-width: 100%;
+      margin: 0;
+      background: rgba(15, 23, 42, 0.76);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+      color: #fff;
+    }
+    .pov-npc-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #93c5fd;
+      margin-bottom: 4px;
+    }
+    .pov-npc-text {
+      font-family: var(--font-round);
+      font-size: 21px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.38;
+    }
+    .pov-npc-kana {
+      font-size: 13px;
+      color: #bfdbfe;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .pov-npc-en {
+      font-size: 13px;
+      color: rgba(226, 232, 240, 0.9);
+      margin-top: 4px;
+    }
     .pov-reveal {
       max-width: 620px;
       margin: 12px auto 0;
@@ -1296,7 +1621,24 @@
       .line-card { flex-direction: column; align-items: stretch; }
       .line-actions { justify-content: flex-end; }
       .line-jp { font-size: 18px; }
-      .pov-npc-text { font-size: 19px; }
+      .home-hero { aspect-ratio: auto; min-height: 280px; max-height: none; align-items: flex-end; }
+      .home-hero-overlay { background: linear-gradient(180deg, rgba(15, 23, 42, 0.32) 0%, rgba(15, 23, 42, 0.86) 100%); }
+      .home-hero-content { padding: 20px 18px; }
+      .home-hero-title { font-size: 22px; }
+      .home-hero-sub { font-size: 13px; margin-bottom: 14px; }
+      .culture-hero-banner { aspect-ratio: auto; min-height: 220px; }
+      .culture-hero-content { padding: 18px; }
+      .scene-poster { aspect-ratio: auto; min-height: 240px; padding: 12px; }
+      .stage-bottom-bar { flex-direction: column; align-items: stretch; }
+      .stage-play-actions { justify-content: flex-end; }
+      .stage-sub-jp { font-size: 15px; }
+      .pov-stage { padding: 12px; }
+      .pov-visual-stage { aspect-ratio: auto; min-height: 310px; padding: 12px; }
+      .pov-scene-title { font-size: 16px; }
+      .pov-ring-box { width: 72px; height: 72px; }
+      .countdown-wrap { width: 68px; height: 68px; }
+      .countdown-num { font-size: 24px; }
+      .pov-npc-text { font-size: 17px; }
     }
   </style>
 </head>
@@ -1404,15 +1746,15 @@
   <script>
     /* Official-inspired distinct topic palette (Topic 1 to 9) */
     const TOPIC_META = {
-      1: { color: "#b71c1c", bg: "#fef2f2", romaji: "Nihongo", emoji: "✏️" },
-      2: { color: "#0d47a1", bg: "#eff6ff", romaji: "Watashi", emoji: "🪪" },
-      3: { color: "#2e7d32", bg: "#f0fdf4", romaji: "Tabemono", emoji: "☕" },
-      4: { color: "#d84315", bg: "#fff7ed", romaji: "Ie", emoji: "🏠" },
-      5: { color: "#6a1b9a", bg: "#faf5ff", romaji: "Seikatsu", emoji: "⏰" },
-      6: { color: "#00695c", bg: "#f0fdfa", romaji: "Yasumi no hi 1", emoji: "🎸" },
-      7: { color: "#ad1457", bg: "#fdf2f8", romaji: "Machi", emoji: "⛩️" },
-      8: { color: "#283593", bg: "#eef2ff", romaji: "Kaimono", emoji: "🛍️" },
-      9: { color: "#c2410c", bg: "#fffbeb", romaji: "Yasumi no hi 2", emoji: "🚄" }
+      1: { color: "#b71c1c", bg: "#fef2f2", romaji: "Nihongo", emoji: "✏️", image: "assets/img/topic1.jpg" },
+      2: { color: "#0d47a1", bg: "#eff6ff", romaji: "Watashi", emoji: "🪪", image: "assets/img/topic2.jpg" },
+      3: { color: "#2e7d32", bg: "#f0fdf4", romaji: "Tabemono", emoji: "☕", image: "assets/img/topic3.jpg" },
+      4: { color: "#d84315", bg: "#fff7ed", romaji: "Ie", emoji: "🏠", image: "assets/img/topic4.jpg" },
+      5: { color: "#6a1b9a", bg: "#faf5ff", romaji: "Seikatsu", emoji: "⏰", image: "assets/img/topic5.jpg" },
+      6: { color: "#00695c", bg: "#f0fdfa", romaji: "Yasumi no hi 1", emoji: "🎸", image: "assets/img/topic6.jpg" },
+      7: { color: "#ad1457", bg: "#fdf2f8", romaji: "Machi", emoji: "⛩️", image: "assets/img/topic7.jpg" },
+      8: { color: "#283593", bg: "#eef2ff", romaji: "Kaimono", emoji: "🛍️", image: "assets/img/topic8.jpg" },
+      9: { color: "#c2410c", bg: "#fffbeb", romaji: "Yasumi no hi 2", emoji: "🚄", image: "assets/img/topic9.jpg" }
     };
 
     const FALLBACK_COURSE = {
@@ -1529,6 +1871,20 @@
 
     function getTopicMeta(num) {
       return TOPIC_META[num] || TOPIC_META[1];
+    }
+
+    function getTopicImage(num) {
+      const m = state.course && state.course.meta && state.course.meta.topicImages;
+      if (m && m[String(num)]) return m[String(num)];
+      return getTopicMeta(num).image;
+    }
+
+    function getHeroImage() {
+      return (state.course && state.course.meta && state.course.meta.heroImage) || "assets/img/hero.jpg";
+    }
+
+    function getCultureImage() {
+      return (state.course && state.course.meta && state.course.meta.cultureImage) || "assets/img/culture.jpg";
     }
 
     function allVocab() {
@@ -1710,8 +2066,7 @@
                 </div>
               </div>
               <div class="tc-visual">
-                <div class="tc-visual-deco"></div>
-                <div class="tc-visual-emoji" aria-hidden="true">${meta.emoji}</div>
+                <img class="tc-visual-img" src="${getTopicImage(t.num)}" alt="Topic ${t.num} ${t.ja} (${t.en})" loading="lazy" />
               </div>
               <div class="tc-lessons">
                 ${t.lessons.map(l => `
@@ -1730,9 +2085,23 @@
         }).join("");
 
       return `
+        <section class="home-hero" aria-label="MARUGOTO+ A1 Hero">
+          <img class="home-hero-img" src="${getHeroImage()}" alt="日本の街並みと日本語学習" />
+          <div class="home-hero-overlay"></div>
+          <div class="home-hero-content">
+            <div class="home-hero-badge">✨ STARTER A1 · TOPIC 1–9 / ALL 18 LESSONS</div>
+            <h1 class="home-hero-title">日本の暮らしで学ぶ、生きた日本語。</h1>
+            <p class="home-hero-sub">カフェ注文から京都旅行まで、全9トピック18課の場面イラストとともに Practice（ロールプレイ）＆ Challenge（5秒POV即答）を実践できます。</p>
+            <div class="home-hero-cta">
+              <button class="hero-btn-primary" onclick="openLesson('L6')">☕ L6 カフェ注文を試す</button>
+              <button class="hero-btn-ghost" onclick="openLesson('L1')">🚀 Topic 1 から始める</button>
+            </div>
+          </div>
+        </section>
+
         <div class="section-title-bar">
           <div class="section-title-left">
-            <h1>Communication Activities</h1>
+            <h2 style="margin:0; font-family:var(--font-round); font-size:21px; font-weight:800;">Communication Activities</h2>
           </div>
           <span class="section-sub">Topic 1–9 · 全18課（レッスンを選んで Practice &amp; Challenge を開始）</span>
         </div>
@@ -1764,8 +2133,8 @@
               <div class="mod-tile-sub">せいかつとぶんか (Topic 1–9)</div>
             </div>
             <div class="mod-tile-art">
-              <div style="font-size:54px; line-height:1;">🌸🏮</div>
-              <div style="font-size:13px; font-weight:700; color:#9a3412;">日本の暮らし・マナー・文化コラム</div>
+              <img class="culture-tile-img" src="${getCultureImage()}" alt="せいかつとぶんか Life and Culture" loading="lazy" />
+              <div class="culture-tile-caption">日本の暮らし・マナー・文化コラム全18話 →</div>
             </div>
           </button>
 
@@ -1825,14 +2194,39 @@
 
       /* Step 1: Video / Scene Stage */
       const vs = lesson.videoSlot || {};
+      const lessonImg = lesson.image || getTopicImage(lesson.topicNumber);
+      const dialogues = lesson.dialogues || [];
+      const activeLineIdx = state.speakingIdx !== null ? state.speakingIdx : (state.userTurnIdx !== null ? state.userTurnIdx : 0);
+      const activeLine = dialogues[activeLineIdx] || null;
+      const stageBadgeClass = state.userTurnIdx !== null ? "user-turn" : (state.speakingIdx !== null ? "speaking" : "");
+      const stageBadgeText = state.userTurnIdx !== null && activeLine
+        ? `🎤 あなたの発話ターン（話者${activeLine.speaker}・${activeLine.roleJa}）`
+        : (state.speakingIdx !== null && activeLine
+          ? `🔊 話者${activeLine.speaker} · ${activeLine.roleJa} (${activeLine.roleEn})`
+          : (activeLine ? `🎬 ${lesson.titleEn} · 話者${activeLine.speaker} ${activeLine.roleJa}` : `🎬 ${lesson.titleEn}`));
+      const stageHideActive = activeLine && ((activeLine.speaker === "A" && !state.seeA) || (activeLine.speaker === "B" && !state.seeB));
+
       const sceneMedia = vs.url ? buildEmbedHtml(vs.url) : `
-        <div class="scene-poster" style="--tc-bg:${meta.bg};">
-          <div class="scene-poster-emoji">${meta.emoji}</div>
-          <div class="scene-poster-title">${lesson.titleKanji}</div>
-          <div class="scene-poster-sub">${lesson.titleEn}</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
-            <button class="btn primary" onclick="playDialogueFrom(0)">▶ 会話を通し再生</button>
-            ${state.isPlayingAll ? `<button class="btn" onclick="stopAudio()">⏹ 停止</button>` : ''}
+        <div class="scene-poster">
+          <img class="stage-bg-img" src="${lessonImg}" alt="${lesson.titleKanji}" />
+          <div class="stage-scrim"></div>
+          <div class="stage-top-bar">
+            <span class="stage-pill">Topic ${lesson.topicNumber} · ${lesson.id}</span>
+            <span class="stage-pill ${stageBadgeClass}">${stageBadgeText}</span>
+          </div>
+          <div class="stage-bottom-bar">
+            <div class="stage-subtitle-box ${stageHideActive ? 'blurred' : ''}">
+              ${activeLine ? `
+                ${state.showJp ? `<div class="stage-sub-jp">${activeLine.kanji}</div>` : `<div class="stage-sub-jp" style="opacity:0.75;">(日本語字幕オフ)</div>`}
+                ${(state.showJp && state.showKanaSub && activeLine.kana !== activeLine.kanji) ? `<div class="stage-sub-kana">${activeLine.kana}</div>` : ''}
+                ${state.showRomaji ? `<div class="stage-sub-kana" style="color:#e2e8f0;">${activeLine.romaji}</div>` : ''}
+                ${state.showEn ? `<div class="stage-sub-en">${activeLine.en}</div>` : ''}
+              ` : `<div class="stage-sub-jp">${lesson.titleKanji}</div><div class="stage-sub-en">${lesson.titleEn}</div>`}
+            </div>
+            <div class="stage-play-actions">
+              <button class="btn sm pink" onclick="playDialogueFrom(0)">▶ 通し再生</button>
+              ${state.isPlayingAll ? `<button class="btn sm" onclick="stopAudio()">⏹ 停止</button>` : ''}
+            </div>
           </div>
         </div>
       `;
@@ -1886,29 +2280,42 @@
       const turn = ch.turns[state.chTurnIdx] || ch.turns[0];
       const maxSec = ch.countdownSec || 5;
       const ratio = Math.max(0, state.chCountdown / maxSec);
-      const circ = 2 * Math.PI * 48;
+      const circ = 2 * Math.PI * 36;
       const dashOffset = circ * (1 - ratio);
 
       const challengeHtml = turn ? `
         <div class="pov-stage">
-          <div class="pov-meta">FIRST-PERSON POV CHALLENGE · TURN ${state.chTurnIdx + 1} / ${ch.turns.length}</div>
-          <h3 class="pov-scene-title">🎬 ${ch.sceneTitle}</h3>
-          <div class="pov-bubble">
-            <div class="pov-npc-label">相手の発話 (NPC)</div>
-            <div class="pov-npc-text">${turn.npcKanji}</div>
-            ${turn.npcJa !== turn.npcKanji ? `<div style="font-size:13px; color:var(--step-blue); font-weight:600; margin-top:2px;">${turn.npcJa}</div>` : ''}
-            ${state.showRomaji ? `<div style="font-size:12.5px; color:#475569; margin-top:2px;">${turn.npcRomaji}</div>` : ''}
-            <div class="pov-npc-en">${turn.npcEn}</div>
-          </div>
+          <div class="pov-visual-stage">
+            <img class="stage-bg-img" src="${lessonImg}" alt="${ch.sceneTitle}" />
+            <div class="stage-scrim"></div>
 
-          <div class="countdown-wrap">
-            <svg width="116" height="116" viewBox="0 0 116 116">
-              <circle cx="58" cy="58" r="48" fill="#ffffff" stroke="#e2e8f0" stroke-width="9" />
-              <circle cx="58" cy="58" r="48" fill="none" stroke="${state.chCountdown <= 2 ? '#dc2626' : '#e24585'}" stroke-width="9"
-                stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}" stroke-linecap="round"
-                transform="rotate(-90 58 58)" style="transition: stroke-dashoffset 0.35s linear;" />
-            </svg>
-            <div class="countdown-num ${state.chCountdown <= 2 ? 'urgent' : ''}">${state.chCountdown}</div>
+            <div class="pov-stage-top">
+              <div>
+                <div class="pov-meta">FIRST-PERSON POV CHALLENGE · TURN ${state.chTurnIdx + 1} / ${ch.turns.length}</div>
+                <h3 class="pov-scene-title">🎬 ${ch.sceneTitle}</h3>
+              </div>
+              <div class="pov-ring-box" aria-label="残り${state.chCountdown}秒">
+                <div class="countdown-wrap">
+                  <svg width="100%" height="100%" viewBox="0 0 86 86">
+                    <circle cx="43" cy="43" r="36" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="7" />
+                    <circle cx="43" cy="43" r="36" fill="none" stroke="${state.chCountdown <= 2 ? '#f87171' : '#f472b6'}" stroke-width="7"
+                      stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}" stroke-linecap="round"
+                      transform="rotate(-90 43 43)" style="transition: stroke-dashoffset 0.35s linear;" />
+                  </svg>
+                  <div class="countdown-num ${state.chCountdown <= 2 ? 'urgent' : ''}">${state.chCountdown}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pov-stage-bottom">
+              <div class="pov-bubble">
+                <div class="pov-npc-label">💬 相手の発話 (NPC)</div>
+                <div class="pov-npc-text">${turn.npcKanji}</div>
+                ${turn.npcJa !== turn.npcKanji ? `<div class="pov-npc-kana">${turn.npcJa}</div>` : ''}
+                ${state.showRomaji ? `<div class="pov-npc-kana" style="color:#e2e8f0;">${turn.npcRomaji}</div>` : ''}
+                <div class="pov-npc-en">${turn.npcEn}</div>
+              </div>
+            </div>
           </div>
 
           <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
@@ -2097,18 +2504,30 @@
     function renderCultureModule() {
       const cards = (state.course.lessons || []).map(l => {
         const meta = getTopicMeta(l.topicNumber);
+        const cImg = (l.culture && l.culture.image) || l.image || getTopicImage(l.topicNumber);
         return `
-          <div class="vocab-card" style="flex-direction:column; border-top:4px solid ${meta.color};">
-            <div style="font-size:11.5px; font-weight:800; color:${meta.color};">Topic ${l.topicNumber} · ${l.id} (${l.topicJa})</div>
-            <div style="font-weight:800; font-size:16px;">${l.culture.titleJa} <span style="font-size:12.5px; color:var(--muted); font-weight:600;">(${l.culture.titleEn})</span></div>
-            <p style="margin:4px 0; font-size:13.5px;">${l.culture.summaryJa}</p>
-            ${(l.culture.tips || []).map(t => `<div style="font-size:12.5px; color:var(--teal); background:var(--teal-soft); padding:6px 10px; border-radius:8px; width:100%;">💡 ${t}</div>`).join("")}
-          </div>
+          <article class="culture-card" style="border-top:4px solid ${meta.color};">
+            <img class="culture-card-thumb" src="${cImg}" alt="Topic ${l.topicNumber} ${l.culture.titleJa}" loading="lazy" />
+            <div class="culture-card-body">
+              <div style="font-size:11.5px; font-weight:800; color:${meta.color};">Topic ${l.topicNumber} · ${l.id} (${l.topicJa})</div>
+              <div style="font-weight:800; font-size:16px;">${l.culture.titleJa} <span style="font-size:12.5px; color:var(--muted); font-weight:600;">(${l.culture.titleEn})</span></div>
+              <p style="margin:2px 0 4px; font-size:13.5px; line-height:1.55;">${l.culture.summaryJa}</p>
+              ${(l.culture.tips || []).map(t => `<div style="font-size:12.5px; color:var(--teal); background:var(--teal-soft); padding:6px 10px; border-radius:8px; width:100%;">💡 ${t}</div>`).join("")}
+            </div>
+          </article>
         `;
       }).join("");
       return `
         ${renderSubpageHeader("Life and Culture")}
-        <div class="section-title-bar"><div class="section-title-left"><h1>🏮 せいかつとぶんか (Life &amp; Culture)</h1></div></div>
+        <section class="culture-hero-banner" aria-label="Life and Culture Banner">
+          <img class="culture-hero-img" src="${getCultureImage()}" alt="せいかつとぶんか Life and Culture" />
+          <div class="culture-hero-scrim"></div>
+          <div class="culture-hero-content">
+            <div class="home-hero-badge">🏮 LIFE &amp; CULTURE · TOPIC 1–9</div>
+            <h1 style="margin:0 0 8px; font-family:var(--font-round); font-size:clamp(22px, 2.8vw, 30px); font-weight:800;">せいかつとぶんか (Life &amp; Culture)</h1>
+            <p style="margin:0; font-size:13.5px; color:rgba(248,250,252,0.92); line-height:1.55;">駅改札・コンビニ・温泉・カフェなど、日本語と一緒に知っておきたい日本の暮らしとマナーを全18課で学べます。</p>
+          </div>
+        </section>
         <div class="vocab-grid">${cards}</div>
       `;
     }
