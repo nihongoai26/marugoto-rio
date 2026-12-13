@@ -1,10 +1,13 @@
 # MARUGOTO+ 入門 A1
 
+> **必読（制作・運用 恒久ルール）**: 本リポジトリで作業するすべての開発者・AIエージェントは、作業着手前に必ず [**`docs/PRODUCTION_RULES.md`**](docs/PRODUCTION_RULES.md) を確認し厳守してください。
+
 オンライン日本語レッスン用の **まるごと+ 入門 A1（MARUGOTO+ Starter A1）** です。  
 公開サイト URL: https://nihongoai26.github.io/marugoto-rio/
 
 ## ファイル構成
 
+- `docs/PRODUCTION_RULES.md` — 制作・運用 恒久ルール（個人名禁止・実写POV動画・音声運用・実ブラウザスクショ確認ゲート等）
 - `index.html` — 1サイト統合Webアプリ（7モジュール2段構成 / まるごとのことば MY LIST / Teacher Mode / Practice → Challenge / 外部JSONフェッチ＋内蔵フォールバック）
 - `data/a1-course.json` — Topic 1（にほんご）〜 Topic 9（やすみのひ2）の全18課データ・イントロダクション5タブ・ひらがな/カタカナ・訂正フレーズ
 - `README.md` — 本ドキュメント（編集・反映手順）
