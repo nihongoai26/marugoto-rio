@@ -1,11 +1,12 @@
 # TABI+（旅の日本語）Layer 1.5 — Reusable Production Prompt Architecture (`PROMPT_TEMPLATES.md`)
 
-> **Mandatory Gates (Rule #14 & Rule #15)**:
+> **Mandatory Gates (Rule #14, Rule #15 & Rule #16)**:
 > - **Rule #14**: No image or video asset for TABI+ (L01–L08) may be generated via ad-hoc prompting. Every lesson must first instantiate a concrete Layer 1.5 spec (`docs/tabi_plus/Lxx_STORYBOARD_AND_PROMPTS.md`) derived strictly from `docs/tabi_plus/L1_SCRIPTS_L01_L08.md` and the reusable templates in this file.
 > - **Rule #15**: Every static slide (Slides 1–4: Templates B, C, D, E) **must** be generated in **two paired editions** from the exact same `KEYFRAME_CLEAN`:
 >   - **Variant R (Romaji Edition — ABC Primary)**: Large, clear **Romaji** as the primary reading line + **small hiragana** directly below (for zero-beginner travelers who have not learned kana yet).
 >   - **Variant J (Kana/Kanji Edition)**: Clean **Japanese Kana/Kanji** as the primary reading line (for learners practicing Japanese script).
 >   - Web deliverables (Layer 4) must always provide a 1-tap **`ABC / かな / 漢字`** script toggle.
+> - **Rule #16**: In `KEYFRAME_CLEAN`, `SLIDE_CHALLENGE`, and all live-action POV videos (`VIDEO_CUT_1` / `VIDEO_CUT_2`), the Japanese interlocutor **must maintain unbroken direct eye contact straight into the camera lens** for the entire shot (during greeting, during the 3–8s silent listening beat, and during the nod/response) — never looking sideways, away from the camera, or at other staff. In addition, wide-composition `KEYFRAME_CLEAN` is reserved for cover slides; POV videos and challenge reference cuts **must be framed tight at chest-up bust-up distance (`medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level`)** — never let the speaker talk from a distant wide shot.
 
 ## Global Visual Craft & Non-Negotiable Constraints
 
@@ -21,6 +22,7 @@ All templates (A–F) inherit these global standards across L01–L08:
 8. **Exact Layer 1 Verbatim Text**: Any Romaji or Japanese text rendered on Templates B, C, D, or E must match `docs/tabi_plus/L1_SCRIPTS_L01_L08.md` character-for-character.
 9. **Zero Personal Names**: Never include personal names in prompts, visible badges, name tags, or on-screen text.
 10. **Zero English Speech in Video**: Video prompts must enforce Japanese-only speech (or silent listening beats) with zero English audio and zero on-screen text/subtitles; final web/slide delivery strips video audio via `ffmpeg -an` and syncs native Japanese MP3 tracks.
+11. **Unbroken Direct Camera Eye Contact & 1m Conversational Distance (Rule #16)**: In `KEYFRAME_CLEAN` and all POV videos (`VIDEO_CUT_1` / `VIDEO_CUT_2`), the Japanese interlocutor must maintain **unbroken direct eye contact straight into the camera lens** throughout the entire shot (speaking beats, silent listening windows, and gestures/nods) — sideways glances, looking off-camera, or looking at other staff are strictly prohibited. Reserve wide `KEYFRAME_CLEAN` framing for cover slides; POV videos and challenge cuts must frame the speaker in a tight **chest-up bust-up (`medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level`)**, never a distant wide shot.
 
 ---
 
@@ -53,12 +55,13 @@ Layer 1.5 Spec (Lxx_STORYBOARD_AND_PROMPTS.md)
 - **Image References**: None (first generation in the lesson pipeline).
 - **Hard Constraints**:
   - **ZERO text, ZERO logos, ZERO typography, ZERO UI overlays, ZERO watermarks** anywhere in the frame.
+  - **Mandatory Direct Camera Eye Contact (Rule #16)**: The subject must look straight into the camera lens with unbroken direct eye contact so the learner feels addressed directly. Sideways glances, looking off-camera, or looking toward other staff are strictly forbidden.
   - Real-world background environmental signage (if present) must remain softly out of focus (shallow depth-of-field bokeh) with no added graphic overlays.
   - Reserve clean open negative space on one side of the frame (typically upper-left or upper-right) so downstream `SLIDE_COVER` and `SLIDE_CHALLENGE` can place restrained typography/cards without obscuring faces.
 
 ### Fixed Variable Slots
 - `{{LOCATION}}`: Specific Japanese venue, architectural details, and background atmosphere.
-- `{{CHARACTER_DESC}}`: Subject(s), age range, posture, expression, wardrobe, and gaze direction.
+- `{{CHARACTER_DESC}}`: Subject(s), age range, posture, expression, wardrobe, and locked direct gaze straight into the camera lens (Rule #16).
 - `{{PROPS}}`: Authentic scene-specific real-world objects grounded in the lesson.
 - `{{LIGHTING}}`: Time of day, direction, softness, and color temperature of natural Japanese daylight.
 - `{{CAMERA_LENS}}`: Default — `35mm cinema lens, f/2.0 shallow depth of field, eye-level natural framing, natural Japanese daylight, subtle film grain`.
@@ -68,11 +71,11 @@ Layer 1.5 Spec (Lxx_STORYBOARD_AND_PROMPTS.md)
 ```text
 Editorial live-action photograph in the style of Casa BRUTUS and Kinfolk magazine, 16:9 widescreen composition.
 Setting: {{LOCATION}}.
-Subject: {{CHARACTER_DESC}}.
+Subject: {{CHARACTER_DESC}}, maintaining unbroken direct eye contact straight into the camera lens.
 Props & environment details: {{PROPS}}.
 Lighting & color: {{LIGHTING}}. Balanced, natural skin tones, muted architectural neutrals, authentic Japanese atmosphere.
 Camera: {{CAMERA_LENS}}. Clean open negative space in the upper frame for balanced editorial composition.
-Strict constraints: Photorealistic live-action photography only, real human appearance, no anime or illustration style. ZERO text, ZERO logos, ZERO typography, ZERO UI overlays, ZERO watermarks, ZERO readable name tags anywhere in the image. Keep any distant environmental signage softly blurred in natural bokeh.
+Strict constraints: Photorealistic live-action photography only, real human appearance, no anime or illustration style. Mandatory Rule #16 eye contact: subject MUST maintain unbroken direct eye contact straight into the camera lens (NO sideways glance, NO looking away from the camera, NO looking at off-screen staff). ZERO text, ZERO logos, ZERO typography, ZERO UI overlays, ZERO watermarks, ZERO readable name tags anywhere in the image. Keep any distant environmental signage softly blurred in natural bokeh.
 ```
 
 ---
@@ -250,7 +253,7 @@ Strict constraints: Photorealistic live-action photography. Do NOT write any ful
 
 ## Template F: Live-Action POV Video — Cut 1 (0–10s) & Cut 2 (10–20s Last-Frame Extension)
 
-- **Purpose**: Seamless 20-second photorealistic first-person POV speaking challenge video composed of two linked 10-second clips (Rule #2, Rule #3, Rule #4, Rule #14).
+- **Purpose**: Seamless 20-second photorealistic first-person POV speaking challenge video composed of two linked 10-second clips (Rule #2, Rule #3, Rule #4, Rule #14, Rule #16).
 - **Hard Constraints**:
   1. **Cut 1 MUST start from `KEYFRAME_CLEAN`** (`image_references: [KEYFRAME_CLEAN]`). **NEVER** start from `SLIDE_COVER` or any image with text/UI.
   2. **Cut 2 MUST continue directly from Cut 1's last frame** (extracted via `ffmpeg -sseof -0.1 -i cut1.mp4 -frames:v 1 cut1_lastframe.png` or via `video_references: [cut1.mp4]`), locking identical actor, uniform, lighting, camera position, and background.
@@ -259,6 +262,8 @@ Strict constraints: Photorealistic live-action photography. Do NOT write any ful
   5. **ZERO on-screen text**, zero subtitles, zero watermarks, zero UI overlays.
   6. **Explicit second-by-second blocking** required in both cuts.
   7. **Audio Post-Processing (Rule #3)**: Always strip video audio (`ffmpeg -an`) before web/slide integration and sync native Japanese MP3 tracks (generated via Chrome AI Studio / TTS) to guarantee 0% risk of foreign-language artifacts.
+  8. **Unbroken Direct Camera Eye Contact (Rule #16 — TOP PRIORITY)**: The Japanese interlocutor **MUST** maintain unbroken direct eye contact straight into the camera lens for the **entire shot** — during the opening greeting (`0–3s`), during the silent listening beat (`3–8s`), and during the nod/response/transition (`8–10s` and throughout Cut 2). Sideways glances, looking away from the camera, or looking at other staff are strictly forbidden; even during hand gestures, the actor's eyes stay locked straight onto the camera lens.
+  9. **Conversational Camera Distance — Bust-Up 1m Framing (Rule #16)**: Wide-composition `KEYFRAME_CLEAN` is for cover slides; POV videos (`VIDEO_CUT_1` / `VIDEO_CUT_2`) and challenge reference cuts **MUST** frame the speaker close at **chest-up bust-up (`medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level`)**. Never generate a POV speaking clip from a distant wide shot.
 
 ### Fixed Variable Slots — Cut 1 (0–10s)
 - `{{LOCATION_LIGHTING}}`: Venue and natural lighting matching `KEYFRAME_CLEAN`.
@@ -270,14 +275,14 @@ Strict constraints: Photorealistic live-action photography. Do NOT write any ful
 ### Prompt Template (`VIDEO_CUT_1` — 0–10s)
 
 ```text
-First-person POV live-action video continuing directly from the referenced KEYFRAME_CLEAN frame, 16:9 widescreen, 35mm cinema camera locked at eye level with subtle natural handheld micro-movement.
+First-person POV live-action video continuing from the referenced KEYFRAME_CLEAN subject/setting (reframed tight to chest-up bust-up — medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level; never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
 Setting & lighting: {{LOCATION_LIGHTING}}.
-Subject: {{ACTOR_CONTINUITY}} — a real Japanese person, photorealistic live-action footage.
+Subject: {{ACTOR_CONTINUITY}} — a real Japanese person, photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire 10-second shot.
 Second-by-second blocking:
-- 0–3s: {{CUT1_0_3S_ACTION}}
-- 3–8s: {{CUT1_3_8S_ACTION}} (silent listening beat: actor remains silent, holding warm, attentive eye contact with natural blinking and a gentle encouraging nod while waiting for the viewer to speak).
-- 8–10s: {{CUT1_8_10S_ACTION}} (hold the clean transition gesture steadily through second 10 for seamless continuation).
-Strict constraints: Real Japanese human, photorealistic live-action only. Speak ONLY natural Japanese during speaking beats — ZERO English speech, ZERO foreign words. ZERO on-screen text, ZERO subtitles, ZERO logos, ZERO UI overlays.
+- 0–3s: {{CUT1_0_3S_ACTION}} (eyes locked straight into the camera lens throughout the greeting).
+- 3–8s: {{CUT1_3_8S_ACTION}} (silent listening beat: actor remains completely silent, maintaining unbroken direct eye contact straight into the camera lens with natural blinking and a gentle encouraging nod while waiting for the viewer to speak).
+- 8–10s: {{CUT1_8_10S_ACTION}} (keep eyes locked straight into the camera lens during the nod/response and hold the clean transition gesture steadily through second 10 for seamless continuation).
+Strict constraints: Real Japanese human, photorealistic live-action only. MANDATORY Rule #16 eye contact: maintain unbroken direct eye contact straight into the camera lens for the ENTIRE shot (during greeting, during the 3–8s silent listening beat, and during the nod/response) — NEVER look sideways, NEVER look away from the camera, NEVER look at off-screen staff. Speak ONLY natural Japanese during speaking beats — ZERO English speech, ZERO foreign words. ZERO on-screen text, ZERO subtitles, ZERO logos, ZERO UI overlays.
 ```
 
 ### Fixed Variable Slots — Cut 2 (10–20s Last-Frame Extension)
@@ -288,10 +293,10 @@ Strict constraints: Real Japanese human, photorealistic live-action only. Speak 
 ### Prompt Template (`VIDEO_CUT_2` — 10–20s Last-Frame Extension)
 
 ```text
-Seamless direct continuation from the exact final frame of Cut 1 (identical real Japanese actor, uniform, lighting, camera angle, depth of field, and background — zero jump cut, zero wardrobe or lighting shift), 16:9 widescreen, 35mm cinema eye-level POV.
+Seamless direct continuation from the exact final frame of Cut 1 (identical real Japanese actor, uniform, lighting, camera angle, depth of field, and background — zero jump cut, zero wardrobe or lighting shift), 16:9 widescreen, medium close-up (bust-up), 50mm lens, 1m face-to-face conversational distance, centered eye-level POV.
 Second-by-second blocking:
-- 0–3s (timeline 10–13s): {{CUT2_10_13S_ACTION}}
-- 3–8s (timeline 13–18s): {{CUT2_13_18S_ACTION}}
-- 8–10s (timeline 18–20s): {{CUT2_18_20S_ACTION}}
-Strict constraints: Maintain 100% visual continuity with Cut 1's last frame. Real Japanese human, photorealistic live-action only. Speak ONLY natural Japanese during speaking beats — ZERO English speech, ZERO foreign words. ZERO on-screen text, ZERO subtitles, ZERO logos, ZERO UI overlays.
+- 0–3s (timeline 10–13s): {{CUT2_10_13S_ACTION}} (eyes remain locked straight into the camera lens throughout).
+- 3–8s (timeline 13–18s): {{CUT2_13_18S_ACTION}} (maintain unbroken direct eye contact straight into the camera lens throughout the silent listening beat and nod).
+- 8–10s (timeline 18–20s): {{CUT2_18_20S_ACTION}} (maintain unbroken direct eye contact straight into the camera lens through the warm nod and closing beat).
+Strict constraints: Maintain 100% visual continuity with Cut 1's last frame. Real Japanese human, photorealistic live-action only. MANDATORY Rule #16 eye contact: maintain unbroken direct eye contact straight into the camera lens for the ENTIRE shot (during speaking, during the silent listening beat, and during the nod/response) — NEVER look sideways, NEVER look away from the camera, NEVER look at off-screen staff. Speak ONLY natural Japanese during speaking beats — ZERO English speech, ZERO foreign words. ZERO on-screen text, ZERO subtitles, ZERO logos, ZERO UI overlays.
 ```

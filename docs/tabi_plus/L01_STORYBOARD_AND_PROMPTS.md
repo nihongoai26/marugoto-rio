@@ -4,7 +4,7 @@
 > - **Layer 0**: `docs/tabi_plus/L0_CURRICULUM.md` (`L01: 空港・バス`)
 > - **Layer 1 SSOT**: `docs/tabi_plus/L1_SCRIPTS_L01_L08.md` (`L01` — True Zero-Beginner A1: `〜は どこですか？` / `〜ですか？`)
 > - **Templates**: `docs/tabi_plus/PROMPT_TEMPLATES.md` (Templates A–F, Dual-Edition Variant R & Variant J)
-> - **Governance**: `docs/PRODUCTION_RULES.md` (Rules #1–#15)
+> - **Governance**: `docs/PRODUCTION_RULES.md` (Rules #1–#16)
 
 ---
 
@@ -42,6 +42,7 @@ All L01 slides (both Variant R and Variant J) and video clips must lock to this 
 > - **Cut 2 MUST continue from Cut 1's exact last frame** (`ffmpeg -sseof -0.1 -i L01_cut1_raw.mp4 -frames:v 1 L01_cut1_lastframe.png`, or `video_references`).
 > - **Audio Strategy (Rule #3)**: Generate with Japanese-only / silent listening beats, then strip the raw video audio track (`ffmpeg -an`) and synchronize native Japanese MP3 audio generated via Chrome AI Studio / TTS.
 > - **True A1 Audio Lock (Rule #15)**: Every spoken line uses ONLY the exact ultra-short A1 lines from `L1_SCRIPTS_L01_L08.md` (zero N4 grammar).
+> - **Unbroken Direct Camera Eye Contact & 1m Bust-Up Distance (Rule #16)**: The staff member MUST maintain unbroken direct eye contact straight into the camera lens throughout `KEYFRAME_CLEAN`, `VIDEO_CUT_1`, and `VIDEO_CUT_2` (greeting, silent listening beats, and gestures/nods) — zero sideways glances, zero looking off-camera, zero looking at other staff. Wide `KEYFRAME_CLEAN` is for the cover slide; POV videos and challenge cuts MUST be framed tight at **medium close-up (chest-up bust-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level)** — never a distant wide shot.
 
 ### Cut 1 (`L01_cut1.mp4` — `00:00` to `00:10`)
 
@@ -85,11 +86,11 @@ ffmpeg -f concat -safe 0 -i concat_L01.txt -c copy L01_pov_20s_mute.mp4
 ```text
 Editorial live-action photograph in the style of Casa BRUTUS and Kinfolk magazine, 16:9 widescreen composition.
 Setting: Haneda Airport Terminal 3 Arrivals Concourse in Tokyo — spacious glass-walled arrival hall with clean Japanese architectural lines, a warm pale-wood and light-stone information counter in the foreground, polished pale tile floors, and distant softly out-of-focus airport bus terminal wayfinding in the deep background.
-Subject: A real Japanese airport information staff member (late 20s to early 30s) standing naturally behind the information counter slightly right-of-center, wearing a neat tailored navy-blue airport uniform jacket, crisp white collared shirt, understated burgundy-slate neckerchief, and a small blank lanyard. Calm, warm, approachable expression, natural posture, looking directly toward the camera at eye level.
+Subject: A real Japanese airport information staff member (late 20s to early 30s) standing naturally behind the information counter slightly right-of-center, wearing a neat tailored navy-blue airport uniform jacket, crisp white collared shirt, understated burgundy-slate neckerchief, and a small blank lanyard. Calm, warm, approachable expression, natural posture, maintaining unbroken direct eye contact straight into the camera lens at eye level.
 Props & environment details: On the clean information counter sit a neatly folded airport limousine bus route leaflet and a small blank desk tray. Softly blurred travelers moving far in the background.
 Lighting & color: Soft morning natural Japanese daylight streaming diagonally through floor-to-ceiling terminal windows, gentle architectural reflections, balanced natural skin tones, muted off-white, wood, and slate-navy palette.
 Camera: 35mm cinema lens, f/2.0 shallow depth of field, eye-level natural framing, subtle film grain. Open, uncluttered sunlit architectural negative space in the upper-left third of the frame.
-Strict constraints: Photorealistic live-action photography only, real human appearance, no anime or illustration style. ZERO text, ZERO logos, ZERO typography, ZERO UI overlays, ZERO watermarks, ZERO readable name tags anywhere in the image. Keep distant environmental signage softly blurred in natural bokeh.
+Strict constraints: Photorealistic live-action photography only, real human appearance, no anime or illustration style. Mandatory Rule #16 eye contact: subject MUST maintain unbroken direct eye contact straight into the camera lens (NO sideways glance, NO looking away from the camera, NO looking at off-screen staff). ZERO text, ZERO logos, ZERO typography, ZERO UI overlays, ZERO watermarks, ZERO readable name tags anywhere in the image. Keep distant environmental signage softly blurred in natural bokeh.
 ```
 
 ---
@@ -202,14 +203,14 @@ Strict constraints: Photorealistic live-action photography. Do NOT write any ful
 - **Image References**: `["L01_keyframe_clean.png"]` *(NEVER use `L01_slide1_cover`)*
 
 ```text
-First-person POV live-action video continuing directly from the referenced KEYFRAME_CLEAN frame, 16:9 widescreen, 35mm cinema camera locked at eye level with subtle natural handheld micro-movement.
+First-person POV live-action video continuing from the referenced KEYFRAME_CLEAN subject/setting (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
 Setting & lighting: Haneda Airport Terminal 3 Arrivals Concourse bathed in soft morning natural Japanese daylight through glass walls, warm wood-and-stone information counter with a folded airport bus route leaflet in the foreground, softly blurred concourse signage and distant travelers in the background.
-Subject: The exact same real Japanese airport information staff member from KEYFRAME_CLEAN (late 20s to early 30s, neat navy airport uniform jacket, white collared shirt, understated neckerchief, blank lanyard), photorealistic live-action footage.
+Subject: The exact same real Japanese airport information staff member from KEYFRAME_CLEAN (late 20s to early 30s, neat navy airport uniform jacket, white collared shirt, understated neckerchief, blank lanyard), photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire shot.
 Second-by-second blocking:
-- 0–3s: The staff member looks up warmly into the camera lens, offers a polite slight nod, and gives a brief natural Japanese greeting ("Konnichiwa") with a gentle welcoming smile.
-- 3–8s: Silent listening beat — the staff member remains completely silent, holding warm, attentive eye contact with natural blinking, calm breathing, and a slight encouraging head tilt while waiting for the viewer to ask where the bus is.
-- 8–10s: The staff member nods naturally in recognition with a warm expression and smoothly begins raising an open right palm toward the right side of the concourse, holding this clean transition posture steadily through second 10 for seamless continuation.
-Strict constraints: Real Japanese human, photorealistic live-action only. Speak ONLY natural Japanese during the opening greeting — ZERO English speech, ZERO foreign words. ZERO on-screen text, ZERO subtitles, ZERO logos, ZERO UI overlays.
+- 0–3s: Keeping unbroken direct eye contact straight into the camera lens, the staff member offers a polite slight nod and gives a brief natural Japanese greeting ("Konnichiwa") with a gentle welcoming smile.
+- 3–8s: Silent listening beat — the staff member remains completely silent, maintaining unbroken direct eye contact straight into the camera lens with natural blinking, calm breathing, and a slight encouraging head tilt while waiting for the viewer to ask where the bus is.
+- 8–10s: Keeping eyes locked straight into the camera lens, the staff member nods naturally in recognition with a warm expression and smoothly begins raising an open right palm toward the right side of the concourse (without turning eyes away from the lens), holding this clean transition posture steadily through second 10 for seamless continuation.
+Strict constraints: Real Japanese human, photorealistic live-action only. MANDATORY Rule #16 eye contact: maintain unbroken direct eye contact straight into the camera lens for the ENTIRE shot (during greeting, during the 3–8s silent listening beat, and during the nod/gesture) — NEVER look sideways, NEVER look away from the camera, NEVER look at off-screen staff. Speak ONLY natural Japanese during the opening greeting — ZERO English speech, ZERO foreign words. ZERO on-screen text, ZERO subtitles, ZERO logos, ZERO UI overlays.
 ```
 
 ---
@@ -219,10 +220,10 @@ Strict constraints: Real Japanese human, photorealistic live-action only. Speak 
 - **Image / Video References**: `["L01_cut1_lastframe.png"]` (or `video_references: ["L01_cut1_raw.mp4"]`)
 
 ```text
-Seamless direct continuation from the exact final frame of Cut 1 (identical real Japanese airport staff member, navy uniform jacket, white collared shirt, Haneda Terminal 3 information counter, folded airport bus route leaflet, morning daylight, eye-level camera position, and shallow depth of field — zero jump cut, zero wardrobe or lighting shift), 16:9 widescreen, 35mm cinema eye-level POV.
+Seamless direct continuation from the exact final frame of Cut 1 (identical real Japanese airport staff member, navy uniform jacket, white collared shirt, Haneda Terminal 3 information counter, folded airport bus route leaflet, morning daylight, centered eye-level camera position, and shallow depth of field — zero jump cut, zero wardrobe or lighting shift), 16:9 widescreen, medium close-up (bust-up), 50mm lens, 1m face-to-face conversational distance, centered eye-level POV.
 Second-by-second blocking:
-- 0–3s (timeline 10–13s): Continuing smoothly from the raised open-palm transition gesture of Cut 1, the staff member gestures smoothly toward the right side of the concourse with polite, natural Japanese hand movement while speaking briefly in clear natural Japanese ("Asoko desu. Migi desu.").
-- 3–7s (timeline 13–17s): Silent listening beat — the staff member lowers their hand gently onto the counter and looks back into the camera with a warm, attentive smile while waiting for the viewer's short confirmation question.
-- 7–10s (timeline 17–20s): The staff member nods brightly in warm confirmation ("Hai, sō desu!"), smiles genuinely, and gives a polite slight Japanese bow to conclude the interaction naturally.
-Strict constraints: Maintain 100% visual continuity with Cut 1's last frame. Real Japanese human, photorealistic live-action only. Speak ONLY natural Japanese during speaking beats — ZERO English speech, ZERO foreign words. ZERO on-screen text, ZERO subtitles, ZERO logos, ZERO UI overlays.
+- 0–3s (timeline 10–13s): Continuing smoothly from the raised open-palm transition gesture of Cut 1, the staff member gestures politely toward the right side of the concourse with an open hand while keeping unbroken direct eye contact straight into the camera lens and speaking briefly in clear natural Japanese ("Asoko desu. Migi desu.").
+- 3–7s (timeline 13–17s): Silent listening beat — the staff member lowers their hand gently onto the counter while maintaining unbroken direct eye contact straight into the camera lens with a warm, attentive smile, waiting for the viewer's short confirmation question.
+- 7–10s (timeline 17–20s): Keeping eyes locked straight into the camera lens, the staff member nods brightly in warm confirmation ("Hai, sō desu!"), smiles genuinely, and gives a polite slight Japanese bow returning gaze straight to the lens to conclude the interaction naturally.
+Strict constraints: Maintain 100% visual continuity with Cut 1's last frame. Real Japanese human, photorealistic live-action only. MANDATORY Rule #16 eye contact: maintain unbroken direct eye contact straight into the camera lens for the ENTIRE shot (during speaking, during the silent listening beat, and during the nod/response) — NEVER look sideways, NEVER look away from the camera, NEVER look at off-screen staff. Speak ONLY natural Japanese during speaking beats — ZERO English speech, ZERO foreign words. ZERO on-screen text, ZERO subtitles, ZERO logos, ZERO UI overlays.
 ```
