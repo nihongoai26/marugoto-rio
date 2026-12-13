@@ -981,9 +981,9 @@
       background: #0f172a;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 14px 16px;
-      text-align: left;
+      justify-content: flex-end;
+      padding: 0;
+      text-align: center;
       position: relative;
       overflow: hidden;
     }
@@ -993,91 +993,80 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 35%;
+      object-position: center 25%;
       display: block;
     }
-    .stage-scrim {
+    .cinema-scrim {
       position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(15, 23, 42, 0.52) 0%,
-        rgba(15, 23, 42, 0.06) 36%,
-        rgba(15, 23, 42, 0.22) 60%,
-        rgba(15, 23, 42, 0.84) 100%
-      );
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 24%;
+      min-height: 76px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0) 100%);
       pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.22s ease;
     }
-    .stage-top-bar {
+    .cinema-scrim.hidden {
+      opacity: 0;
+    }
+    .cinema-subtitle {
       position: relative;
       z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      width: 100%;
+      text-align: center;
+      padding: 0 22px 14px;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
     }
-    .stage-pill {
+    .cinema-subtitle.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cinema-sub-jp {
+      font-family: var(--font-round);
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.88), 0 2px 12px rgba(0, 0, 0, 0.55);
+    }
+    .scene-poster .cinema-sub-jp {
+      font-size: 17px;
+    }
+    .cinema-sub-kana {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 2px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.88);
+    }
+    .cinema-sub-en {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(241, 245, 249, 0.92);
+      margin-top: 2px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.88);
+    }
+    .stage-turn-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(15, 23, 42, 0.68);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-    .stage-pill.speaking {
-      background: rgba(13, 71, 161, 0.88);
-      border-color: rgba(147, 197, 253, 0.6);
-    }
-    .stage-pill.user-turn {
-      background: rgba(226, 69, 133, 0.92);
-      border-color: rgba(251, 207, 232, 0.7);
-    }
-    .stage-bottom-bar {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .stage-subtitle-box {
-      flex: 1;
-      min-width: 0;
-      background: rgba(15, 23, 42, 0.74);
+      gap: 5px;
+      background: rgba(226, 69, 133, 0.72);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 12px;
-      padding: 10px 14px;
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       color: #fff;
-    }
-    .stage-sub-jp {
-      font-family: var(--font-round);
-      font-size: 17px;
+      font-size: 11px;
       font-weight: 800;
-      line-height: 1.38;
-      color: #fff;
-    }
-    .stage-sub-kana {
-      font-size: 12px;
-      color: #bfdbfe;
-      font-weight: 600;
-      margin-top: 2px;
-    }
-    .stage-sub-en {
-      font-size: 12px;
-      color: rgba(226, 232, 240, 0.9);
-      margin-top: 2px;
-    }
-    .stage-play-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
     }
     .video-frame-wrap {
       position: relative;
@@ -1276,13 +1265,35 @@
     }
     .next-step-bar:hover { background: var(--pink-bar-hover); }
 
-    /* ===== Step 2 Challenge (Rich 16:9 Illustrated POV Stage) ===== */
+    /* ===== Step 2 Challenge (Minimal Cinema 16:9 POV Stage) ===== */
     .pov-stage {
       background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
       border: 2px solid #cbd5e1;
       border-radius: 16px;
       padding: 18px;
       text-align: center;
+    }
+    .pov-header-bar {
+      max-width: 900px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+    .pov-outer-title {
+      font-family: var(--font-round);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0;
+    }
+    .pov-outer-turn {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
     }
     .pov-visual-stage {
       position: relative;
@@ -1295,54 +1306,56 @@
       box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 16px 18px;
-      text-align: left;
+      justify-content: flex-end;
+      padding: 0;
+      text-align: center;
     }
-    .pov-stage-top {
-      position: relative;
+    .pov-turn-micro {
+      position: absolute;
+      top: 12px;
+      left: 14px;
       z-index: 2;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .pov-meta {
-      display: inline-block;
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #fde68a;
       font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 4px 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.84);
+      background: rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 2px 9px;
       border-radius: 999px;
-    }
-    .pov-scene-title {
-      font-family: var(--font-round);
-      font-size: 19px;
-      font-weight: 800;
-      color: #fff;
-      margin: 6px 0 0;
-      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.7);
+      pointer-events: none;
     }
     .pov-ring-box {
-      position: relative;
-      width: 92px;
-      height: 92px;
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      z-index: 3;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(8px);
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.45);
-      flex-shrink: 0;
+      background: rgba(15, 23, 42, 0.36);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
       display: grid;
       place-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.92);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    }
+    .pov-ring-box.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
     }
     .countdown-wrap {
       position: relative;
-      width: 86px;
-      height: 86px;
+      width: 76px;
+      height: 76px;
     }
     .countdown-num {
       position: absolute;
@@ -1352,131 +1365,20 @@
       align-items: center;
       justify-content: center;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 24px;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1;
-    }
-    .countdown-num.urgent { color: #fca5a5; }
-    .countdown-sub {
-      font-size: 8.5px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      color: #cbd5e1;
-      margin-top: 3px;
-      text-transform: uppercase;
-    }
-    .pov-badges-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-    .pov-video-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(16, 185, 129, 0.9);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
-    }
-    .pov-phase-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #e2e8f0;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-    .pov-phase-pill.npc {
-      background: rgba(2, 132, 199, 0.92);
-      border-color: rgba(186, 230, 253, 0.7);
-      color: #fff;
-    }
-    .pov-phase-pill.your-turn {
-      background: rgba(225, 29, 72, 0.94);
-      border-color: rgba(254, 205, 211, 0.85);
-      color: #fff;
-      animation: povPulse 1.05s ease-in-out infinite;
-    }
-    .pov-phase-pill.done {
-      background: rgba(5, 150, 105, 0.92);
-      border-color: rgba(167, 243, 208, 0.75);
-      color: #fff;
-    }
-    @keyframes povPulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
-      50% { transform: scale(1.03); box-shadow: 0 0 0 8px rgba(244, 63, 94, 0); }
-    }
-    .pov-your-turn-banner {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      padding: 9px 14px;
-      border-radius: 12px;
-      background: linear-gradient(90deg, rgba(225, 29, 72, 0.95), rgba(244, 63, 94, 0.92));
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-      color: #fff;
-      font-family: var(--font-round);
-      font-size: 14px;
-      font-weight: 800;
-      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.45);
-    }
-    .pov-your-turn-banner.show {
-      display: flex;
-    }
-    .pov-stage-bottom {
-      position: relative;
-      z-index: 2;
-    }
-    .pov-bubble {
-      max-width: 100%;
-      margin: 0;
-      background: rgba(15, 23, 42, 0.76);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 14px;
-      padding: 14px 18px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
-      color: #fff;
-    }
-    .pov-npc-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #93c5fd;
-      margin-bottom: 4px;
-    }
-    .pov-npc-text {
-      font-family: var(--font-round);
       font-size: 21px;
       font-weight: 800;
       color: #ffffff;
-      line-height: 1.38;
+      line-height: 1.05;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
     }
-    .pov-npc-kana {
-      font-size: 13px;
-      color: #bfdbfe;
-      font-weight: 600;
-      margin-top: 2px;
-    }
-    .pov-npc-en {
-      font-size: 13px;
-      color: rgba(226, 232, 240, 0.9);
-      margin-top: 4px;
+    .countdown-num.urgent { color: #fca5a5; }
+    .countdown-sub {
+      font-family: var(--font-round);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 2px;
     }
     .pov-reveal {
       max-width: 620px;
@@ -1709,23 +1611,23 @@
       .home-hero-sub { font-size: 13px; margin-bottom: 14px; }
       .culture-hero-banner { aspect-ratio: auto; min-height: 220px; }
       .culture-hero-content { padding: 18px; }
-      .scene-poster { aspect-ratio: auto; min-height: 330px; padding: 10px; gap: 112px; }
+      .scene-poster { aspect-ratio: 16 / 9; min-height: 200px; padding: 0; }
       .scene-poster .stage-bg-img, .pov-visual-stage .stage-bg-img,
-      .scene-poster .stage-bg-video, .pov-visual-stage .stage-bg-video { object-position: center 22%; }
-      .stage-pill { font-size: 10.5px; padding: 3px 8px; }
-      .stage-bottom-bar { flex-direction: column; align-items: stretch; gap: 8px; }
-      .stage-play-actions { justify-content: flex-end; }
-      .stage-subtitle-box { padding: 8px 11px; }
-      .stage-sub-jp { font-size: 14.5px; }
-      .pov-stage { padding: 12px; }
-      .pov-visual-stage { aspect-ratio: auto; min-height: 365px; padding: 10px 12px; gap: 112px; }
-      .pov-meta { font-size: 9.5px; padding: 3px 8px; }
-      .pov-scene-title { font-size: 14px; }
-      .pov-ring-box { width: 64px; height: 64px; }
-      .countdown-wrap { width: 60px; height: 60px; }
-      .countdown-num { font-size: 22px; }
-      .pov-bubble { padding: 10px 12px; }
-      .pov-npc-text { font-size: 16px; }
+      .scene-poster .stage-bg-video, .pov-visual-stage .stage-bg-video { object-position: center 20%; }
+      .cinema-scrim { height: 28%; min-height: 58px; }
+      .cinema-subtitle { padding: 0 12px 10px; }
+      .cinema-sub-jp { font-size: 14.5px; }
+      .scene-poster .cinema-sub-jp { font-size: 13.5px; }
+      .cinema-sub-kana { font-size: 10.5px; }
+      .cinema-sub-en { font-size: 10.5px; }
+      .pov-stage { padding: 10px; }
+      .pov-outer-title { font-size: 13.5px; }
+      .pov-visual-stage { aspect-ratio: 16 / 9; min-height: 205px; padding: 0; }
+      .pov-turn-micro { top: 8px; left: 10px; font-size: 10px; padding: 2px 7px; }
+      .pov-ring-box { top: 8px; right: 10px; width: 60px; height: 60px; }
+      .countdown-wrap { width: 56px; height: 56px; }
+      .countdown-num { font-size: 16px; }
+      .countdown-sub { font-size: 7.5px; margin-bottom: 1px; }
     }
   </style>
 </head>
@@ -1910,6 +1812,7 @@
       chTimer: null,
       chShowHint: false,
       chShowModel: false,
+      chSubtitles: true,
       myList: JSON.parse(localStorage.getItem("marugoto_rio_mylist_v1") || "[]"),
       myListOnly: false,
       flashHideEn: false,
@@ -2214,48 +2117,38 @@
       const ratio = Math.max(0, Math.min(1, state.chCountdown / maxSec));
       const circ = 2 * Math.PI * 36;
       const dashOffset = circ * (1 - ratio);
+      const isYourTurn = state.chPhase === "your_turn";
+
+      const ringBox = document.getElementById("chRingBox");
+      if (ringBox) {
+        ringBox.classList.toggle("visible", isYourTurn);
+        ringBox.setAttribute("aria-hidden", isYourTurn ? "false" : "true");
+      }
 
       const ringCircle = document.getElementById("chRingCircle");
       if (ringCircle) {
         ringCircle.setAttribute("stroke-dashoffset", String(dashOffset));
-        const strokeColor = state.chPhase === "npc"
-          ? "#38bdf8"
-          : (state.chPhase === "done"
-            ? "#10b981"
-            : (state.chCountdown <= 2 ? "#f87171" : "#f472b6"));
-        ringCircle.setAttribute("stroke", strokeColor);
+        ringCircle.setAttribute("stroke", state.chCountdown <= 2 ? "#f87171" : "#f472b6");
       }
 
       const ringVal = document.getElementById("chRingVal");
       if (ringVal) {
-        ringVal.textContent = state.chPhase === "your_turn"
-          ? state.chCountdown.toFixed(1)
-          : (state.chPhase === "done" ? "0.0" : String(Math.ceil(state.chCountdown)));
+        ringVal.textContent = state.chCountdown.toFixed(1);
       }
       const ringNumWrap = document.getElementById("chRingNumWrap");
       if (ringNumWrap) {
-        ringNumWrap.classList.toggle("urgent", state.chPhase === "your_turn" && state.chCountdown <= 2);
-      }
-      const ringSub = document.getElementById("chRingSub");
-      if (ringSub) {
-        const subMap = { idle: "READY", npc: "LISTEN", your_turn: "YOUR TURN", done: "DONE" };
-        ringSub.textContent = subMap[state.chPhase] || "READY";
+        ringNumWrap.classList.toggle("urgent", isYourTurn && state.chCountdown <= 2);
       }
 
-      const phasePill = document.getElementById("chPhasePill");
-      if (phasePill) {
-        phasePill.className = "pov-phase-pill" + (state.chPhase !== "idle" ? " " + state.chPhase.replace("_", "-") : "");
-        if (state.chPhase === "npc") phasePill.textContent = "🔊 相手が話しています...";
-        else if (state.chPhase === "your_turn") phasePill.textContent = "🎤 あなたの番 (YOUR TURN)";
-        else if (state.chPhase === "done") phasePill.textContent = "✅ 模範解答・音声チェック";
-        else phasePill.textContent = "🎬 準備OK (READY)";
-      }
+      const scrim = document.getElementById("chCinemaScrim");
+      if (scrim) scrim.classList.toggle("hidden", !state.chSubtitles);
+      const subtitle = document.getElementById("chCinemaSubtitle");
+      if (subtitle) subtitle.classList.toggle("hidden", !state.chSubtitles);
 
-      const banner = document.getElementById("chYourTurnBanner");
-      if (banner) {
-        banner.classList.toggle("show", state.chPhase === "your_turn");
-        const secSpan = document.getElementById("chBannerSec");
-        if (secSpan) secSpan.textContent = state.chCountdown.toFixed(1);
+      const subToggleBtn = document.getElementById("chSubToggleBtn");
+      if (subToggleBtn) {
+        subToggleBtn.textContent = state.chSubtitles ? "💬 字幕 ON" : "💬 字幕 OFF";
+        subToggleBtn.classList.toggle("teal", state.chSubtitles);
       }
 
       const startBtn = document.getElementById("chStartBtn");
@@ -2274,6 +2167,11 @@
 
       const modelBox = document.getElementById("chModelBox");
       if (modelBox) modelBox.style.display = state.chShowModel ? "block" : "none";
+    }
+
+    function toggleChallengeSubtitles() {
+      state.chSubtitles = !state.chSubtitles;
+      updateChallengeUI();
     }
 
     function startChallengeTurn() {
@@ -2558,13 +2456,8 @@
       const dialogues = lesson.dialogues || [];
       const activeLineIdx = state.speakingIdx !== null ? state.speakingIdx : (state.userTurnIdx !== null ? state.userTurnIdx : 0);
       const activeLine = dialogues[activeLineIdx] || null;
-      const stageBadgeClass = state.userTurnIdx !== null ? "user-turn" : (state.speakingIdx !== null ? "speaking" : "");
-      const stageBadgeText = state.userTurnIdx !== null && activeLine
-        ? `🎤 あなたの発話ターン（話者${activeLine.speaker}・${activeLine.roleJa}）`
-        : (state.speakingIdx !== null && activeLine
-          ? `🔊 話者${activeLine.speaker} · ${activeLine.roleJa} (${activeLine.roleEn})`
-          : (activeLine ? `🎬 ${lesson.titleEn} · 話者${activeLine.speaker} ${activeLine.roleJa}` : `🎬 ${lesson.titleEn}`));
       const stageHideActive = activeLine && ((activeLine.speaker === "A" && !state.seeA) || (activeLine.speaker === "B" && !state.seeB));
+      const practiceHasSub = !!(activeLine && (state.showJp || state.showRomaji || state.showEn));
 
       const practiceVideoUrl = lesson.practiceVideoUrl || "";
       const practiceBgHtml = practiceVideoUrl
@@ -2573,24 +2466,15 @@
       const sceneMedia = vs.url ? buildEmbedHtml(vs.url) : `
         <div class="scene-poster">
           ${practiceBgHtml}
-          <div class="stage-scrim"></div>
-          <div class="stage-top-bar">
-            <span class="stage-pill">Topic ${lesson.topicNumber} · ${lesson.id}</span>
-            <span class="stage-pill ${stageBadgeClass}">${stageBadgeText}</span>
-          </div>
-          <div class="stage-bottom-bar">
-            <div class="stage-subtitle-box ${stageHideActive ? 'blurred' : ''}">
-              ${activeLine ? `
-                ${state.showJp ? `<div class="stage-sub-jp">${activeLine.kanji}</div>` : `<div class="stage-sub-jp" style="opacity:0.75;">(日本語字幕オフ)</div>`}
-                ${(state.showJp && state.showKanaSub && activeLine.kana !== activeLine.kanji) ? `<div class="stage-sub-kana">${activeLine.kana}</div>` : ''}
-                ${state.showRomaji ? `<div class="stage-sub-kana" style="color:#e2e8f0;">${activeLine.romaji}</div>` : ''}
-                ${state.showEn ? `<div class="stage-sub-en">${activeLine.en}</div>` : ''}
-              ` : `<div class="stage-sub-jp">${lesson.titleKanji}</div><div class="stage-sub-en">${lesson.titleEn}</div>`}
-            </div>
-            <div class="stage-play-actions">
-              <button class="btn sm pink" onclick="playDialogueFrom(0)">▶ 通し再生</button>
-              ${state.isPlayingAll ? `<button class="btn sm" onclick="stopAudio()">⏹ 停止</button>` : ''}
-            </div>
+          <div class="cinema-scrim ${practiceHasSub ? '' : 'hidden'}"></div>
+          ${state.userTurnIdx !== null && activeLine ? `<span class="stage-turn-pill">あなたの番</span>` : ''}
+          <div class="cinema-subtitle ${practiceHasSub ? '' : 'hidden'} ${stageHideActive ? 'blurred' : ''}">
+            ${activeLine ? `
+              ${state.showJp ? `<div class="cinema-sub-jp">${activeLine.kanji}</div>` : ''}
+              ${(state.showJp && state.showKanaSub && activeLine.kana !== activeLine.kanji) ? `<div class="cinema-sub-kana">${activeLine.kana}</div>` : ''}
+              ${state.showRomaji ? `<div class="cinema-sub-kana">${activeLine.romaji}</div>` : ''}
+              ${state.showEn ? `<div class="cinema-sub-en">${activeLine.en}</div>` : ''}
+            ` : ''}
           </div>
         </div>
       `;
@@ -2648,57 +2532,49 @@
       const dashOffset = circ * (1 - ratio);
       const challengeVideoUrl = lesson.challengeVideoUrl || (ch && ch.videoUrl) || "";
       const challengeBgHtml = challengeVideoUrl
-        ? `<video id="challengePovVideo" class="stage-bg-video" src="${challengeVideoUrl}" poster="${lessonImg}" playsinline muted loop preload="metadata"></video>`
+        ? `<video id="challengePovVideo" class="stage-bg-video" src="${challengeVideoUrl}" playsinline muted loop preload="auto"></video>`
         : `<img class="stage-bg-img" src="${lessonImg}" alt="${ch.sceneTitle}" />`;
 
+      const isYourTurnNow = state.chPhase === "your_turn";
       const challengeHtml = turn ? `
         <div class="pov-stage">
+          <div class="pov-header-bar">
+            <h3 class="pov-outer-title">${ch.sceneTitle}</h3>
+            <span class="pov-outer-turn">ターン ${state.chTurnIdx + 1} / ${ch.turns.length}</span>
+          </div>
+
           <div class="pov-visual-stage">
             ${challengeBgHtml}
-            <div class="stage-scrim"></div>
+            <div id="chCinemaScrim" class="cinema-scrim ${state.chSubtitles ? '' : 'hidden'}"></div>
+            <div class="pov-turn-micro">${state.chTurnIdx + 1} / ${ch.turns.length}</div>
 
-            <div class="pov-stage-top">
-              <div>
-                <div class="pov-badges-row">
-                  <div class="pov-meta">FIRST-PERSON POV CHALLENGE · TURN ${state.chTurnIdx + 1} / ${ch.turns.length}</div>
-                  ${challengeVideoUrl ? `<span class="pov-video-badge">🎬 実写POV動画</span>` : ''}
-                  <span id="chPhasePill" class="pov-phase-pill">🎬 準備OK (READY)</span>
-                </div>
-                <h3 class="pov-scene-title">🎬 ${ch.sceneTitle}</h3>
-              </div>
-              <div class="pov-ring-box" aria-label="残り${state.chCountdown}秒">
-                <div class="countdown-wrap">
-                  <svg width="100%" height="100%" viewBox="0 0 86 86">
-                    <circle cx="43" cy="43" r="36" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="7" />
-                    <circle id="chRingCircle" cx="43" cy="43" r="36" fill="none" stroke="#f472b6" stroke-width="7"
-                      stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}" stroke-linecap="round"
-                      transform="rotate(-90 43 43)" style="transition: stroke-dashoffset 0.1s linear, stroke 0.2s ease;" />
-                  </svg>
-                  <div id="chRingNumWrap" class="countdown-num">
-                    <span id="chRingVal">${Math.ceil(state.chCountdown)}</span>
-                    <span id="chRingSub" class="countdown-sub">READY</span>
-                  </div>
+            <div id="chRingBox" class="pov-ring-box ${isYourTurnNow ? 'visible' : ''}" aria-hidden="${isYourTurnNow ? 'false' : 'true'}" aria-label="あなたの番 残り${state.chCountdown.toFixed(1)}秒">
+              <div class="countdown-wrap">
+                <svg width="100%" height="100%" viewBox="0 0 86 86">
+                  <circle cx="43" cy="43" r="36" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6" />
+                  <circle id="chRingCircle" cx="43" cy="43" r="36" fill="none" stroke="${state.chCountdown <= 2 ? '#f87171' : '#f472b6'}" stroke-width="6"
+                    stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}" stroke-linecap="round"
+                    transform="rotate(-90 43 43)" style="transition: stroke-dashoffset 0.1s linear, stroke 0.2s ease;" />
+                </svg>
+                <div id="chRingNumWrap" class="countdown-num ${isYourTurnNow && state.chCountdown <= 2 ? 'urgent' : ''}">
+                  <span class="countdown-sub">あなたの番</span>
+                  <span id="chRingVal">${state.chCountdown.toFixed(1)}</span>
                 </div>
               </div>
             </div>
 
-            <div class="pov-stage-bottom">
-              <div id="chYourTurnBanner" class="pov-your-turn-banner">
-                <span>🎤 あなたの番 (YOUR TURN) — 画面の相手に向かって声に出してみよう！（残り <span id="chBannerSec">${maxSec.toFixed(1)}</span>秒）</span>
-              </div>
-              <div class="pov-bubble">
-                <div class="pov-npc-label">💬 相手の発話 (NPC · ネイティブ音声)</div>
-                <div class="pov-npc-text">${turn.npcKanji}</div>
-                ${turn.npcJa !== turn.npcKanji ? `<div class="pov-npc-kana">${turn.npcJa}</div>` : ''}
-                ${state.showRomaji ? `<div class="pov-npc-kana" style="color:#e2e8f0;">${turn.npcRomaji}</div>` : ''}
-                <div class="pov-npc-en">${turn.npcEn}</div>
-              </div>
+            <div id="chCinemaSubtitle" class="cinema-subtitle ${state.chSubtitles ? '' : 'hidden'}">
+              <div class="cinema-sub-jp">${turn.npcKanji}</div>
+              ${turn.npcJa !== turn.npcKanji ? `<div class="cinema-sub-kana">${turn.npcJa}</div>` : ''}
+              ${state.showRomaji ? `<div class="cinema-sub-kana">${turn.npcRomaji}</div>` : ''}
+              <div class="cinema-sub-en">${turn.npcEn}</div>
             </div>
           </div>
 
           <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            <button id="chStartBtn" class="btn pink" onclick="startChallengeTurn()">▶ チャレンジ開始</button>
-            <button id="chStopBtn" class="btn" style="display:none;" onclick="stopChallenge()">⏹ 停止</button>
+            <button id="chStartBtn" class="btn pink" onclick="startChallengeTurn()">${state.chPhase === 'idle' ? '▶ チャレンジ開始' : '🔄 もう一度チャレンジ'}</button>
+            <button id="chStopBtn" class="btn" style="display:${(state.chPhase === 'npc' || state.chPhase === 'your_turn') ? 'inline-flex' : 'none'};" onclick="stopChallenge()">⏹ 停止</button>
+            <button id="chSubToggleBtn" class="btn ${state.chSubtitles ? 'teal' : ''}" onclick="toggleChallengeSubtitles()">${state.chSubtitles ? '💬 字幕 ON' : '💬 字幕 OFF'}</button>
             <button class="btn" onclick="toggleChallengeHint()">💡 ヒント</button>
             <button class="btn" onclick="toggleChallengeModel()">✅ 模範解答</button>
             ${ch.turns.length > 1 ? `<button class="btn primary" onclick="nextChallengeTurn()">次のターン →</button>` : ''}
@@ -3210,6 +3086,7 @@
     window.stopChallenge = stopChallenge;
     window.toggleChallengeHint = toggleChallengeHint;
     window.toggleChallengeModel = toggleChallengeModel;
+    window.toggleChallengeSubtitles = toggleChallengeSubtitles;
     window.playChallengeModel = playChallengeModel;
     window.nextChallengeTurn = () => {
       clearInterval(state.chTimer);
