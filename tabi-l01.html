@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TABI+ Lesson 01 — Airport &amp; Bus (True A1)</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #F3F0EA;
+      --surface-hover: #EFECE4;
+      --ink: #1A1A1A;
+      --ink-secondary: #5A564F;
+      --ink-muted: #8A847B;
+      --border: #E6E2DA;
+      --accent: #23415A;
+      --accent-soft: #EBF0F4;
+      --turn: #A64B2A;
+      --turn-soft: #F7ECE7;
+      --serif: "Hiragino Mincho ProN", "Yu Mincho", "Georgia", "Times New Roman", serif;
+      --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+
+    /* Sticky Editorial Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-sep {
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .brand-sub {
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      padding: 2px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .toggle-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--ink-muted);
+      color: var(--ink);
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 24px 96px;
+    }
+
+    /* Lesson Header */
+    .lesson-header {
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 56px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 14px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4.5vw, 40px);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .lesson-jp-sub {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      margin: 0 0 20px;
+      letter-spacing: 0.04em;
+    }
+
+    .cando {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      margin: 0;
+      max-width: 56ch;
+    }
+
+    /* Section Structure */
+    section {
+      margin-bottom: 64px;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .section-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      margin: 0;
+      color: var(--ink);
+      letter-spacing: -0.005em;
+    }
+
+    .section-caption {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 4px 0 0;
+      width: 100%;
+    }
+
+    /* Script visibility modes */
+    body[data-script="romaji"] .txt-kana {
+      display: none;
+    }
+
+    body[data-script="kana"] .txt-romaji {
+      display: none;
+    }
+
+    body[data-script="both"] .txt-romaji {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    body[data-script="both"] .txt-kana {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    body[data-script="romaji"] .txt-romaji {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    body[data-script="kana"] .txt-kana {
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    body[data-en="off"] .txt-en {
+      display: none;
+    }
+
+    .txt-en {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* List Rows (Survival Phrases & Dialogue) */
+    .item-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .audio-row {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      align-items: start;
+      gap: 16px;
+      padding: 20px 12px;
+      border-bottom: 1px solid var(--border);
+      border-left: 2px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-left-color 0.15s ease;
+    }
+
+    .audio-row:hover {
+      background: var(--surface);
+    }
+
+    .audio-row.is-playing {
+      background: var(--surface);
+      border-left-color: var(--accent);
+    }
+
+    .audio-row.is-muted-turn {
+      background: var(--turn-soft);
+      border-left-color: var(--turn);
+    }
+
+    .play-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .audio-row:hover .play-icon-btn {
+      border-color: var(--ink-muted);
+    }
+
+    .audio-row.is-playing .play-icon-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+    }
+
+    .row-body {
+      min-width: 0;
+    }
+
+    .phrase-note {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mini-btn:hover {
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    .mini-btn[aria-pressed="true"] {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Dialogue specific */
+    .dialogue-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .action-btn:hover {
+      opacity: 0.88;
+    }
+
+    .action-btn.secondary {
+      background: var(--bg);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .action-btn.secondary:hover {
+      border-color: var(--ink-muted);
+      opacity: 1;
+    }
+
+    .action-btn.secondary[aria-pressed="true"] {
+      border-color: var(--turn);
+      background: var(--turn-soft);
+      color: var(--turn);
+    }
+
+    .dialogue-row {
+      grid-template-columns: 36px 76px 1fr auto;
+    }
+
+    .speaker-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding-top: 6px;
+    }
+
+    .dialogue-row[data-speaker="staff"] .speaker-label {
+      color: var(--accent);
+    }
+
+    .dialogue-row.is-traveler-muted .speaker-label {
+      color: var(--turn);
+    }
+
+    .mute-hint {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--turn);
+      margin-top: 4px;
+    }
+
+    .dialogue-row.is-muted-turn .mute-hint {
+      display: block;
+    }
+
+    /* POV Speaking Challenge */
+    .challenge-panel {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 0;
+    }
+
+    .challenge-scenario {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      margin: 0 0 24px;
+      max-width: 60ch;
+    }
+
+    .challenge-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .challenge-stage {
+      display: grid;
+      gap: 20px;
+    }
+
+    .stage-block {
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .stage-block.is-active {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .stage-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .stage-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .stage-block.is-active .stage-label {
+      color: var(--accent);
+    }
+
+    /* Countdown bar — visible ONLY during YOUR TURN */
+    .turn-panel {
+      display: none;
+      padding: 20px;
+      border: 1px solid var(--turn);
+      border-radius: 6px;
+      background: var(--turn-soft);
+    }
+
+    .turn-panel.is-visible {
+      display: block;
+    }
+
+    .turn-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .turn-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--turn);
+    }
+
+    .turn-timer {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--turn);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .turn-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(166, 75, 42, 0.18);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .turn-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--turn);
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+
+    .turn-prompt {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .model-block {
+      display: none;
+    }
+
+    .model-block.is-revealed {
+      display: block;
+    }
+
+    .inline-replay {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .inline-replay:hover {
+      border-color: var(--ink-muted);
+      color: var(--ink);
+    }
+
+    /* Footer */
+    footer {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive adjustments for Mobile 390px */
+    @media (max-width: 600px) {
+      .topbar-inner {
+        padding: 10px 16px;
+        gap: 8px;
+      }
+
+      .seg-btn {
+        padding: 6px 8px;
+        font-size: 11.5px;
+      }
+
+      .toggle-btn {
+        padding: 7px 8px;
+        font-size: 11.5px;
+      }
+
+      main {
+        padding: 36px 16px 72px;
+      }
+
+      .lesson-header {
+        padding-bottom: 28px;
+        margin-bottom: 40px;
+      }
+
+      section {
+        margin-bottom: 48px;
+      }
+
+      .audio-row {
+        padding: 16px 8px;
+        gap: 12px;
+      }
+
+      .dialogue-row {
+        grid-template-columns: 36px 1fr auto;
+      }
+
+      .dialogue-row .speaker-label {
+        grid-column: 2;
+        padding-top: 0;
+        margin-bottom: 2px;
+      }
+
+      .dialogue-row .row-body {
+        grid-column: 2;
+      }
+
+      .dialogue-row .play-icon-btn {
+        grid-row: 1 / span 2;
+      }
+
+      .dialogue-row .row-actions {
+        grid-row: 1 / span 2;
+      }
+
+      footer {
+        padding: 20px 16px 40px;
+      }
+    }
+  </style>
+</head>
+<body data-script="both" data-en="on">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>TABI+</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">L01</span>
+      </div>
+      <div class="controls" role="toolbar" aria-label="Display and audio controls">
+        <div class="seg-group" role="group" aria-label="Script display">
+          <button type="button" class="seg-btn" data-script-btn="both" aria-pressed="true">ABC + かな</button>
+          <button type="button" class="seg-btn" data-script-btn="romaji" aria-pressed="false">ABC</button>
+          <button type="button" class="seg-btn" data-script-btn="kana" aria-pressed="false">かな</button>
+        </div>
+        <button type="button" class="toggle-btn" id="enToggle" aria-pressed="true" title="Toggle English hint">EN</button>
+        <div class="seg-group" role="group" aria-label="Playback speed">
+          <button type="button" class="seg-btn" data-speed-btn="0.75" aria-pressed="false">0.75x</button>
+          <button type="button" class="seg-btn" data-speed-btn="1" aria-pressed="true">1.0x</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="lesson-header">
+      <p class="eyebrow">Lesson 01 &middot; True A1 &middot; Self-Study</p>
+      <h1>Airport &amp; Bus</h1>
+      <p class="lesson-jp-sub">空港・バス</p>
+      <p class="cando">Ask where the bus is at the airport, confirm your destination, and say thank you.</p>
+    </div>
+
+    <!-- Section 1: 3 Survival Phrases -->
+    <section aria-labelledby="sec-phrases">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-num">01</span>
+          <h2 id="sec-phrases">3 Survival Phrases</h2>
+        </div>
+        <p class="section-caption">Tap any phrase to hear native pronunciation. Use the loop button to shadow.</p>
+      </div>
+
+      <div class="item-list" id="phraseList">
+        <div class="audio-row" data-audio="assets/audio/tabi_l01/p1.mp3" data-id="p1" tabindex="0" role="button" aria-label="Play phrase 1: Sumimasen, basu wa doko desu ka?">
+          <button type="button" class="play-icon-btn" aria-label="Play">
+            <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
+          </button>
+          <div class="row-body">
+            <div class="txt-romaji">Sumimasen, basu wa doko desu ka?</div>
+            <div class="txt-kana">すみません、バスは どこですか？</div>
+            <div class="txt-en">Excuse me, where is the bus?</div>
+            <div class="phrase-note">All-purpose phrase for asking where something is at the airport, station, or in town.</div>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="mini-btn loop-btn" data-loop-id="p1" aria-pressed="false" title="Loop this phrase" aria-label="Loop phrase 1">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="audio-row" data-audio="assets/audio/tabi_l01/p2.mp3" data-id="p2" tabindex="0" role="button" aria-label="Play phrase 2: Shinjuku made onegai shimasu.">
+          <button type="button" class="play-icon-btn" aria-label="Play">
+            <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
+          </button>
+          <div class="row-body">
+            <div class="txt-romaji">Shinjuku made onegai shimasu.</div>
+            <div class="txt-kana">しんじゅくまで おねがいします。</div>
+            <div class="txt-en">To Shinjuku, please.</div>
+            <div class="phrase-note">State your destination simply at a bus counter or in a taxi.</div>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="mini-btn loop-btn" data-loop-id="p2" aria-pressed="false" title="Loop this phrase" aria-label="Loop phrase 2">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="audio-row" data-audio="assets/audio/tabi_l01/p3.mp3" data-id="p3" tabindex="0" role="button" aria-label="Play phrase 3: Kore, ii desu ka?">
+          <button type="button" class="play-icon-btn" aria-label="Play">
+            <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
+          </button>
+          <div class="row-body">
+            <div class="txt-romaji">Kore, ii desu ka?</div>
+            <div class="txt-kana">これ、いいですか？</div>
+            <div class="txt-en">Is this okay? / Is this the right one?</div>
+            <div class="phrase-note">Point at a bus, ticket, or sign to confirm in three words.</div>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="mini-btn loop-btn" data-loop-id="p3" aria-pressed="false" title="Loop this phrase" aria-label="Loop phrase 3">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Real Dialogue -->
+    <section aria-labelledby="sec-dialogue">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-num">02</span>
+          <h2 id="sec-dialogue">Real Dialogue</h2>
+        </div>
+        <div class="dialogue-toolbar">
+          <button type="button" class="action-btn" id="playAllBtn">
+            <svg width="11" height="13" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
+            <span id="playAllLabel">Play All</span>
+          </button>
+          <button type="button" class="action-btn secondary" id="muteTravelerBtn" aria-pressed="false">
+            Mute Traveler
+          </button>
+        </div>
+        <p class="section-caption">Haneda Airport Terminal 3, Arrival Lobby. Enable Mute Traveler to speak the traveler lines aloud.</p>
+      </div>
+
+      <div class="item-list" id="dialogueList">
+        <div class="audio-row dialogue-row" data-audio="assets/audio/tabi_l01/d1.mp3" data-id="d1" data-speaker="traveler" tabindex="0" role="button" aria-label="Play dialogue line 1">
+          <button type="button" class="play-icon-btn" aria-label="Play line 1">
+            <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
+          </button>
+          <div class="speaker-label">Traveler</div>
+          <div class="row-body">
+            <div class="txt-romaji">Sumimasen. Basu wa doko desu ka?</div>
+            <div class="txt-kana">すみません。バスは どこですか？</div>
+            <div class="txt-en">Excuse me. Where is the bus?</div>
+            <div class="mute-hint">Speak aloud now</div>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="mini-btn loop-btn" data-loop-id="d1" aria-pressed="false" title="Loop line 1" aria-label="Loop line 1">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="audio-row dialogue-row" data-audio="assets/audio/tabi_l01/d2.mp3" data-id="d2" data-speaker="staff" tabindex="0" role="button" aria-label="Play dialogue line 2">
+          <button type="button" class="play-icon-btn" aria-label="Play line 2">
+            <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
+          </button>
+          <div class="speaker-label">Staff</div>
+          <div class="row-body">
+            <div class="txt-romaji">Asoko desu. Migi desu.</div>
+            <div class="txt-kana">あそこです。みぎです。</div>
+            <div class="txt-en">Over there. On the right.</div>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="mini-btn loop-btn" data-loop-id="d2" aria-pressed="false" title="Loop line 2" aria-label="Loop line 2">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="audio-row dialogue-row" data-audio="assets/audio/tabi_l01/d3.mp3" data-id="d3" data-speaker="traveler" tabindex="0" role="button" aria-label="Play dialogue line 3">
+          <button type="button" class="play-icon-btn" aria-label="Play line 3">
+            <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
+          </button>
+          <div class="speaker-label">Traveler</div>
+          <div class="row-body">
+            <div class="txt-romaji">Shinjuku desu ka?</div>
+            <div class="txt-kana">しんじゅく ですか？</div>
+            <div class="txt-en">For Shinjuku?</div>
+            <div class="mute-hint">Speak aloud now</div>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="mini-btn loop-btn" data-loop-id="d3" aria-pressed="false" title="Loop line 3" aria-label="Loop line 3">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="audio-row dialogue-row" data-audio="assets/audio/tabi_l01/d4.mp3" data-id="d4" data-speaker="staff" tabindex="0" role="button" aria-label="Play dialogue line 4">
+          <button type="button" class="play-icon-btn" aria-label="Play line 4">
+            <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
+          </button>
+          <div class="speaker-label">Staff</div>
+          <div class="row-body">
+            <div class="txt-romaji">Hai, sō desu!</div>
+            <div class="txt-kana">はい、そうです！</div>
+            <div class="txt-en">Yes, that's right!</div>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="mini-btn loop-btn" data-loop-id="d4" aria-pressed="false" title="Loop line 4" aria-label="Loop line 4">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="audio-row dialogue-row" data-audio="assets/audio/tabi_l01/d5.mp3" data-id="d5" data-speaker="traveler" tabindex="0" role="button" aria-label="Play dialogue line 5">
+          <button type="button" class="play-icon-btn" aria-label="Play line 5">
+            <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
+          </button>
+          <div class="speaker-label">Traveler</div>
+          <div class="row-body">
+            <div class="txt-romaji">Arigatō gozaimasu.</div>
+            <div class="txt-kana">ありがとうございます。</div>
+            <div class="txt-en">Thank you very much.</div>
+            <div class="mute-hint">Speak aloud now</div>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="mini-btn loop-btn" data-loop-id="d5" aria-pressed="false" title="Loop line 5" aria-label="Loop line 5">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: POV Speaking Challenge -->
+    <section aria-labelledby="sec-challenge">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-num">03</span>
+          <h2 id="sec-challenge">POV Speaking Challenge</h2>
+        </div>
+      </div>
+
+      <div class="challenge-panel">
+        <p class="challenge-scenario">
+          You are in the arrival lobby at Haneda Airport. An information staff member greets you and asks if you are looking for the bus. Respond aloud during the 5-second pause and ask where the Shinjuku bus is.
+        </p>
+
+        <div class="challenge-controls">
+          <button type="button" class="action-btn" id="startChallengeBtn">
+            <svg width="11" height="13" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
+            <span id="challengeBtnLabel">Start Challenge</span>
+          </button>
+          <button type="button" class="action-btn secondary" id="skipCountdownBtn" hidden>
+            Reveal Answer Now
+          </button>
+        </div>
+
+        <div class="challenge-stage">
+          <div class="stage-block" id="staffPromptBlock">
+            <div class="stage-block-head">
+              <span class="stage-label">Staff Prompt</span>
+              <button type="button" class="inline-replay" id="replayStaffBtn">
+                <svg width="10" height="12" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
+                Play
+              </button>
+            </div>
+            <div class="txt-romaji">Konnichiwa! Basu desu ka?</div>
+            <div class="txt-kana">こんにちは！バスですか？</div>
+            <div class="txt-en">Hello! Looking for the bus?</div>
+          </div>
+
+          <div class="turn-panel" id="turnPanel" role="status" aria-live="polite">
+            <div class="turn-top">
+              <span class="turn-title">Your Turn</span>
+              <span class="turn-timer" id="turnTimer">5.0</span>
+            </div>
+            <div class="turn-track">
+              <div class="turn-fill" id="turnFill"></div>
+            </div>
+            <p class="turn-prompt">Ask where the Shinjuku bus is.</p>
+          </div>
+
+          <div class="stage-block model-block" id="modelAnswerBlock">
+            <div class="stage-block-head">
+              <span class="stage-label">Model Answer</span>
+              <button type="button" class="inline-replay" id="replayModelBtn">
+                <svg width="10" height="12" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
+                Play
+              </button>
+            </div>
+            <div class="txt-romaji">Sumimasen. Shinjuku no basu wa doko desu ka?</div>
+            <div class="txt-kana">すみません。しんじゅくの バスは どこですか？</div>
+            <div class="txt-en">Excuse me. Where is the Shinjuku bus?</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>TABI+ Japanese for Travelers</span>
+    <span>Lesson 01 &middot; True A1</span>
+  </footer>
+
+  <script>
+    (() => {
+      const player = new Audio();
+      player.preload = "auto";
+
+      let playbackRate = 1.0;
+      let activeRowId = null;
+      let loopingId = null;
+      let muteTraveler = false;
+      let isPlayingAll = false;
+      let playAllIndex = -1;
+      let playAllTimer = null;
+
+      let challengeState = "idle"; // idle | staff | countdown | model | done
+      let countdownRaf = null;
+      let countdownStart = 0;
+      const COUNTDOWN_MS = 5000;
+
+      const dialogueRows = Array.from(document.querySelectorAll("#dialogueList .dialogue-row"));
+      const allAudioRows = Array.from(document.querySelectorAll(".audio-row"));
+      const playAllBtn = document.getElementById("playAllBtn");
+      const playAllLabel = document.getElementById("playAllLabel");
+      const muteTravelerBtn = document.getElementById("muteTravelerBtn");
+      const enToggle = document.getElementById("enToggle");
+
+      const startChallengeBtn = document.getElementById("startChallengeBtn");
+      const challengeBtnLabel = document.getElementById("challengeBtnLabel");
+      const skipCountdownBtn = document.getElementById("skipCountdownBtn");
+      const staffPromptBlock = document.getElementById("staffPromptBlock");
+      const turnPanel = document.getElementById("turnPanel");
+      const turnTimer = document.getElementById("turnTimer");
+      const turnFill = document.getElementById("turnFill");
+      const modelAnswerBlock = document.getElementById("modelAnswerBlock");
+      const replayStaffBtn = document.getElementById("replayStaffBtn");
+      const replayModelBtn = document.getElementById("replayModelBtn");
+
+      const STAFF_AUDIO = "assets/audio/tabi_l01/c1_staff.mp3";
+      const MODEL_AUDIO = "assets/audio/tabi_l01/c1_model.mp3";
+
+      // Script toggle
+      document.querySelectorAll("[data-script-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.getAttribute("data-script-btn");
+          document.body.setAttribute("data-script", mode);
+          document.querySelectorAll("[data-script-btn]").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+        });
+      });
+
+      // English hint toggle
+      enToggle.addEventListener("click", () => {
+        const next = document.body.getAttribute("data-en") === "on" ? "off" : "on";
+        document.body.setAttribute("data-en", next);
+        enToggle.setAttribute("aria-pressed", String(next === "on"));
+      });
+
+      // Speed toggle
+      document.querySelectorAll("[data-speed-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          playbackRate = parseFloat(btn.getAttribute("data-speed-btn"));
+          player.playbackRate = playbackRate;
+          document.querySelectorAll("[data-speed-btn]").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+        });
+      });
+
+      function clearRowStates() {
+        allAudioRows.forEach((row) => {
+          row.classList.remove("is-playing", "is-muted-turn");
+        });
+        activeRowId = null;
+      }
+
+      function stopCountdown() {
+        if (countdownRaf !== null) {
+          cancelAnimationFrame(countdownRaf);
+          countdownRaf = null;
+        }
+        turnPanel.classList.remove("is-visible");
+        skipCountdownBtn.hidden = true;
+      }
+
+      function stopAllAudio() {
+        clearTimeout(playAllTimer);
+        playAllTimer = null;
+        stopCountdown();
+        player.pause();
+        player.currentTime = 0;
+        player.muted = false;
+        player.onended = null;
+        isPlayingAll = false;
+        playAllIndex = -1;
+        playAllLabel.textContent = "Play All";
+        staffPromptBlock.classList.remove("is-active");
+        modelAnswerBlock.classList.remove("is-active");
+        if (challengeState !== "done") {
+          challengeState = "idle";
+          challengeBtnLabel.textContent = "Start Challenge";
+        }
+        clearRowStates();
+      }
+
+      function playFile(src, { muted = false, onEnded = null } = {}) {
+        player.pause();
+        player.onended = null;
+        if (player.getAttribute("data-src") !== src) {
+          player.src = src;
+          player.setAttribute("data-src", src);
+        } else {
+          player.currentTime = 0;
+        }
+        player.muted = muted;
+        player.playbackRate = playbackRate;
+        player.onended = () => {
+          player.muted = false;
+          if (onEnded) onEnded();
+        };
+        const p = player.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            // Autoplay or transient playback error handled gracefully
+          });
+        }
+      }
+
+      function playSingleRow(row) {
+        const id = row.getAttribute("data-id");
+        const src = row.getAttribute("data-audio");
+        const wasSame = activeRowId === id && !player.paused && !isPlayingAll;
+
+        stopAllAudio();
+        if (wasSame) {
+          return;
+        }
+
+        activeRowId = id;
+        row.classList.add("is-playing");
+        playFile(src, {
+          muted: false,
+          onEnded: () => {
+            if (loopingId === id && activeRowId === id) {
+              playAllTimer = setTimeout(() => {
+                if (loopingId === id && activeRowId === id) {
+                  playSingleRow(row);
+                }
+              }, 450);
+            } else {
+              clearRowStates();
+            }
+          },
+        });
+      }
+
+      // Wire row clicks & keyboard
+      allAudioRows.forEach((row) => {
+        row.addEventListener("click", (e) => {
+          if (e.target.closest(".loop-btn")) return;
+          playSingleRow(row);
+        });
+        row.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            if (e.target.closest(".loop-btn")) return;
+            e.preventDefault();
+            playSingleRow(row);
+          }
+        });
+      });
+
+      // Wire loop buttons
+      document.querySelectorAll(".loop-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = btn.getAttribute("data-loop-id");
+          const next = loopingId === id ? null : id;
+          loopingId = next;
+          document.querySelectorAll(".loop-btn").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b.getAttribute("data-loop-id") === loopingId));
+          });
+          if (loopingId) {
+            const row = document.querySelector(`.audio-row[data-id="${loopingId}"]`);
+            if (row && activeRowId !== loopingId) {
+              playSingleRow(row);
+            }
+          }
+        });
+      });
+
+      // Mute Traveler toggle
+      muteTravelerBtn.addEventListener("click", () => {
+        muteTraveler = !muteTraveler;
+        muteTravelerBtn.setAttribute("aria-pressed", String(muteTraveler));
+        dialogueRows.forEach((row) => {
+          if (row.getAttribute("data-speaker") === "traveler") {
+            row.classList.toggle("is-traveler-muted", muteTraveler);
+          }
+        });
+      });
+
+      // Dialogue Play All
+      function stepPlayAll() {
+        if (!isPlayingAll) return;
+        playAllIndex += 1;
+        if (playAllIndex >= dialogueRows.length) {
+          stopAllAudio();
+          return;
+        }
+        const row = dialogueRows[playAllIndex];
+        const src = row.getAttribute("data-audio");
+        const isTraveler = row.getAttribute("data-speaker") === "traveler";
+        const shouldMute = muteTraveler && isTraveler;
+
+        clearRowStates();
+        activeRowId = row.getAttribute("data-id");
+        row.classList.add(shouldMute ? "is-muted-turn" : "is-playing");
+
+        playFile(src, {
+          muted: shouldMute,
+          onEnded: () => {
+            if (!isPlayingAll) return;
+            playAllTimer = setTimeout(stepPlayAll, 450);
+          },
+        });
+      }
+
+      playAllBtn.addEventListener("click", () => {
+        if (isPlayingAll) {
+          stopAllAudio();
+          return;
+        }
+        loopingId = null;
+        document.querySelectorAll(".loop-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));
+        stopAllAudio();
+        isPlayingAll = true;
+        playAllIndex = -1;
+        playAllLabel.textContent = "Stop";
+        stepPlayAll();
+      });
+
+      // POV Speaking Challenge
+      function revealAndPlayModel() {
+        stopCountdown();
+        challengeState = "model";
+        modelAnswerBlock.classList.add("is-revealed", "is-active");
+        challengeBtnLabel.textContent = "Replay Challenge";
+        playFile(MODEL_AUDIO, {
+          muted: false,
+          onEnded: () => {
+            modelAnswerBlock.classList.remove("is-active");
+            challengeState = "done";
+          },
+        });
+      }
+
+      function startCountdown() {
+        challengeState = "countdown";
+        turnPanel.classList.add("is-visible");
+        skipCountdownBtn.hidden = false;
+        countdownStart = performance.now();
+
+        function tick(now) {
+          const elapsed = now - countdownStart;
+          const remaining = Math.max(0, COUNTDOWN_MS - elapsed);
+          turnTimer.textContent = (remaining / 1000).toFixed(1);
+          turnFill.style.transform = `scaleX(${remaining / COUNTDOWN_MS})`;
+
+          if (remaining <= 0) {
+            revealAndPlayModel();
+            return;
+          }
+          countdownRaf = requestAnimationFrame(tick);
+        }
+        countdownRaf = requestAnimationFrame(tick);
+      }
+
+      startChallengeBtn.addEventListener("click", () => {
+        loopingId = null;
+        document.querySelectorAll(".loop-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));
+        stopAllAudio();
+        modelAnswerBlock.classList.remove("is-revealed", "is-active");
+        challengeState = "staff";
+        challengeBtnLabel.textContent = "Restart Challenge";
+        staffPromptBlock.classList.add("is-active");
+
+        playFile(STAFF_AUDIO, {
+          muted: false,
+          onEnded: () => {
+            staffPromptBlock.classList.remove("is-active");
+            if (challengeState === "staff") {
+              startCountdown();
+            }
+          },
+        });
+      });
+
+      skipCountdownBtn.addEventListener("click", () => {
+        if (challengeState === "countdown") {
+          revealAndPlayModel();
+        }
+      });
+
+      replayStaffBtn.addEventListener("click", () => {
+        stopAllAudio();
+        staffPromptBlock.classList.add("is-active");
+        playFile(STAFF_AUDIO, {
+          muted: false,
+          onEnded: () => staffPromptBlock.classList.remove("is-active"),
+        });
+      });
+
+      replayModelBtn.addEventListener("click", () => {
+        stopAllAudio();
+        modelAnswerBlock.classList.add("is-revealed", "is-active");
+        playFile(MODEL_AUDIO, {
+          muted: false,
+          onEnded: () => modelAnswerBlock.classList.remove("is-active"),
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
