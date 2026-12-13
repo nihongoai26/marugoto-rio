@@ -2205,204 +2205,603 @@
       background: var(--pink);
     }
 
-    /* ===== Grammar 3-Step + Quick Drill ===== */
-    .grammar-toolbar {
+    /* ===== Grammar Module (Authentic Marugoto+ Textbook Design) ===== */
+    .g-header-bar {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-sm);
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
     }
-    .grammar-toolbar-top {
+    .g-page-title {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: clamp(22px, 2.4vw, 26px);
+      font-weight: 700;
+      color: #1e293b;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+    }
+    .g-page-sub {
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    .g-subnav-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px 16px;
+      margin-bottom: 22px;
     }
-    .grammar-score-pill {
+    .g-subtabs {
       display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--teal-soft);
-      border: 1.5px solid #99f6e4;
-      color: var(--teal);
-      font-weight: 800;
-      font-size: 13px;
-      padding: 6px 14px;
-      border-radius: 999px;
+      border-bottom: 2px solid #e2e8f0;
+      gap: 4px;
     }
-    .grammar-toggles {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .grammar-filter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .grammar-filter-btn {
-      border: 1.5px solid var(--border-strong);
-      background: #fff;
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12.5px;
-      font-weight: 800;
+    .g-subtab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #64748b;
       cursor: pointer;
-      transition: all 0.14s;
+      transition: color 0.15s, border-color 0.15s;
       white-space: nowrap;
     }
-    .grammar-filter-btn:hover { border-color: var(--cyan); color: var(--cyan); }
-    .grammar-filter-btn.active {
-      background: var(--cyan);
-      border-color: var(--cyan);
-      color: #fff;
+    .g-subtab-btn:hover { color: #1e293b; }
+    .g-subtab-btn.active {
+      color: #4d5d22;
+      border-bottom-color: #6b7f32;
+      font-weight: 700;
     }
-    .grammar-list {
+    .g-controls-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .g-script-seg {
+      display: inline-flex;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 2px;
+    }
+    .g-script-btn {
+      background: transparent;
+      border: none;
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #475569;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s;
+      white-space: nowrap;
+    }
+    .g-script-btn:hover { color: #0f172a; }
+    .g-script-btn.active {
+      background: #ffffff;
+      color: #1e293b;
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .g-en-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .g-en-toggle.active {
+      border-color: #cbd5e1;
+      color: #1e293b;
+    }
+    .g-en-box {
+      width: 14px;
+      height: 14px;
+      border: 1px solid #94a3b8;
+      border-radius: 3px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 10px;
+      line-height: 1;
+      color: #ffffff;
+      background: #ffffff;
+    }
+    .g-en-toggle.active .g-en-box {
+      background: #6b7f32;
+      border-color: #6b7f32;
+    }
+
+    /* Two-column textbook layout */
+    .g-notes-layout {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
+      grid-template-columns: 232px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
     }
-    .grammar-card {
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-top: 5px solid var(--gcolor, var(--cyan));
-      border-radius: 16px;
-      padding: 20px 22px;
-      box-shadow: var(--shadow-sm);
+    .g-topic-nav {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+      position: sticky;
+      top: 82px;
+    }
+    .g-topic-nav-head {
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      letter-spacing: 0.04em;
+    }
+    .g-topic-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
     }
-    .grammar-card-head {
+    .g-topic-btn {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: none;
+      border-bottom: 1px solid #f1f5f9;
+      border-left: 3px solid transparent;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      color: #334155;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s;
+    }
+    .g-topic-btn:last-child { border-bottom: none; }
+    .g-topic-btn:hover { background: #f8fafc; color: #0f172a; }
+    .g-topic-btn.active {
+      background: #f6f8f0;
+      border-left-color: #6b7f32;
+      color: #364316;
+      font-weight: 700;
+    }
+    .g-topic-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #64748b;
+      min-width: 22px;
+    }
+    .g-topic-btn.active .g-topic-num { color: #5c6f28; }
+
+    .g-notes-main {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+    .g-note-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .g-note-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 1.5px solid #f1f5f9;
-      padding-bottom: 12px;
+      gap: 8px 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f1f5f9;
     }
-    .grammar-pattern-title {
-      font-family: var(--font-round);
-      font-size: clamp(18px, 2vw, 22px);
-      font-weight: 800;
-      color: var(--ink);
-      margin: 4px 0 2px;
+    .g-note-meta {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 500;
+      margin-bottom: 4px;
     }
-    .grammar-3steps {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr 1fr;
-      gap: 14px;
-      align-items: stretch;
+    .g-note-title {
+      margin: 0;
+      font-size: clamp(18px, 2vw, 21px);
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.4;
     }
-    .g-step-box {
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 13px;
-      padding: 14px;
+    .g-note-title-en {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 3px;
+    }
+    .g-lesson-link {
+      background: none;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #475569;
+      cursor: pointer;
+      transition: border-color 0.14s, color 0.14s, background 0.14s;
+      white-space: nowrap;
+    }
+    .g-lesson-link:hover {
+      border-color: #6b7f32;
+      color: #3f4e1a;
+      background: #f6f8f0;
+    }
+
+    .g-section-block {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .g-step-box.drill-box {
-      background: #f8fbff;
-      border-color: #cfe0f5;
+    .g-sec-label {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #4d5d22;
+      letter-spacing: 0.02em;
     }
-    .g-step-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .g-sec-label-en {
       font-size: 11.5px;
-      font-weight: 800;
-      color: #fff;
-      background: var(--step-blue);
-      padding: 3px 10px;
-      border-radius: 999px;
-      width: fit-content;
+      font-weight: 500;
+      color: #94a3b8;
     }
-    .g-step-badge.s2 { background: var(--cyan); }
-    .g-step-badge.s3 { background: var(--pink); }
-    .formula-row {
+
+    /* Basic Sentence */
+    .g-basic-box {
+      background: #fafbf7;
+      border: 1px solid #e7ecdc;
+      border-left: 3px solid #6b7f32;
+      border-radius: 0 6px 6px 0;
+      padding: 16px 20px;
+    }
+    .g-basic-jp {
+      font-size: clamp(18px, 2.2vw, 21px);
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.55;
+      letter-spacing: 0.01em;
+    }
+    .g-basic-reading {
+      font-size: 12.5px;
+      color: #64748b;
+      margin-top: 3px;
+    }
+    .g-basic-en {
+      font-size: 13.5px;
+      color: #64748b;
+      margin-top: 6px;
+    }
+
+    /* Structure & Appendix Tables */
+    .g-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+    }
+    .g-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      color: #1e293b;
+      background: #ffffff;
+    }
+    .g-table th,
+    .g-table td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #f1f5f9;
+      line-height: 1.5;
+      vertical-align: top;
+    }
+    .g-table th:last-child,
+    .g-table td:last-child { border-right: none; }
+    .g-table tbody tr:last-child td { border-bottom: none; }
+    .g-table thead th {
+      background: #f6f8f0;
+      color: #3f4e1a;
+      font-weight: 700;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .g-table tbody tr:hover { background: #fafbfc; }
+    .g-table td:first-child {
+      font-weight: 600;
+      color: #334155;
+      background: #fcfcfd;
+      white-space: nowrap;
+    }
+
+    /* Use text */
+    .g-use-ja {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: #334155;
+    }
+    .g-use-en {
+      margin: 4px 0 0;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #64748b;
+    }
+
+    /* Examples (A/B Mini-Dialogues) */
+    .g-dialogue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .g-dialogue-box {
+      border: 1px solid #f1f5f9;
+      background: #fcfcfd;
+      border-radius: 6px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .g-turn-row {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+    }
+    .g-speaker {
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .g-turn-jp {
+      font-size: 15px;
+      font-weight: 500;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+    .g-turn-sub {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 1px;
+    }
+    .g-turn-en {
+      font-size: 12.5px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    /* Inline Fill-in-the-Blank Practice */
+    .g-practice-section {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .g-practice-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 16px 18px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .g-practice-sentence {
+      font-size: 16px;
+      font-weight: 500;
+      color: #0f172a;
+      line-height: 1.9;
+    }
+    .g-q-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      margin-right: 8px;
+    }
+    .g-blank-slot {
+      display: inline-block;
+      min-width: 68px;
+      padding: 1px 12px;
+      margin: 0 3px;
+      border: 1px solid #cbd5e1;
+      border-bottom: 2px solid #6b7f32;
+      border-radius: 4px;
+      background: #f8fafc;
+      color: #475569;
+      text-align: center;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .g-blank-slot.filled-ok {
+      border-color: #86efac;
+      border-bottom-color: #16a34a;
+      background: #f0fdf4;
+      color: #15803d;
+    }
+    .g-blank-slot.filled-ng {
+      border-color: #fecaca;
+      border-bottom-color: #dc2626;
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+    .g-practice-en {
+      font-size: 12.5px;
+      color: #64748b;
+      margin-top: -6px;
+    }
+    .g-choice-row {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      background: #fff;
-      border: 1.5px dashed #cbd5e1;
-      border-radius: 11px;
-      padding: 10px 12px;
+      gap: 8px;
     }
-    .f-chip {
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.2;
+    .g-choice-chip {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 7px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #1e293b;
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s, color 0.14s;
     }
-    .f-chip.noun { background: #e8f0fe; color: #1e3a8a; border: 1.5px solid #93c5fd; }
-    .f-chip.noun2 { background: #ede9fe; color: #5b21b6; border: 1.5px solid #c4b5fd; }
-    .f-chip.place { background: #e6f7f5; color: #115e59; border: 1.5px solid #5eead4; }
-    .f-chip.accent { background: #fef3c7; color: #92400e; border: 1.5px solid #fcd34d; }
-    .f-chip.particle { background: #fdf0f5; color: #be185d; border: 1.5px solid #f48fb1; border-radius: 999px; padding: 5px 12px; }
-    .f-chip.verb { background: #fef0ed; color: #b91c1c; border: 1.5px solid #fca5a5; }
-    .en-diff-box {
-      background: #fffbeb;
-      border: 1.5px solid #fde68a;
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 12.5px;
-      color: #78350f;
-      line-height: 1.5;
+    .g-choice-chip:hover {
+      border-color: #6b7f32;
+      background: #fafbf7;
     }
-    .g-ex-item {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .g-ex-kanji { font-size: 14.5px; font-weight: 800; color: var(--ink); }
-    .g-ex-kana { font-size: 12px; color: var(--step-blue); font-weight: 600; }
-    .g-ex-romaji { font-size: 11.5px; color: #475569; }
-    .g-ex-en { font-size: 12px; color: var(--muted); }
-    .drill-choices {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px;
-    }
-    .drill-feedback {
-      font-size: 12.5px;
-      border-radius: 10px;
-      padding: 9px 11px;
-      line-height: 1.5;
+    .g-choice-chip.is-correct {
+      border-color: #16a34a;
+      background: #f0fdf4;
+      color: #15803d;
       font-weight: 600;
     }
-    .drill-feedback.ok { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
-    .drill-feedback.ng { background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; }
+    .g-choice-chip.is-wrong {
+      border-color: #dc2626;
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+    .g-feedback-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      padding-top: 4px;
+    }
+    .g-feedback-line.ok { color: #15803d; }
+    .g-feedback-line.ng { color: #b91c1c; }
+    .g-retry-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 12.5px;
+      color: #64748b;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .g-retry-link:hover { color: #1e293b; }
+
+    /* Grammar Appendix */
+    .g-appendix-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .g-appendix-jump {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #334155;
+      text-decoration: none;
+      transition: border-color 0.14s, color 0.14s, background 0.14s;
+    }
+    .g-appendix-jump:hover {
+      border-color: #6b7f32;
+      color: #3f4e1a;
+      background: #f6f8f0;
+    }
+    .g-appendix-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .g-appendix-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 24px 28px;
+      scroll-margin-top: 90px;
+    }
+    .g-appendix-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .g-appendix-sub {
+      font-size: 12.5px;
+      color: #64748b;
+      margin: 2px 0 8px;
+    }
+    .g-appendix-note {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.65;
+    }
 
     @media (max-width: 960px) {
       .intro-stage { aspect-ratio: auto; min-height: 0; padding: 16px; }
-      .intro-split, .kanji-system-grid, .grammar-3steps { grid-template-columns: 1fr; }
+      .intro-split, .kanji-system-grid { grid-template-columns: 1fr; }
       .particle-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .pitch-slide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .intro-quiz-grid { grid-template-columns: 1fr; }
+      .g-notes-layout { grid-template-columns: 1fr; gap: 16px; }
+      .g-topic-nav { position: static; }
+      .g-topic-nav-head { display: none; }
+      .g-topic-list {
+        flex-direction: row;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+      .g-topic-btn {
+        width: auto;
+        flex: 0 0 auto;
+        border-bottom: 2px solid transparent;
+        border-left: none;
+        border-right: 1px solid #f1f5f9;
+        padding: 10px 14px;
+        white-space: nowrap;
+      }
+      .g-topic-btn.active {
+        border-left: none;
+        border-bottom-color: #6b7f32;
+      }
     }
     @media (max-width: 600px) {
       .intro-seasons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .intro-greeting-strip, .simple-rules-grid, .script-cards-3, .kami-3col, .pitch-slide-grid { grid-template-columns: 1fr; }
       .intro-topbar { padding: 10px 12px; }
       .intro-nav-bar { padding: 8px 10px; }
-      .grammar-card { padding: 14px; }
+      .g-note-card { padding: 18px 16px; gap: 20px; }
+      .g-appendix-card { padding: 18px 14px; }
+      .g-table th, .g-table td { padding: 8px 10px; font-size: 13px; }
+      .g-practice-item { padding: 14px; }
+      .g-subtab-btn { padding: 8px 12px; font-size: 13px; }
       .mora-tap-tile { width: 52px; height: 52px; font-size: 21px; }
     }
 
@@ -2576,7 +2975,9 @@
       introMoraIdx: 0,
       introMoraBeat: -1,
       introQuizAnswers: {},
-      grammarTopicFilter: "all",
+      grammarSubTab: "notes",
+      grammarTopic: 1,
+      grammarScriptMode: "kanji",
       grammarAnswers: {},
       hearA: true,
       hearB: true,
@@ -3157,9 +3558,9 @@
           <button class="mod-tile" onclick="openModule('grammar')">
             <div>
               <div class="mod-tile-title">Grammar</div>
-              <div class="mod-tile-sub">ぶんぽう (A1文法一覧)</div>
+              <div class="mod-tile-sub">ぶんぽう (ノート・れんしゅう・しりょう)</div>
             </div>
-            <div class="mod-tile-art">📐</div>
+            <div class="mod-tile-art">文</div>
           </button>
 
           <button class="mod-tile" onclick="openModule('kanji')">
@@ -3580,130 +3981,235 @@
       `;
     }
 
+    function formatGrammarText(obj) {
+      const mode = state.grammarScriptMode || "kanji";
+      if (mode === "kana") {
+        return { main: obj.kana || obj.kanji || "", sub: "" };
+      }
+      if (mode === "romaji") {
+        return { main: obj.romaji || obj.kana || "", sub: "" };
+      }
+      const main = obj.kanji || obj.kana || "";
+      const sub = (obj.kana && obj.kana !== main) ? obj.kana : "";
+      return { main, sub };
+    }
+
     function renderGrammarModule() {
       const guide = (state.course && state.course.grammarGuide) || [];
-      const topicNums = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-      const topicNames = {
-        1: "T1 あいさつ", 2: "T2 わたし", 3: "T3 たべもの",
-        4: "T4 いえ", 5: "T5 せいかつ", 6: "T6 やすみのひ",
-        7: "T7 まち", 8: "T8 かいもの", 9: "T9 やすみのひ2"
-      };
-      const filtered = state.grammarTopicFilter === "all"
-        ? guide
-        : guide.filter(item => String(item.topicNumber) === String(state.grammarTopicFilter));
+      const appendix = (state.course && state.course.grammarAppendix) || [];
+      const topics = [
+        { num: 1, ja: "にほんご" },
+        { num: 2, ja: "わたし" },
+        { num: 3, ja: "たべもの" },
+        { num: 4, ja: "いえ" },
+        { num: 5, ja: "せいかつ" },
+        { num: 6, ja: "やすみのひ 1" },
+        { num: 7, ja: "まち" },
+        { num: 8, ja: "かいもの" },
+        { num: 9, ja: "やすみのひ 2" }
+      ];
 
-      const totalDrills = guide.length;
-      const correctCount = guide.filter(g => state.grammarAnswers[g.id] === g.drill.answerIndex).length;
-      const answeredCount = Object.keys(state.grammarAnswers).length;
+      const scriptMode = state.grammarScriptMode || "kanji";
+      const subTab = state.grammarSubTab || "notes";
 
-      const cardsHtml = filtered.map((g, idx) => {
-        const meta = getTopicMeta(g.topicNumber);
-        const picked = state.grammarAnswers[g.id];
-        const hasAnswered = picked !== undefined;
-        const isCorrect = hasAnswered && picked === g.drill.answerIndex;
+      let bodyHtml = "";
 
-        const formulaHtml = (g.formula || []).map((f, fi) =>
-          `<span class="f-chip ${f.role}">${f.text}</span>${fi < g.formula.length - 1 ? '<span style="color:#94a3b8;font-weight:800;">＋</span>' : ''}`
-        ).join("");
+      if (subTab === "notes") {
+        const activeTopic = Number(state.grammarTopic || 1);
+        const items = guide.filter(g => Number(g.topicNumber) === activeTopic);
 
-        const examplesHtml = (g.examples || []).map(ex => `
-          <div class="g-ex-item">
-            <div class="g-ex-kanji">${ex.kanji}</div>
-            ${(state.showKanaSub && ex.kana !== ex.kanji) ? `<div class="g-ex-kana">${ex.kana}</div>` : ''}
-            ${state.showRomaji ? `<div class="g-ex-romaji">${ex.romaji}</div>` : ''}
-            ${state.showEn ? `<div class="g-ex-en">${ex.en}</div>` : ''}
-          </div>
+        const navHtml = topics.map(t => `
+          <button class="g-topic-btn ${t.num === activeTopic ? 'active' : ''}" onclick="setGrammarTopic(${t.num})">
+            <span class="g-topic-num">T${t.num}</span>
+            <span>${t.ja}</span>
+          </button>
         `).join("");
 
-        const choicesHtml = (g.drill.choices || []).map((ch, ci) => {
-          let cls = "quiz-opt-btn";
-          if (hasAnswered) {
-            if (ci === g.drill.answerIndex) cls += " correct";
-            else if (ci === picked) cls += " wrong";
-          }
-          return `<button class="${cls}" onclick="answerGrammarDrill('${g.id}', ${ci})">${ci + 1}. ${ch}</button>`;
+        const notesHtml = items.map(g => {
+          const basic = formatGrammarText(g.basicSentence || {});
+
+          const struct = g.structureTable || { headers: [], rows: [] };
+          const structHtml = `
+            <div class="g-table-wrap">
+              <table class="g-table">
+                <thead>
+                  <tr>${(struct.headers || []).map(h => `<th>${h}</th>`).join("")}</tr>
+                </thead>
+                <tbody>
+                  ${(struct.rows || []).map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+
+          const dialoguesHtml = (g.dialogues || []).map(dlg => `
+            <div class="g-dialogue-box">
+              ${(dlg.turns || []).map(turn => {
+                const tText = formatGrammarText(turn);
+                return `
+                  <div class="g-turn-row">
+                    <span class="g-speaker">${turn.speaker}:</span>
+                    <div>
+                      <div class="g-turn-jp">${tText.main}</div>
+                      ${tText.sub ? `<div class="g-turn-sub">${tText.sub}</div>` : ""}
+                      ${state.showEn && turn.en ? `<div class="g-turn-en">${turn.en}</div>` : ""}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `).join("");
+
+          const practiceHtml = (g.practice || []).map((q, qi) => {
+            const picked = state.grammarAnswers[q.id];
+            const hasAnswered = picked !== undefined;
+            const isCorrect = hasAnswered && picked === q.answerIndex;
+            const beforeTxt = scriptMode === "romaji" ? (q.beforeRomaji || q.beforeKana)
+              : scriptMode === "kana" ? (q.beforeKana || q.beforeKanji)
+              : (q.beforeKanji || q.beforeKana);
+            const afterTxt = scriptMode === "romaji" ? (q.afterRomaji || q.afterKana)
+              : scriptMode === "kana" ? (q.afterKana || q.afterKanji)
+              : (q.afterKanji || q.afterKana);
+            const slotText = hasAnswered ? q.choices[picked] : "　　";
+            const slotClass = hasAnswered ? (isCorrect ? "g-blank-slot filled-ok" : "g-blank-slot filled-ng") : "g-blank-slot";
+
+            const chipsHtml = (q.choices || []).map((ch, ci) => {
+              let cls = "g-choice-chip";
+              if (hasAnswered && ci === picked) {
+                cls += isCorrect ? " is-correct" : " is-wrong";
+              }
+              return `<button class="${cls}" onclick="answerGrammarPractice('${q.id}', ${ci})">${ch}</button>`;
+            }).join("");
+
+            return `
+              <div class="g-practice-item">
+                <div class="g-practice-sentence">
+                  <span class="g-q-num">${qi + 1}.</span>${beforeTxt}<span class="${slotClass}">${slotText}</span>${afterTxt}
+                </div>
+                ${state.showEn && q.en ? `<div class="g-practice-en">${q.en}</div>` : ""}
+                <div class="g-choice-row">${chipsHtml}</div>
+                ${hasAnswered ? `
+                  <div class="g-feedback-line ${isCorrect ? 'ok' : 'ng'}">
+                    <span>${isCorrect ? `正解 — ${q.feedbackJa}` : "もういちど選んでみましょう。"}</span>
+                    <button class="g-retry-link" onclick="clearGrammarPractice('${q.id}')">やりなおす</button>
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <article class="g-note-card">
+              <div class="g-note-head">
+                <div>
+                  <div class="g-note-meta">トピック ${g.topicNumber} ${g.topicTitleJa || ""} · ${g.lessonLabel || g.lessonId}</div>
+                  <h2 class="g-note-title">${g.title}</h2>
+                  ${state.showEn && g.titleEn ? `<div class="g-note-title-en">${g.titleEn}</div>` : ""}
+                </div>
+                ${g.lessonId ? `<button class="g-lesson-link" onclick="openLesson('${g.lessonId}')">${g.lessonId} の会話を見る →</button>` : ""}
+              </div>
+
+              <div class="g-section-block">
+                <div class="g-sec-label">きほんぶん <span class="g-sec-label-en">Basic Sentence</span></div>
+                <div class="g-basic-box">
+                  <div class="g-basic-jp">${basic.main}</div>
+                  ${basic.sub ? `<div class="g-basic-reading">${basic.sub}</div>` : ""}
+                  ${state.showEn && g.basicSentence && g.basicSentence.en ? `<div class="g-basic-en">${g.basicSentence.en}</div>` : ""}
+                </div>
+              </div>
+
+              <div class="g-section-block">
+                <div class="g-sec-label">かたち <span class="g-sec-label-en">Structure</span></div>
+                ${structHtml}
+              </div>
+
+              <div class="g-section-block">
+                <div class="g-sec-label">つかい方 <span class="g-sec-label-en">Use</span></div>
+                <p class="g-use-ja">${g.useJa || ""}</p>
+                ${state.showEn && g.useEn ? `<p class="g-use-en">${g.useEn}</p>` : ""}
+              </div>
+
+              <div class="g-section-block">
+                <div class="g-sec-label">れいぶん <span class="g-sec-label-en">Examples</span></div>
+                <div class="g-dialogue-list">${dialoguesHtml}</div>
+              </div>
+
+              <div class="g-practice-section">
+                <div class="g-sec-label">ぶんぽうれんしゅう <span class="g-sec-label-en">Practice</span></div>
+                ${practiceHtml}
+              </div>
+            </article>
+          `;
         }).join("");
 
-        return `
-          <article class="grammar-card" style="--gcolor:${meta.color};">
-            <div class="grammar-card-head">
-              <div>
-                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <span class="a1-pill" style="background:${meta.color};">${g.topicLabel}</span>
-                  <span style="font-size:12px; font-weight:700; color:var(--muted);">${g.lessonId}</span>
-                </div>
-                <h2 class="grammar-pattern-title">${g.title}</h2>
-                <div style="font-size:13px; color:var(--muted); font-weight:600;">${g.meaningEn}</div>
-              </div>
-              <button class="btn sm" onclick="openLesson('${g.lessonId}')">📘 ${g.lessonId} の会話を見る →</button>
-            </div>
-
-            <div class="grammar-3steps">
-              <div class="g-step-box">
-                <span class="g-step-badge">STEP 1 · 公式ブロック</span>
-                <div class="formula-row">${formulaHtml}</div>
-                <p style="margin:0; font-size:13px; line-height:1.55;">${g.explanationJa}</p>
-                <div class="en-diff-box"><strong>🌐 英語との違い：</strong>${g.enDiff}</div>
-              </div>
-
-              <div class="g-step-box">
-                <span class="g-step-badge s2">STEP 2 · 例文 (${(g.examples || []).length})</span>
-                ${examplesHtml}
-              </div>
-
-              <div class="g-step-box drill-box">
-                <span class="g-step-badge s3">STEP 3 · やってみよう</span>
-                <div style="font-size:13.5px; font-weight:800; line-height:1.5;">${g.drill.prompt}</div>
-                ${state.showEn ? `<div style="font-size:12px; color:var(--muted); margin-top:-4px;">(${g.drill.promptEn})</div>` : ''}
-                <div class="drill-choices">${choicesHtml}</div>
-                ${hasAnswered ? `
-                  <div class="drill-feedback ${isCorrect ? 'ok' : 'ng'}">
-                    ${isCorrect ? '✅ 正解！' : '❌ おしい！正解は「' + g.drill.choices[g.drill.answerIndex] + '」'}<br />
-                    💡 ${g.drill.explainJa}
-                  </div>
-                ` : '<div style="font-size:11.5px; color:var(--muted);">選択肢をタップして即判定！</div>'}
-              </div>
-            </div>
-          </article>
+        bodyHtml = `
+          <div class="g-notes-layout">
+            <aside class="g-topic-nav" aria-label="トピック一覧">
+              <div class="g-topic-nav-head">トピック (Topic 1–9)</div>
+              <div class="g-topic-list">${navHtml}</div>
+            </aside>
+            <div class="g-notes-main">${notesHtml}</div>
+          </div>
         `;
-      }).join("");
+      } else {
+        const jumpHtml = appendix.map(sec => `
+          <a class="g-appendix-jump" href="#g-app-${sec.id}">${sec.titleJa}</a>
+        `).join("");
+
+        const sectionsHtml = appendix.map(sec => `
+          <section class="g-appendix-card" id="g-app-${sec.id}">
+            <h2 class="g-appendix-title">${sec.titleJa}</h2>
+            ${state.showEn && sec.titleEn ? `<div class="g-appendix-sub">${sec.titleEn}</div>` : ""}
+            ${sec.noteJa ? `<p class="g-appendix-note">${sec.noteJa}</p>` : ""}
+            <div class="g-table-wrap">
+              <table class="g-table">
+                <thead>
+                  <tr>${(sec.headers || []).map(h => `<th>${h}</th>`).join("")}</tr>
+                </thead>
+                <tbody>
+                  ${(sec.rows || []).map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `).join("");
+
+        bodyHtml = `
+          <nav class="g-appendix-nav" aria-label="ぶんぽうしりょう目次">${jumpHtml}</nav>
+          <div class="g-appendix-stack">${sectionsHtml}</div>
+        `;
+      }
 
       return `
         ${renderSubpageHeader("Grammar")}
-        <div class="section-title-bar">
-          <div class="section-title-left"><h1>📐 ぶんぽう (A1 Grammar · 3ステップ＋即席ドリル)</h1></div>
-          <span class="section-sub">公式ブロック → 例文 → ミニ問題で全14文型を完全マスター</span>
-        </div>
-
-        <div class="grammar-toolbar">
-          <div class="grammar-toolbar-top">
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <div class="grammar-score-pill">🏆 ドリルスコア: ${correctCount} / ${totalDrills} 問正解（解答済 ${answeredCount}）</div>
-              ${answeredCount > 0 ? `<button class="btn sm" onclick="resetGrammarDrills()">↺ スコアをリセット</button>` : ''}
-            </div>
-            <div class="grammar-toggles">
-              <button class="pink-check ${state.showKanaSub ? 'checked' : ''}" onclick="state.showKanaSub=!state.showKanaSub;render()">
-                ふりがな <span class="pink-box">${state.showKanaSub ? '✓' : ''}</span>
-              </button>
-              <button class="pink-check ${state.showRomaji ? 'checked' : ''}" onclick="state.showRomaji=!state.showRomaji;render()">
-                Roma-ji <span class="pink-box">${state.showRomaji ? '✓' : ''}</span>
-              </button>
-              <button class="pink-check ${state.showEn ? 'checked' : ''}" onclick="state.showEn=!state.showEn;render()">
-                English <span class="pink-box">${state.showEn ? '✓' : ''}</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="grammar-filter-tabs">
-            <button class="grammar-filter-btn ${state.grammarTopicFilter === 'all' ? 'active' : ''}" onclick="setGrammarFilter('all')">すべて (${guide.length})</button>
-            ${topicNums.map(n => {
-              const cnt = guide.filter(x => x.topicNumber === n).length;
-              return `<button class="grammar-filter-btn ${String(state.grammarTopicFilter) === String(n) ? 'active' : ''}" onclick="setGrammarFilter('${n}')">${topicNames[n]} (${cnt})</button>`;
-            }).join("")}
+        <div class="g-header-bar">
+          <div>
+            <h1 class="g-page-title">ぶんぽう</h1>
+            <div class="g-page-sub">Grammar · まるごと 入門 A1</div>
           </div>
         </div>
 
-        <div class="grammar-list">${cardsHtml}</div>
+        <div class="g-subnav-row">
+          <div class="g-subtabs" role="tablist">
+            <button class="g-subtab-btn ${subTab === 'notes' ? 'active' : ''}" role="tab" aria-selected="${subTab === 'notes'}" onclick="setGrammarSubTab('notes')">ぶんぽうノート＆れんしゅう</button>
+            <button class="g-subtab-btn ${subTab === 'appendix' ? 'active' : ''}" role="tab" aria-selected="${subTab === 'appendix'}" onclick="setGrammarSubTab('appendix')">ぶんぽうしりょう</button>
+          </div>
+
+          <div class="g-controls-bar">
+            ${subTab === "notes" ? `
+              <div class="g-script-seg" role="group" aria-label="表記切替">
+                <button class="g-script-btn ${scriptMode === 'kanji' ? 'active' : ''}" onclick="setGrammarScriptMode('kanji')">漢字・ふりがな</button>
+                <button class="g-script-btn ${scriptMode === 'kana' ? 'active' : ''}" onclick="setGrammarScriptMode('kana')">かな</button>
+                <button class="g-script-btn ${scriptMode === 'romaji' ? 'active' : ''}" onclick="setGrammarScriptMode('romaji')">ローマ字</button>
+              </div>
+            ` : ""}
+            <button class="g-en-toggle ${state.showEn ? 'active' : ''}" onclick="state.showEn=!state.showEn;render()">
+              <span class="g-en-box">${state.showEn ? '✓' : ''}</span> English
+            </button>
+          </div>
+        </div>
+
+        ${bodyHtml}
       `;
     }
 
@@ -4273,12 +4779,12 @@
             <div class="intro-cta-bar">
               <div>
                 <strong style="font-size:15px; color:var(--step-blue);">🎉 準備完了！さっそくレッスンを始めよう</strong>
-                <div style="font-size:12.5px; color:var(--muted);">Topic 1（あいさつ）や定番の L6（カフェで注文）、ぶんぽう3ステップへ進めます。</div>
+                <div style="font-size:12.5px; color:var(--muted);">Topic 1（あいさつ）や定番の L6（カフェで注文）、ぶんぽうノートへ進めます。</div>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button class="btn pink" onclick="exitIntroPresentAndGo('lesson','L1')">📘 Topic 1 (L1) をはじめる</button>
                 <button class="btn primary" onclick="exitIntroPresentAndGo('lesson','L6')">☕ 定番 L6 へ進む</button>
-                <button class="btn" onclick="exitIntroPresentAndGo('module','grammar')">📐 ぶんぽう (Grammar)</button>
+                <button class="btn" onclick="exitIntroPresentAndGo('module','grammar')">ぶんぽう (Grammar)</button>
               </div>
             </div>
           </div>
@@ -4450,18 +4956,27 @@
       state.introQuizAnswers[qid] = choiceIdx;
       render();
     };
-    window.setGrammarFilter = (topicVal) => {
-      state.grammarTopicFilter = topicVal;
+    window.setGrammarSubTab = (tab) => {
+      state.grammarSubTab = tab;
       render();
     };
-    window.answerGrammarDrill = (gid, choiceIdx) => {
-      state.grammarAnswers[gid] = choiceIdx;
+    window.setGrammarTopic = (topicNum) => {
+      state.grammarTopic = Number(topicNum);
       render();
     };
-    window.resetGrammarDrills = () => {
-      state.grammarAnswers = {};
+    window.setGrammarScriptMode = (mode) => {
+      state.grammarScriptMode = mode;
+      state.showKanaSub = (mode === "kanji");
+      state.showRomaji = (mode === "romaji");
       render();
-      showToast("文法ドリルのスコアをリセットしました");
+    };
+    window.answerGrammarPractice = (qid, choiceIdx) => {
+      state.grammarAnswers[qid] = choiceIdx;
+      render();
+    };
+    window.clearGrammarPractice = (qid) => {
+      delete state.grammarAnswers[qid];
+      render();
     };
     document.addEventListener("keydown", (e) => {
       if (state.activeMod !== "intro") return;
