@@ -482,8 +482,148 @@
     .challenge-scenario {
       font-size: 15px;
       color: var(--ink-secondary);
-      margin: 0 0 24px;
+      margin: 0 0 20px;
       max-width: 60ch;
+    }
+
+    .pov-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #1A1A1A;
+      margin-bottom: 20px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pov-stage[data-state="staff"],
+    .pov-stage[data-state="model"] {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(35, 65, 90, 0.14);
+    }
+
+    .pov-stage[data-state="countdown"] {
+      border-color: var(--turn);
+      box-shadow: 0 0 0 2px rgba(166, 75, 42, 0.2);
+    }
+
+    .pov-poster,
+    .pov-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pov-stage[data-state="staff"] .pov-poster,
+    .pov-stage[data-state="countdown"] .pov-poster {
+      transform: scale(1.02);
+    }
+
+    .pov-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(26, 26, 26, 0.28) 0%,
+        rgba(26, 26, 26, 0) 28%,
+        rgba(26, 26, 26, 0) 68%,
+        rgba(26, 26, 26, 0.42) 100%
+      );
+      pointer-events: none;
+    }
+
+    .pov-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .pov-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(26, 26, 26, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FAF9F6;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .pov-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(250, 249, 246, 0.65);
+      flex-shrink: 0;
+    }
+
+    .pov-stage[data-state="staff"] .pov-badge,
+    .pov-stage[data-state="model"] .pov-badge {
+      background: rgba(35, 65, 90, 0.86);
+    }
+
+    .pov-stage[data-state="staff"] .pov-dot,
+    .pov-stage[data-state="model"] .pov-dot {
+      background: #9CC5E8;
+    }
+
+    .pov-stage[data-state="countdown"] .pov-badge {
+      background: rgba(166, 75, 42, 0.92);
+    }
+
+    .pov-stage[data-state="countdown"] .pov-dot {
+      background: #FFD8C9;
+    }
+
+    .pov-turn-hud {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      display: none;
+      align-items: baseline;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      background: rgba(166, 75, 42, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FAF9F6;
+      pointer-events: none;
+    }
+
+    .pov-stage[data-state="countdown"] .pov-turn-hud {
+      display: inline-flex;
+    }
+
+    .pov-turn-hud-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .pov-turn-hud-time {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
     }
 
     .challenge-controls {
@@ -695,6 +835,23 @@
 
       footer {
         padding: 20px 16px 40px;
+      }
+
+      .pov-hud-top {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+      }
+
+      .pov-badge {
+        font-size: 10px;
+        padding: 4px 8px;
+      }
+
+      .pov-turn-hud {
+        right: 8px;
+        bottom: 8px;
+        padding: 5px 9px;
       }
     }
   </style>
@@ -918,6 +1075,29 @@
           You are in the arrival lobby at Haneda Airport. An information staff member greets you and asks if you are looking for the bus. Respond aloud during the 5-second pause and ask where the Shinjuku bus is.
         </p>
 
+        <div class="pov-stage" id="povStage" data-state="idle">
+          <img
+            class="pov-poster"
+            id="povPoster"
+            src="assets/img/tabi_l01_pov_poster.jpg"
+            alt="Haneda Airport information staff smiling in the arrival lobby"
+            width="1280"
+            height="720"
+            loading="eager"
+          >
+          <div class="pov-scrim" aria-hidden="true"></div>
+          <div class="pov-hud-top">
+            <span class="pov-badge" id="povBadge">
+              <span class="pov-dot" aria-hidden="true"></span>
+              <span id="povStatusText">Haneda Airport &middot; Arrival Lobby</span>
+            </span>
+          </div>
+          <div class="pov-turn-hud" id="povTurnHud" aria-hidden="true">
+            <span class="pov-turn-hud-label">Your Turn</span>
+            <span class="pov-turn-hud-time" id="povTurnTime">5.0s</span>
+          </div>
+        </div>
+
         <div class="challenge-controls">
           <button type="button" class="action-btn" id="startChallengeBtn">
             <svg width="11" height="13" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
@@ -1013,6 +1193,52 @@
 
       const STAFF_AUDIO = "assets/audio/tabi_l01/c1_staff.mp3";
       const MODEL_AUDIO = "assets/audio/tabi_l01/c1_model.mp3";
+      const POSTER_URL = "assets/img/tabi_l01_pov_poster.jpg";
+      // Switch to "assets/video/tabi_l01_pov.mp4" once the POV video is uploaded
+      const VIDEO_URL = "";
+
+      const povStage = document.getElementById("povStage");
+      const povPoster = document.getElementById("povPoster");
+      const povStatusText = document.getElementById("povStatusText");
+      const povTurnTime = document.getElementById("povTurnTime");
+
+      let povVideo = null;
+      if (VIDEO_URL) {
+        povVideo = document.createElement("video");
+        povVideo.className = "pov-video";
+        povVideo.src = VIDEO_URL;
+        povVideo.poster = POSTER_URL;
+        povVideo.playsInline = true;
+        povVideo.muted = true;
+        povVideo.loop = true;
+        povVideo.setAttribute("playsinline", "");
+        povVideo.setAttribute("muted", "");
+        povVideo.setAttribute("loop", "");
+        povVideo.setAttribute("aria-label", "Haneda Airport information staff POV");
+        povStage.insertBefore(povVideo, povPoster);
+        povPoster.style.display = "none";
+      }
+
+      const POV_STATUS_LABELS = {
+        idle: "Haneda Airport \u00b7 Arrival Lobby",
+        staff: "Staff Speaking",
+        countdown: "Your Turn \u00b7 Speak Aloud",
+        model: "Model Answer",
+        done: "Challenge Complete",
+      };
+
+      function setPovState(state) {
+        povStage.setAttribute("data-state", state);
+        povStatusText.textContent = POV_STATUS_LABELS[state] || POV_STATUS_LABELS.idle;
+        if (povVideo) {
+          if (state === "staff" || state === "countdown" || state === "model") {
+            const vp = povVideo.play();
+            if (vp && typeof vp.catch === "function") vp.catch(() => {});
+          } else {
+            povVideo.pause();
+          }
+        }
+      }
 
       // Script toggle
       document.querySelectorAll("[data-script-btn]").forEach((btn) => {
@@ -1075,6 +1301,7 @@
         if (challengeState !== "done") {
           challengeState = "idle";
           challengeBtnLabel.textContent = "Start Challenge";
+          setPovState("idle");
         }
         clearRowStates();
       }
@@ -1292,6 +1519,22 @@
         playFile(MODEL_AUDIO, {
           muted: false,
           onEnded: () => modelAnswerBlock.classList.remove("is-active"),
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+r("click", () => {
+        stopAllAudio();
+        setPovState("model");
+        modelAnswerBlock.classList.add("is-revealed", "is-active");
+        playFile(MODEL_AUDIO, {
+          muted: false,
+          onEnded: () => {
+            modelAnswerBlock.classList.remove("is-active");
+            setPovState(challengeState === "done" ? "done" : "idle");
+          },
         });
       });
     })();
