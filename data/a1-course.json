@@ -992,7 +992,8 @@
           "kana": "こんにちは！",
           "kanji": "こんにちは！",
           "romaji": "Konnichiwa!",
-          "en": "Hello!"
+          "en": "Hello!",
+          "audioUrl": "assets/audio/L1_0.mp3"
         },
         {
           "speaker": "B",
@@ -1001,7 +1002,8 @@
           "kana": "こんにちは。おげんきですか。",
           "kanji": "こんにちは。お元気ですか。",
           "romaji": "Konnichiwa. Ogenki desu ka?",
-          "en": "Hello. How are you?"
+          "en": "Hello. How are you?",
+          "audioUrl": "assets/audio/L1_1.mp3"
         },
         {
           "speaker": "A",
@@ -1010,7 +1012,8 @@
           "kana": "はい、げんきです。ありがとうございます。",
           "kanji": "はい、元気です。ありがとうございます。",
           "romaji": "Hai, genki desu. Arigatou gozaimasu.",
-          "en": "Yes, I'm fine. Thank you."
+          "en": "Yes, I'm fine. Thank you.",
+          "audioUrl": "assets/audio/L1_2.mp3"
         },
         {
           "speaker": "B",
@@ -1019,7 +1022,8 @@
           "kana": "じゃあ、またね！",
           "kanji": "じゃあ、またね！",
           "romaji": "Jaa, mata ne!",
-          "en": "Well then, see you!"
+          "en": "Well then, see you!",
+          "audioUrl": "assets/audio/L1_3.mp3"
         }
       ],
       "challenge": {
@@ -1033,7 +1037,9 @@
             "npcEn": "Good morning! How are you?",
             "hintJa": "はい、げんきです…",
             "modelJa": "おはようございます！はい、げんきです。",
-            "modelRomaji": "Ohayou gozaimasu! Hai, genki desu."
+            "modelRomaji": "Ohayou gozaimasu! Hai, genki desu.",
+            "audioUrl": "assets/audio/L1_challenge_0.mp3",
+            "modelAudioUrl": "assets/audio/L1_model_0.mp3"
           },
           {
             "npcJa": "きょうも よろしくおねがいします。",
@@ -1042,7 +1048,9 @@
             "npcEn": "Looking forward to today's lesson too.",
             "hintJa": "こちらこそ…",
             "modelJa": "こちらこそ、よろしくおねがいします。",
-            "modelRomaji": "Kochira koso, yoroshiku onegaishimasu."
+            "modelRomaji": "Kochira koso, yoroshiku onegaishimasu.",
+            "audioUrl": "assets/audio/L1_challenge_1.mp3",
+            "modelAudioUrl": "assets/audio/L1_model_1.mp3"
           }
         ]
       },
@@ -1140,7 +1148,8 @@
           "kana": "これは にほんごで 「えんぴつ」 です。",
           "kanji": "これは 日本語で 「鉛筆」 です。",
           "romaji": "Kore wa Nihongo de 'enpitsu' desu.",
-          "en": "This is 'enpitsu' in Japanese."
+          "en": "This is 'enpitsu' in Japanese.",
+          "audioUrl": "assets/audio/L2_0.mp3"
         },
         {
           "speaker": "B",
@@ -1149,7 +1158,8 @@
           "kana": "すみません、もういちど おねがいします。",
           "kanji": "すみません、もう一度 お願いします。",
           "romaji": "Sumimasen, mou ichido onegaishimasu.",
-          "en": "Excuse me, once more please."
+          "en": "Excuse me, once more please.",
+          "audioUrl": "assets/audio/L2_1.mp3"
         },
         {
           "speaker": "A",
@@ -1158,7 +1168,8 @@
           "kana": "えんぴつ です。",
           "kanji": "鉛筆 です。",
           "romaji": "Enpitsu desu.",
-          "en": "It's enpitsu."
+          "en": "It's enpitsu.",
+          "audioUrl": "assets/audio/L2_2.mp3"
         },
         {
           "speaker": "B",
@@ -1167,7 +1178,8 @@
           "kana": "わかりました。ありがとうございます。",
           "kanji": "わかりました。ありがとうございます。",
           "romaji": "Wakarimashita. Arigatou gozaimasu.",
-          "en": "I understand. Thank you."
+          "en": "I understand. Thank you.",
+          "audioUrl": "assets/audio/L2_3.mp3"
         }
       ],
       "challenge": {
@@ -1181,7 +1193,9 @@
             "npcEn": "Please open to page 35.",
             "hintJa": "もう少しゆっくり…",
             "modelJa": "すみません、もうすこし ゆっくり おねがいします。",
-            "modelRomaji": "Sumimasen, mou sukoshi yukkuri onegaishimasu."
+            "modelRomaji": "Sumimasen, mou sukoshi yukkuri onegaishimasu.",
+            "audioUrl": "assets/audio/L2_challenge_0.mp3",
+            "modelAudioUrl": "assets/audio/L2_model_0.mp3"
           }
         ]
       },
@@ -1279,7 +1293,8 @@
           "kana": "はじめまして。さくらです。",
           "kanji": "はじめまして。さくらです。",
           "romaji": "Hajimemashite. Sakura desu.",
-          "en": "Nice to meet you. I'm Sakura."
+          "en": "Nice to meet you. I'm Sakura.",
+          "audioUrl": "assets/audio/L3_0.mp3"
         },
         {
           "speaker": "B",
@@ -1288,7 +1303,8 @@
           "kana": "たなかです。おくには どちらですか。",
           "kanji": "田中です。お国は どちらですか。",
           "romaji": "Tanaka desu. Okuni wa dochira desu ka?",
-          "en": "I'm Tanaka. Where are you from?"
+          "en": "I'm Tanaka. Where are you from?",
+          "audioUrl": "assets/audio/L3_1.mp3"
         },
         {
           "speaker": "A",
@@ -1297,7 +1313,8 @@
           "kana": "エンジニアです。どうぞ よろしく おねがいします。",
           "kanji": "エンジニアです。どうぞ よろしく お願いします。",
           "romaji": "Enjinia desu. Douzo yoroshiku onegaishimasu.",
-          "en": "I'm an engineer. Pleased to meet you."
+          "en": "I'm an engineer. Pleased to meet you.",
+          "audioUrl": "assets/audio/L3_2.mp3"
         },
         {
           "speaker": "B",
@@ -1306,7 +1323,8 @@
           "kana": "こちらこそ、よろしく おねがいします。",
           "kanji": "こちらこそ、よろしく お願いします。",
           "romaji": "Kochira koso, yoroshiku onegaishimasu.",
-          "en": "Pleased to meet you too."
+          "en": "Pleased to meet you too.",
+          "audioUrl": "assets/audio/L3_3.mp3"
         }
       ],
       "challenge": {
@@ -1320,7 +1338,9 @@
             "npcEn": "Nice to meet you! What is your name?",
             "hintJa": "はじめまして。〇〇です。",
             "modelJa": "はじめまして。さくらです。どうぞよろしく。",
-            "modelRomaji": "Hajimemashite. Sakura desu. Douzo yoroshiku."
+            "modelRomaji": "Hajimemashite. Sakura desu. Douzo yoroshiku.",
+            "audioUrl": "assets/audio/L3_challenge_0.mp3",
+            "modelAudioUrl": "assets/audio/L3_model_0.mp3"
           },
           {
             "npcJa": "おしごとは なんですか。",
@@ -1329,7 +1349,9 @@
             "npcEn": "What is your job?",
             "hintJa": "〇〇です。",
             "modelJa": "かいしゃいんです。",
-            "modelRomaji": "Kaishain desu."
+            "modelRomaji": "Kaishain desu.",
+            "audioUrl": "assets/audio/L3_challenge_1.mp3",
+            "modelAudioUrl": "assets/audio/L3_model_1.mp3"
           }
         ]
       },
@@ -1427,7 +1449,8 @@
           "kana": "かぞくは なんにんですか。",
           "kanji": "家族は 何人ですか。",
           "romaji": "Kazoku wa nannin desu ka?",
-          "en": "How many people are in your family?"
+          "en": "How many people are in your family?",
+          "audioUrl": "assets/audio/L4_0.mp3"
         },
         {
           "speaker": "B",
@@ -1436,7 +1459,8 @@
           "kana": "さんにんです。ちちと ははと わたしです。",
           "kanji": "三人です。父と 母と 私です。",
           "romaji": "Sannin desu. Chichi to haha to watashi desu.",
-          "en": "Three people. My father, my mother, and me."
+          "en": "Three people. My father, my mother, and me.",
+          "audioUrl": "assets/audio/L4_1.mp3"
         },
         {
           "speaker": "A",
@@ -1445,7 +1469,8 @@
           "kana": "ごかぞくは どこに すんでいますか。",
           "kanji": "ご家族は どこに 住んでいますか。",
           "romaji": "Gokazoku wa doko ni sunde imasu ka?",
-          "en": "Where does your family live?"
+          "en": "Where does your family live?",
+          "audioUrl": "assets/audio/L4_2.mp3"
         },
         {
           "speaker": "B",
@@ -1454,7 +1479,8 @@
           "kana": "とうきょうに すんでいます。",
           "kanji": "東京に 住んでいます。",
           "romaji": "Toukyou ni sunde imasu.",
-          "en": "They live in Tokyo."
+          "en": "They live in Tokyo.",
+          "audioUrl": "assets/audio/L4_3.mp3"
         }
       ],
       "challenge": {
@@ -1468,7 +1494,9 @@
             "npcEn": "How many people are in your family?",
             "hintJa": "〇にんです。",
             "modelJa": "よにんです。ちちと ははと あにと わたしです。",
-            "modelRomaji": "Yonin desu. Chichi to haha to ani to watashi desu."
+            "modelRomaji": "Yonin desu. Chichi to haha to ani to watashi desu.",
+            "audioUrl": "assets/audio/L4_challenge_0.mp3",
+            "modelAudioUrl": "assets/audio/L4_model_0.mp3"
           }
         ]
       },
@@ -1575,7 +1603,8 @@
           "kana": "さくらさんは どんな たべものが すきですか。",
           "kanji": "さくらさんは どんな 食べ物が 好きですか。",
           "romaji": "Sakura-san wa donna tabemono ga suki desu ka?",
-          "en": "What kind of food do you like, Sakura?"
+          "en": "What kind of food do you like, Sakura?",
+          "audioUrl": "assets/audio/L5_0.mp3"
         },
         {
           "speaker": "B",
@@ -1584,7 +1613,8 @@
           "kana": "ラーメンが すきです。でも、からい たべものは あまり すきじゃないです。",
           "kanji": "ラーメンが 好きです。でも、辛い 食べ物は あまり 好きじゃないです。",
           "romaji": "Raamen ga suki desu. Demo, karai tabemono wa amari suki ja nai desu.",
-          "en": "I like ramen. However, I don't really like spicy food."
+          "en": "I like ramen. However, I don't really like spicy food.",
+          "audioUrl": "assets/audio/L5_1.mp3"
         },
         {
           "speaker": "A",
@@ -1593,7 +1623,8 @@
           "kana": "あさごはんは いつも なにを たべますか。",
           "kanji": "朝ごはんは いつも 何を 食べますか。",
           "romaji": "Asagohan wa itsumo nani o tabemasu ka?",
-          "en": "What do you usually eat for breakfast?"
+          "en": "What do you usually eat for breakfast?",
+          "audioUrl": "assets/audio/L5_2.mp3"
         },
         {
           "speaker": "B",
@@ -1602,7 +1633,8 @@
           "kana": "パンと コーヒーを のみます。",
           "kanji": "パンと コーヒーを 飲みます。",
           "romaji": "Pan to koohii o nomimasu.",
-          "en": "I have bread and coffee."
+          "en": "I have bread and coffee.",
+          "audioUrl": "assets/audio/L5_3.mp3"
         }
       ],
       "challenge": {
@@ -1616,7 +1648,9 @@
             "npcEn": "What is your favorite Japanese food?",
             "hintJa": "〇〇が すきです。",
             "modelJa": "すしが いちばん すきです。",
-            "modelRomaji": "Sushi ga ichiban suki desu."
+            "modelRomaji": "Sushi ga ichiban suki desu.",
+            "audioUrl": "assets/audio/L5_challenge_0.mp3",
+            "modelAudioUrl": "assets/audio/L5_model_0.mp3"
           }
         ]
       },
@@ -1745,7 +1779,8 @@
           "romaji": "Irasshaimase! Gochuumon wa okimari desu ka?",
           "en": "Welcome! Are you ready to order?",
           "startSec": 0,
-          "endSec": 5
+          "endSec": 5,
+          "audioUrl": "assets/audio/L6_0.mp3"
         },
         {
           "speaker": "B",
@@ -1756,7 +1791,8 @@
           "romaji": "Hai. Kaferate o hitotsu kudasai.",
           "en": "Yes. One cafe latte, please.",
           "startSec": 5,
-          "endSec": 9
+          "endSec": 9,
+          "audioUrl": "assets/audio/L6_1.mp3"
         },
         {
           "speaker": "A",
@@ -1767,7 +1803,8 @@
           "romaji": "Hotto to aisu, dochira ni nasaimasu ka?",
           "en": "Would you like hot or iced?",
           "startSec": 9,
-          "endSec": 13
+          "endSec": 13,
+          "audioUrl": "assets/audio/L6_2.mp3"
         },
         {
           "speaker": "B",
@@ -1778,7 +1815,8 @@
           "romaji": "Aisu no emu-saizu o onegaishimasu.",
           "en": "Iced, medium size, please.",
           "startSec": 13,
-          "endSec": 17
+          "endSec": 17,
+          "audioUrl": "assets/audio/L6_3.mp3"
         },
         {
           "speaker": "A",
@@ -1789,7 +1827,8 @@
           "romaji": "Tennai de omeshiagari desu ka?",
           "en": "For here (dining in)?",
           "startSec": 17,
-          "endSec": 21
+          "endSec": 21,
+          "audioUrl": "assets/audio/L6_4.mp3"
         },
         {
           "speaker": "B",
@@ -1800,7 +1839,8 @@
           "romaji": "Hai, koko de nomimasu. Ato, chiizukeeki mo hitotsu kudasai.",
           "en": "Yes, for here. Also, one cheesecake please.",
           "startSec": 21,
-          "endSec": 26
+          "endSec": 26,
+          "audioUrl": "assets/audio/L6_5.mp3"
         }
       ],
       "challenge": {
@@ -1814,7 +1854,9 @@
             "npcEn": "Welcome! Your order, please.",
             "hintJa": "〇〇を ひとつ ください。",
             "modelJa": "アイスコーヒーを ひとつ ください。",
-            "modelRomaji": "Aisu koohii o hitotsu kudasai."
+            "modelRomaji": "Aisu koohii o hitotsu kudasai.",
+            "audioUrl": "assets/audio/L6_challenge_0.mp3",
+            "modelAudioUrl": "assets/audio/L6_model_0.mp3"
           },
           {
             "npcJa": "サイズは いかがなさいますか。",
@@ -1823,7 +1865,9 @@
             "npcEn": "What size would you like?",
             "hintJa": "Mサイズ / Lサイズ を おねがいします。",
             "modelJa": "エムサイズを おねがいします。",
-            "modelRomaji": "Emu-saizu o onegaishimasu."
+            "modelRomaji": "Emu-saizu o onegaishimasu.",
+            "audioUrl": "assets/audio/L6_challenge_1.mp3",
+            "modelAudioUrl": "assets/audio/L6_model_1.mp3"
           },
           {
             "npcJa": "こちらで おめしあがりですか。おもちかえりですか。",
@@ -1832,7 +1876,9 @@
             "npcEn": "For here or to go?",
             "hintJa": "ここで / もちかえりで おねがいします。",
             "modelJa": "おもちかえりで おねがいします。",
-            "modelRomaji": "Omochikaeri de onegaishimasu."
+            "modelRomaji": "Omochikaeri de onegaishimasu.",
+            "audioUrl": "assets/audio/L6_challenge_2.mp3",
+            "modelAudioUrl": "assets/audio/L6_model_2.mp3"
           }
         ]
       },
@@ -1938,7 +1984,8 @@
           "kana": "さくらさんの いえは どんな いえですか。",
           "kanji": "さくらさんの 家は どんな 家ですか。",
           "romaji": "Sakura-san no ie wa donna ie desu ka?",
-          "en": "What kind of home do you live in?"
+          "en": "What kind of home do you live in?",
+          "audioUrl": "assets/audio/L7_0.mp3"
         },
         {
           "speaker": "B",
@@ -1947,7 +1994,8 @@
           "kana": "あたらしい アパートです。へやが みっつ あります。",
           "kanji": "新しい アパートです。部屋が 三つ あります。",
           "romaji": "Atarashii apaato desu. Heya ga mittsu arimasu.",
-          "en": "It's a new apartment. There are three rooms."
+          "en": "It's a new apartment. There are three rooms.",
+          "audioUrl": "assets/audio/L7_1.mp3"
         },
         {
           "speaker": "A",
@@ -1956,7 +2004,8 @@
           "kana": "いいですね！ひろいですか。",
           "kanji": "いいですね！広いですか。",
           "romaji": "Ii desu ne! Hiroi desu ka?",
-          "en": "Sounds nice! Is it spacious?"
+          "en": "Sounds nice! Is it spacious?",
+          "audioUrl": "assets/audio/L7_2.mp3"
         },
         {
           "speaker": "B",
@@ -1965,7 +2014,8 @@
           "kana": "いいえ、あまり ひろくないです。でも、あかるいです。",
           "kanji": "いいえ、あまり 広くないです。でも、明るいです。",
           "romaji": "Iie, amari hirokunai desu. Demo, akarui desu.",
-          "en": "No, it's not very big. But it's bright."
+          "en": "No, it's not very big. But it's bright.",
+          "audioUrl": "assets/audio/L7_3.mp3"
         }
       ],
       "challenge": {
@@ -1979,7 +2029,9 @@
             "npcEn": "What kind of house do you live in?",
             "hintJa": "〇〇な いえです。へやが 〇つ あります。",
             "modelJa": "しずかな マンションです。へやが ふたつ あります。",
-            "modelRomaji": "Shizuka na manshon desu. Heya ga futatsu arimasu."
+            "modelRomaji": "Shizuka na manshon desu. Heya ga futatsu arimasu.",
+            "audioUrl": "assets/audio/L7_challenge_0.mp3",
+            "modelAudioUrl": "assets/audio/L7_model_0.mp3"
           }
         ]
       },
@@ -2077,7 +2129,8 @@
           "kana": "おじゃまします！わあ、いい へやですね。",
           "kanji": "おじゃまします！わあ、いい 部屋ですね。",
           "romaji": "Ojamashimasu! Waa, ii heya desu ne.",
-          "en": "Excuse me for intruding! Wow, what a nice room."
+          "en": "Excuse me for intruding! Wow, what a nice room.",
+          "audioUrl": "assets/audio/L8_0.mp3"
         },
         {
           "speaker": "B",
@@ -2086,7 +2139,8 @@
           "kana": "ありがとうございます。どうぞ すわってください。",
           "kanji": "ありがとうございます。どうぞ 座ってください。",
           "romaji": "Arigatou gozaimasu. Douzo suwatte kudasai.",
-          "en": "Thank you. Please have a seat."
+          "en": "Thank you. Please have a seat.",
+          "audioUrl": "assets/audio/L8_1.mp3"
         },
         {
           "speaker": "A",
@@ -2095,7 +2149,8 @@
           "kana": "あれ、リモコンは どこに ありますか。",
           "kanji": "あれ、リモコンは どこに ありますか。",
           "romaji": "Are, rimokon wa doko ni arimasu ka?",
-          "en": "Oh, where is the remote control?"
+          "en": "Oh, where is the remote control?",
+          "audioUrl": "assets/audio/L8_2.mp3"
         },
         {
           "speaker": "B",
@@ -2104,7 +2159,8 @@
           "kana": "テーブルの うえに ありますよ。",
           "kanji": "テーブルの 上に ありますよ。",
           "romaji": "Teeburu no ue ni arimasu yo.",
-          "en": "It's on the table."
+          "en": "It's on the table.",
+          "audioUrl": "assets/audio/L8_3.mp3"
         }
       ],
       "challenge": {
@@ -2118,7 +2174,9 @@
             "npcEn": "Welcome! Please come in.",
             "hintJa": "おじゃまします！",
             "modelJa": "おじゃまします！きれいな へやですね。",
-            "modelRomaji": "Ojamashimasu! Kirei na heya desu ne."
+            "modelRomaji": "Ojamashimasu! Kirei na heya desu ne.",
+            "audioUrl": "assets/audio/L8_challenge_0.mp3",
+            "modelAudioUrl": "assets/audio/L8_model_0.mp3"
           }
         ]
       },
@@ -2224,7 +2282,8 @@
           "kana": "まいにち なんじに おきますか。",
           "kanji": "毎日 何時に 起きますか。",
           "romaji": "Mainichi nanji ni okimasu ka?",
-          "en": "What time do you get up every day?"
+          "en": "What time do you get up every day?",
+          "audioUrl": "assets/audio/L9_0.mp3"
         },
         {
           "speaker": "B",
@@ -2233,7 +2292,8 @@
           "kana": "しちじごろ おきます。",
           "kanji": "7時ごろ 起きます。",
           "romaji": "Shichiji-goro okimasu.",
-          "en": "I get up around 7 o'clock."
+          "en": "I get up around 7 o'clock.",
+          "audioUrl": "assets/audio/L9_1.mp3"
         },
         {
           "speaker": "A",
@@ -2242,7 +2302,8 @@
           "kana": "しごとは なんじから なんじまで ですか。",
           "kanji": "仕事は 何時から 何時まで ですか。",
           "romaji": "Shigoto wa nanji kara nanji made desu ka?",
-          "en": "From what time to what time is your work?"
+          "en": "From what time to what time is your work?",
+          "audioUrl": "assets/audio/L9_2.mp3"
         },
         {
           "speaker": "B",
@@ -2251,7 +2312,8 @@
           "kana": "くじから ろくじまで です。",
           "kanji": "9時から 6時まで です。",
           "romaji": "Kuji kara rokuji made desu.",
-          "en": "It's from 9 to 6."
+          "en": "It's from 9 to 6.",
+          "audioUrl": "assets/audio/L9_3.mp3"
         }
       ],
       "challenge": {
@@ -2265,7 +2327,9 @@
             "npcEn": "Around what time do you usually go to bed?",
             "hintJa": "〇じごろ ねます。",
             "modelJa": "じゅういちじごろ ねます。",
-            "modelRomaji": "Juuichiji-goro nemasu."
+            "modelRomaji": "Juuichiji-goro nemasu.",
+            "audioUrl": "assets/audio/L9_challenge_0.mp3",
+            "modelAudioUrl": "assets/audio/L9_model_0.mp3"
           }
         ]
       },
@@ -2364,7 +2428,8 @@
           "kana": "つぎの レッスン、いつが いいですか。",
           "kanji": "次の レッスン、いつが いいですか。",
           "romaji": "Tsugi no ressun, itsu ga ii desu ka?",
-          "en": "When is good for the next lesson?"
+          "en": "When is good for the next lesson?",
+          "audioUrl": "assets/audio/L10_0.mp3"
         },
         {
           "speaker": "B",
@@ -2373,7 +2438,8 @@
           "kana": "きんようびは どうですか。",
           "kanji": "金曜日は どうですか。",
           "romaji": "Kinyoubi wa dou desu ka?",
-          "en": "How about Friday?"
+          "en": "How about Friday?",
+          "audioUrl": "assets/audio/L10_1.mp3"
         },
         {
           "speaker": "A",
@@ -2382,7 +2448,8 @@
           "kana": "きんようびは ちょっと… どようびの ごぜんは だいじょうぶです。",
           "kanji": "金曜日は ちょっと… 土曜日の 午前は 大丈夫です。",
           "romaji": "Kinyoubi wa chotto... Doyoubi no gozen wa daijoubu desu.",
-          "en": "Friday is a bit tough... Saturday morning works."
+          "en": "Friday is a bit tough... Saturday morning works.",
+          "audioUrl": "assets/audio/L10_2.mp3"
         },
         {
           "speaker": "B",
@@ -2391,7 +2458,8 @@
           "kana": "じゃあ、どようびの じゅうじに しましょう！",
           "kanji": "じゃあ、土曜日の 10時に しましょう！",
           "romaji": "Jaa, doyoubi no juuji ni shimashou!",
-          "en": "Then let's make it Saturday at 10!"
+          "en": "Then let's make it Saturday at 10!",
+          "audioUrl": "assets/audio/L10_3.mp3"
         }
       ],
       "challenge": {
@@ -2405,7 +2473,9 @@
             "npcEn": "Shall we go for lunch next week? When is good?",
             "hintJa": "〇ようびは どうですか。",
             "modelJa": "すいようびは どうですか。",
-            "modelRomaji": "Suiyoubi wa dou desu ka?"
+            "modelRomaji": "Suiyoubi wa dou desu ka?",
+            "audioUrl": "assets/audio/L10_challenge_0.mp3",
+            "modelAudioUrl": "assets/audio/L10_model_0.mp3"
           }
         ]
       },
@@ -2503,7 +2573,8 @@
           "kana": "さくらさんの しゅみは なんですか。",
           "kanji": "さくらさんの 趣味は 何ですか。",
           "romaji": "Sakura-san no shumi wa nan desu ka?",
-          "en": "What is your hobby, Sakura?"
+          "en": "What is your hobby, Sakura?",
+          "audioUrl": "assets/audio/L11_0.mp3"
         },
         {
           "speaker": "B",
@@ -2512,7 +2583,8 @@
           "kana": "しゃしんを とることです。よく こうえんに いきます。",
           "kanji": "写真を 撮ることです。よく 公園に 行きます。",
           "romaji": "Shashin o toru koto desu. Yoku kouen ni ikimasu.",
-          "en": "Taking photos. I often go to the park."
+          "en": "Taking photos. I often go to the park.",
+          "audioUrl": "assets/audio/L11_1.mp3"
         },
         {
           "speaker": "A",
@@ -2521,7 +2593,8 @@
           "kana": "へえ、いいですね！えいがも みますか。",
           "kanji": "へえ、いいですね！映画も 見ますか。",
           "romaji": "Hee, ii desu ne! Eiga mo mimasu ka?",
-          "en": "Oh, nice! Do you also watch movies?"
+          "en": "Oh, nice! Do you also watch movies?",
+          "audioUrl": "assets/audio/L11_2.mp3"
         },
         {
           "speaker": "B",
@@ -2530,7 +2603,8 @@
           "kana": "はい、ときどき みます。",
           "kanji": "はい、ときどき 見ます。",
           "romaji": "Hai, tokidoki mimasu.",
-          "en": "Yes, I watch them sometimes."
+          "en": "Yes, I watch them sometimes.",
+          "audioUrl": "assets/audio/L11_3.mp3"
         }
       ],
       "challenge": {
@@ -2544,7 +2618,9 @@
             "npcEn": "What do you often do on your days off?",
             "hintJa": "よく 〇〇を します。",
             "modelJa": "よく カフェで ほんを よみます。",
-            "modelRomaji": "Yoku kafe de hon o yomimasu."
+            "modelRomaji": "Yoku kafe de hon o yomimasu.",
+            "audioUrl": "assets/audio/L11_challenge_0.mp3",
+            "modelAudioUrl": "assets/audio/L11_model_0.mp3"
           }
         ]
       },
@@ -2635,7 +2711,8 @@
           "kana": "こんしゅうの どようび、コンサートが あります。いっしょに いきませんか。",
           "kanji": "今週の 土曜日、コンサートが あります。一緒に 行きませんか。",
           "romaji": "Konshuu no doyoubi, konsaato ga arimasu. Issho ni ikimasen ka?",
-          "en": "There's a concert this Saturday. Shall we go together?"
+          "en": "There's a concert this Saturday. Shall we go together?",
+          "audioUrl": "assets/audio/L12_0.mp3"
         },
         {
           "speaker": "B",
@@ -2644,7 +2721,8 @@
           "kana": "いいですね！ぜひ いきましょう。",
           "kanji": "いいですね！ぜひ 行きましょう。",
           "romaji": "Ii desu ne! Zehi ikimashou.",
-          "en": "Sounds great! Let's definitely go."
+          "en": "Sounds great! Let's definitely go.",
+          "audioUrl": "assets/audio/L12_1.mp3"
         },
         {
           "speaker": "A",
@@ -2653,7 +2731,8 @@
           "kana": "じゃあ、えきで さんじに あいましょう。",
           "kanji": "じゃあ、駅で 3時に 会いましょう。",
           "romaji": "Jaa, eki de sanji ni aimashou.",
-          "en": "Then let's meet at the station at 3."
+          "en": "Then let's meet at the station at 3.",
+          "audioUrl": "assets/audio/L12_2.mp3"
         },
         {
           "speaker": "B",
@@ -2662,7 +2741,8 @@
           "kana": "わかりました。たのしみです！",
           "kanji": "わかりました。楽しみです！",
           "romaji": "Wakarimashita. Tanoshimi desu!",
-          "en": "Got it. I'm looking forward to it!"
+          "en": "Got it. I'm looking forward to it!",
+          "audioUrl": "assets/audio/L12_3.mp3"
         }
       ],
       "challenge": {
@@ -2676,7 +2756,9 @@
             "npcEn": "I'm free on Saturday! What's up?",
             "hintJa": "いっしょに 〇〇に いきませんか。",
             "modelJa": "いっしょに えいがを みに いきませんか。",
-            "modelRomaji": "Issho ni eiga o mi ni ikimasen ka?"
+            "modelRomaji": "Issho ni eiga o mi ni ikimasen ka?",
+            "audioUrl": "assets/audio/L12_challenge_0.mp3",
+            "modelAudioUrl": "assets/audio/L12_model_0.mp3"
           }
         ]
       },
@@ -2774,7 +2856,8 @@
           "kana": "くうこうまで どうやって いきますか。",
           "kanji": "空港まで どうやって 行きますか。",
           "romaji": "Kuukou made douyatte ikimasu ka?",
-          "en": "How do you get to the airport?"
+          "en": "How do you get to the airport?",
+          "audioUrl": "assets/audio/L13_0.mp3"
         },
         {
           "speaker": "B",
@@ -2783,7 +2866,8 @@
           "kana": "でんしゃで いきます。しんじゅくで のりかえます。",
           "kanji": "電車で 行きます。新宿で 乗り換えます。",
           "romaji": "Densha de ikimasu. Shinjuku de norikaemasu.",
-          "en": "I go by train. I transfer at Shinjuku."
+          "en": "I go by train. I transfer at Shinjuku.",
+          "audioUrl": "assets/audio/L13_1.mp3"
         },
         {
           "speaker": "A",
@@ -2792,7 +2876,8 @@
           "kana": "どのくらい かかりますか。",
           "kanji": "どのくらい かかりますか。",
           "romaji": "Donokurai kakarimasu ka?",
-          "en": "How long does it take?"
+          "en": "How long does it take?",
+          "audioUrl": "assets/audio/L13_2.mp3"
         },
         {
           "speaker": "B",
@@ -2801,7 +2886,8 @@
           "kana": "いちじかんぐらい です。",
           "kanji": "1時間ぐらい です。",
           "romaji": "Ichijikan-gurai desu.",
-          "en": "About one hour."
+          "en": "About one hour.",
+          "audioUrl": "assets/audio/L13_3.mp3"
         }
       ],
       "challenge": {
@@ -2815,7 +2901,9 @@
             "npcEn": "How do you go to the station?",
             "hintJa": "あるいて / バスで いきます。",
             "modelJa": "あるいて いきます。じゅっぷんぐらい です。",
-            "modelRomaji": "Aruite ikimasu. Juppun-gurai desu."
+            "modelRomaji": "Aruite ikimasu. Juppun-gurai desu.",
+            "audioUrl": "assets/audio/L13_challenge_0.mp3",
+            "modelAudioUrl": "assets/audio/L13_model_0.mp3"
           }
         ]
       },
@@ -2913,7 +3001,8 @@
           "kana": "すみません、ゆうびんきょくは どこですか。",
           "kanji": "すみません、郵便局は どこですか。",
           "romaji": "Sumimasen, yuubinkyoku wa doko desu ka?",
-          "en": "Excuse me, where is the post office?"
+          "en": "Excuse me, where is the post office?",
+          "audioUrl": "assets/audio/L14_0.mp3"
         },
         {
           "speaker": "B",
@@ -2922,7 +3011,8 @@
           "kana": "まっすぐ いって、ぎんこうの となりです。",
           "kanji": "まっすぐ 行って、銀行の 隣です。",
           "romaji": "Massugu itte, ginkou no tonari desu.",
-          "en": "Go straight, and it's next to the bank."
+          "en": "Go straight, and it's next to the bank.",
+          "audioUrl": "assets/audio/L14_1.mp3"
         },
         {
           "speaker": "A",
@@ -2931,7 +3021,8 @@
           "kana": "ありがとうございます！この まちは きれいで しずかですね。",
           "kanji": "ありがとうございます！この 町は きれいで 静かですね。",
           "romaji": "Arigatou gozaimasu! Kono machi wa kirei de shizuka desu ne.",
-          "en": "Thank you! This town is clean and quiet."
+          "en": "Thank you! This town is clean and quiet.",
+          "audioUrl": "assets/audio/L14_2.mp3"
         }
       ],
       "challenge": {
@@ -2945,7 +3036,9 @@
             "npcEn": "Can I help you?",
             "hintJa": "すみません、〇〇は どこですか。",
             "modelJa": "すみません、ちかてつの えきは どこですか。",
-            "modelRomaji": "Sumimasen, chikatetsu no eki wa doko desu ka?"
+            "modelRomaji": "Sumimasen, chikatetsu no eki wa doko desu ka?",
+            "audioUrl": "assets/audio/L14_challenge_0.mp3",
+            "modelAudioUrl": "assets/audio/L14_model_0.mp3"
           }
         ]
       },
@@ -3043,7 +3136,8 @@
           "kana": "きょうは なにを かいたいですか。",
           "kanji": "今日は 何を 買いたいですか。",
           "romaji": "Kyou wa nani o kaitai desu ka?",
-          "en": "What do you want to buy today?"
+          "en": "What do you want to buy today?",
+          "audioUrl": "assets/audio/L15_0.mp3"
         },
         {
           "speaker": "B",
@@ -3052,7 +3146,8 @@
           "kana": "あたらしい くつが ほしいです。",
           "kanji": "新しい 靴が 欲しいです。",
           "romaji": "Atarashii kutsu ga hoshii desu.",
-          "en": "I want new shoes."
+          "en": "I want new shoes.",
+          "audioUrl": "assets/audio/L15_1.mp3"
         },
         {
           "speaker": "A",
@@ -3061,7 +3156,8 @@
           "kana": "あ、この スニーカー、かわいい！",
           "kanji": "あ、この スニーカー、かわいい！",
           "romaji": "A, kono suniikaa, kawaii!",
-          "en": "Oh, these sneakers are cute!"
+          "en": "Oh, these sneakers are cute!",
+          "audioUrl": "assets/audio/L15_2.mp3"
         },
         {
           "speaker": "B",
@@ -3070,7 +3166,8 @@
           "kana": "ほんとうですね！はいてみたいです。",
           "kanji": "本当ですね！履いてみたいです。",
           "romaji": "Hontou desu ne! Haite mitai desu.",
-          "en": "Really! I want to try them on."
+          "en": "Really! I want to try them on.",
+          "audioUrl": "assets/audio/L15_3.mp3"
         }
       ],
       "challenge": {
@@ -3084,7 +3181,9 @@
             "npcEn": "What Japanese souvenir do you want?",
             "hintJa": "〇〇が ほしいです。",
             "modelJa": "まっちゃの おかしが ほしいです。",
-            "modelRomaji": "Matcha no okashi ga hoshii desu."
+            "modelRomaji": "Matcha no okashi ga hoshii desu.",
+            "audioUrl": "assets/audio/L15_challenge_0.mp3",
+            "modelAudioUrl": "assets/audio/L15_model_0.mp3"
           }
         ]
       },
@@ -3175,7 +3274,8 @@
           "kana": "すみません、この しゃつは いくらですか。",
           "kanji": "すみません、この シャツは いくらですか。",
           "romaji": "Sumimasen, kono shatsu wa ikura desu ka?",
-          "en": "Excuse me, how much is this shirt?"
+          "en": "Excuse me, how much is this shirt?",
+          "audioUrl": "assets/audio/L16_0.mp3"
         },
         {
           "speaker": "B",
@@ -3184,7 +3284,8 @@
           "kana": "さんぜんえん です。",
           "kanji": "3,000円 です。",
           "romaji": "Sanzen-en desu.",
-          "en": "It's 3,000 yen."
+          "en": "It's 3,000 yen.",
+          "audioUrl": "assets/audio/L16_1.mp3"
         },
         {
           "speaker": "A",
@@ -3193,7 +3294,8 @@
           "kana": "くろは ありますか。",
           "kanji": "黒は ありますか。",
           "romaji": "Kuro wa arimasu ka?",
-          "en": "Do you have it in black?"
+          "en": "Do you have it in black?",
+          "audioUrl": "assets/audio/L16_2.mp3"
         },
         {
           "speaker": "B",
@@ -3202,7 +3304,8 @@
           "kana": "はい、こちらです。",
           "kanji": "はい、こちらです。",
           "romaji": "Hai, kochira desu.",
-          "en": "Yes, here it is."
+          "en": "Yes, here it is.",
+          "audioUrl": "assets/audio/L16_3.mp3"
         },
         {
           "speaker": "A",
@@ -3211,7 +3314,8 @@
           "kana": "じゃあ、これ、ください。カードで はらえますか。",
           "kanji": "じゃあ、これ、ください。カードで 払えますか。",
           "romaji": "Jaa, kore, kudasai. Kaado de haraemasu ka?",
-          "en": "Then I'll take this. Can I pay by card?"
+          "en": "Then I'll take this. Can I pay by card?",
+          "audioUrl": "assets/audio/L16_4.mp3"
         }
       ],
       "challenge": {
@@ -3225,7 +3329,9 @@
             "npcEn": "Welcome! Are you looking for something?",
             "hintJa": "これは いくらですか。",
             "modelJa": "すみません、この ジャケットは いくらですか。",
-            "modelRomaji": "Sumimasen, kono jaketto wa ikura desu ka?"
+            "modelRomaji": "Sumimasen, kono jaketto wa ikura desu ka?",
+            "audioUrl": "assets/audio/L16_challenge_0.mp3",
+            "modelAudioUrl": "assets/audio/L16_model_0.mp3"
           },
           {
             "npcJa": "ごせんえん です。",
@@ -3234,7 +3340,9 @@
             "npcEn": "It's 5,000 yen.",
             "hintJa": "これ、ください。",
             "modelJa": "じゃあ、これ、ください。",
-            "modelRomaji": "Jaa, kore, kudasai."
+            "modelRomaji": "Jaa, kore, kudasai.",
+            "audioUrl": "assets/audio/L16_challenge_1.mp3",
+            "modelAudioUrl": "assets/audio/L16_model_1.mp3"
           }
         ]
       },
@@ -3332,7 +3440,8 @@
           "kana": "しゅうまつは どうでしたか。",
           "kanji": "週末は どうでしたか。",
           "romaji": "Shuumatsu wa dou deshita ka?",
-          "en": "How was your weekend?"
+          "en": "How was your weekend?",
+          "audioUrl": "assets/audio/L17_0.mp3"
         },
         {
           "speaker": "B",
@@ -3341,7 +3450,8 @@
           "kana": "ともだちと うみに いきました。とても たのしかったです！",
           "kanji": "友達と 海に 行きました。とても 楽しかったです！",
           "romaji": "Tomodachi to umi ni ikimashita. Totemo tanoshikatta desu!",
-          "en": "I went to the beach with a friend. It was so much fun!"
+          "en": "I went to the beach with a friend. It was so much fun!",
+          "audioUrl": "assets/audio/L17_1.mp3"
         },
         {
           "speaker": "A",
@@ -3350,7 +3460,8 @@
           "kana": "いいですね！なにを たべましたか。",
           "kanji": "いいですね！何を 食べましたか。",
           "romaji": "Ii desu ne! Nani o tabemashita ka?",
-          "en": "Nice! What did you eat?"
+          "en": "Nice! What did you eat?",
+          "audioUrl": "assets/audio/L17_2.mp3"
         },
         {
           "speaker": "B",
@@ -3359,7 +3470,8 @@
           "kana": "おいしい シーフードを たべました。",
           "kanji": "おいしい シーフードを 食べました。",
           "romaji": "Oishii shiifuudo o tabemashita.",
-          "en": "I ate delicious seafood."
+          "en": "I ate delicious seafood.",
+          "audioUrl": "assets/audio/L17_3.mp3"
         }
       ],
       "challenge": {
@@ -3373,7 +3485,9 @@
             "npcEn": "What did you do yesterday? How was it?",
             "hintJa": "〇〇しました。〇〇かったです。",
             "modelJa": "えいがを みました。とても おもしろかったです！",
-            "modelRomaji": "Eiga o mimashita. Totemo omoshirokatta desu!"
+            "modelRomaji": "Eiga o mimashita. Totemo omoshirokatta desu!",
+            "audioUrl": "assets/audio/L17_challenge_0.mp3",
+            "modelAudioUrl": "assets/audio/L17_model_0.mp3"
           }
         ]
       },
@@ -3464,7 +3578,8 @@
           "kana": "つぎの りょこうは どこに いきたいですか。",
           "kanji": "次の 旅行は どこに 行きたいですか。",
           "romaji": "Tsugi no ryokou wa doko ni ikitai desu ka?",
-          "en": "Where do you want to go on your next trip?"
+          "en": "Where do you want to go on your next trip?",
+          "audioUrl": "assets/audio/L18_0.mp3"
         },
         {
           "speaker": "B",
@@ -3473,7 +3588,8 @@
           "kana": "つぎは きょうとに いきたいです。",
           "kanji": "次は 京都に 行きたいです。",
           "romaji": "Tsugi wa Kyouto ni ikitai desu.",
-          "en": "Next time I want to go to Kyoto."
+          "en": "Next time I want to go to Kyoto.",
+          "audioUrl": "assets/audio/L18_1.mp3"
         },
         {
           "speaker": "A",
@@ -3482,7 +3598,8 @@
           "kana": "きょうとで なにを したいですか。",
           "kanji": "京都で 何を したいですか。",
           "romaji": "Kyouto de nani o shitai desu ka?",
-          "en": "What do you want to do in Kyoto?"
+          "en": "What do you want to do in Kyoto?",
+          "audioUrl": "assets/audio/L18_2.mp3"
         },
         {
           "speaker": "B",
@@ -3491,7 +3608,8 @@
           "kana": "おてらを みて、まっちゃを のみたいです！",
           "kanji": "お寺を 見て、抹茶を 飲みたいです！",
           "romaji": "Otera o mite, matcha o nomitai desu!",
-          "en": "I want to see temples and drink matcha!"
+          "en": "I want to see temples and drink matcha!",
+          "audioUrl": "assets/audio/L18_3.mp3"
         }
       ],
       "challenge": {
@@ -3505,7 +3623,9 @@
             "npcEn": "Congrats on finishing A1! What do you want to do next in Japan?",
             "hintJa": "〇〇に いって、〇〇したいです。",
             "modelJa": "ほっかいどうに いって、おんせんに はいりたいです。",
-            "modelRomaji": "Hokkaidou ni itte, onsen ni hairitai desu."
+            "modelRomaji": "Hokkaidou ni itte, onsen ni hairitai desu.",
+            "audioUrl": "assets/audio/L18_challenge_0.mp3",
+            "modelAudioUrl": "assets/audio/L18_model_0.mp3"
           }
         ]
       },

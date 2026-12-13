@@ -1845,6 +1845,80 @@
       t._tid = setTimeout(() => t.classList.remove("show"), 2200);
     }
 
+    let activeAudio = null;
+    let audioToken = 0;
+
+    function stopCurrentMedia() {
+      audioToken += 1;
+      if (activeAudio) {
+        try {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+          activeAudio.onended = null;
+          activeAudio.onerror = null;
+          activeAudio.src = "";
+        } catch (_) {}
+        activeAudio = null;
+      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      clearTimeout(state._playTimer);
+    }
+
+    function playAudioFile(url, { rate = state.speed, muted = false, onEnd = null, fallbackText = null } = {}) {
+      stopCurrentMedia();
+      const myToken = audioToken;
+      if (!url) {
+        if (muted) {
+          state._playTimer = setTimeout(() => { if (audioToken === myToken && onEnd) onEnd(0); }, 3200);
+        } else if (fallbackText) {
+          speakJa(fallbackText, rate, () => { if (audioToken === myToken && onEnd) onEnd(0); });
+        } else if (onEnd) {
+          onEnd(0);
+        }
+        return;
+      }
+      const audio = new Audio(url);
+      audio.preload = "auto";
+      audio.playbackRate = rate;
+      audio.muted = !!muted;
+      if ("preservesPitch" in audio) audio.preservesPitch = true;
+      activeAudio = audio;
+
+      const finish = () => {
+        if (audioToken !== myToken) return;
+        const dur = Number.isFinite(audio.duration) ? audio.duration / Math.max(0.5, rate) : 0;
+        activeAudio = null;
+        if (onEnd) onEnd(dur);
+      };
+
+      const fail = () => {
+        if (audioToken !== myToken) return;
+        activeAudio = null;
+        if (muted) {
+          state._playTimer = setTimeout(() => { if (audioToken === myToken && onEnd) onEnd(0); }, 3200);
+        } else if (fallbackText) {
+          speakJa(fallbackText, rate, () => { if (audioToken === myToken && onEnd) onEnd(0); });
+        } else if (onEnd) {
+          onEnd(0);
+        }
+      };
+
+      audio.onended = finish;
+      audio.onerror = fail;
+      const p = audio.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(fail);
+      }
+    }
+
+    function setSpeed(val) {
+      state.speed = val;
+      if (activeAudio) {
+        try { activeAudio.playbackRate = val; } catch (_) {}
+      }
+      render();
+    }
+
     function speakJa(text, rate = state.speed, onEnd = null) {
       if (!("speechSynthesis" in window)) {
         if (onEnd) setTimeout(onEnd, 1200);
@@ -1863,8 +1937,7 @@
       state.loopLineIdx = null;
       state.speakingIdx = null;
       state.userTurnIdx = null;
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      clearTimeout(state._playTimer);
+      stopCurrentMedia();
       clearInterval(state.chTimer);
       render();
     }
@@ -1935,6 +2008,29 @@
       showToast(`目安チャプター: ${sec}秒（動画設定時に連動）`);
     }
 
+    function playSingleLine(idx) {
+      const lesson = getLesson();
+      const line = (lesson.dialogues || [])[idx];
+      if (!line) return;
+      state.isPlayingAll = false;
+      state.loopLineIdx = null;
+      state.userTurnIdx = null;
+      state.speakingIdx = idx;
+      clearInterval(state.chTimer);
+      render();
+      playAudioFile(line.audioUrl, {
+        rate: state.speed,
+        muted: false,
+        fallbackText: line.kana,
+        onEnd: () => {
+          if (state.speakingIdx === idx && !state.isPlayingAll && state.loopLineIdx === null) {
+            state.speakingIdx = null;
+            render();
+          }
+        }
+      });
+    }
+
     function playDialogueFrom(idx) {
       const lesson = getLesson();
       const lines = lesson.dialogues || [];
@@ -1945,6 +2041,7 @@
         render();
         return;
       }
+      state.loopLineIdx = null;
       state.isPlayingAll = true;
       const line = lines[idx];
       const muted = (line.speaker === "A" && !state.hearA) || (line.speaker === "B" && !state.hearB);
@@ -1952,16 +2049,29 @@
         state.speakingIdx = null;
         state.userTurnIdx = idx;
         render();
-        state._playTimer = setTimeout(() => {
-          if (state.isPlayingAll) playDialogueFrom(idx + 1);
-        }, 3600);
+        playAudioFile(line.audioUrl, {
+          rate: state.speed,
+          muted: true,
+          onEnd: (durSec) => {
+            if (!state.isPlayingAll) return;
+            const extraPadMs = durSec > 0 ? Math.max(600, Math.round((2.0 - durSec) * 1000)) : 450;
+            state._playTimer = setTimeout(() => {
+              if (state.isPlayingAll) playDialogueFrom(idx + 1);
+            }, extraPadMs);
+          }
+        });
       } else {
         state.speakingIdx = idx;
         state.userTurnIdx = null;
         render();
-        speakJa(line.kana, state.speed, () => {
-          if (state.isPlayingAll) {
-            state._playTimer = setTimeout(() => playDialogueFrom(idx + 1), 450);
+        playAudioFile(line.audioUrl, {
+          rate: state.speed,
+          muted: false,
+          fallbackText: line.kana,
+          onEnd: () => {
+            if (state.isPlayingAll) {
+              state._playTimer = setTimeout(() => playDialogueFrom(idx + 1), 450);
+            }
           }
         });
       }
@@ -1980,9 +2090,14 @@
         if (!line) return;
         state.speakingIdx = idx;
         render();
-        speakJa(line.kana, state.speed, () => {
-          if (state.loopLineIdx === idx) {
-            state._playTimer = setTimeout(runLoop, 1300);
+        playAudioFile(line.audioUrl, {
+          rate: state.speed,
+          muted: false,
+          fallbackText: line.kana,
+          onEnd: () => {
+            if (state.loopLineIdx === idx) {
+              state._playTimer = setTimeout(runLoop, 1100);
+            }
           }
         });
       };
@@ -1990,7 +2105,12 @@
     }
 
     function startChallengeTurn() {
+      stopCurrentMedia();
       clearInterval(state.chTimer);
+      state.isPlayingAll = false;
+      state.loopLineIdx = null;
+      state.speakingIdx = null;
+      state.userTurnIdx = null;
       const lesson = getLesson();
       const ch = lesson.challenge || { countdownSec: 5, turns: [] };
       const turn = ch.turns[state.chTurnIdx] || ch.turns[0];
@@ -1999,16 +2119,33 @@
       state.chShowHint = false;
       state.chShowModel = false;
       render();
-      speakJa(turn.npcJa, state.speed, () => {
-        state.chTimer = setInterval(() => {
-          state.chCountdown -= 1;
-          if (state.chCountdown <= 0) {
-            state.chCountdown = 0;
-            clearInterval(state.chTimer);
-            showToast("⏱ タイムアップ！模範解答をチェックしよう");
-          }
-          render();
-        }, 1000);
+      playAudioFile(turn.audioUrl, {
+        rate: state.speed,
+        muted: false,
+        fallbackText: turn.npcJa,
+        onEnd: () => {
+          state.chTimer = setInterval(() => {
+            state.chCountdown -= 1;
+            if (state.chCountdown <= 0) {
+              state.chCountdown = 0;
+              clearInterval(state.chTimer);
+              showToast("⏱ タイムアップ！模範解答をチェックしよう");
+            }
+            render();
+          }, 1000);
+        }
+      });
+    }
+
+    function playChallengeModel() {
+      const lesson = getLesson();
+      const ch = lesson.challenge || { turns: [] };
+      const turn = ch.turns[state.chTurnIdx] || ch.turns[0];
+      if (!turn) return;
+      playAudioFile(turn.modelAudioUrl, {
+        rate: state.speed,
+        muted: false,
+        fallbackText: turn.modelJa
       });
     }
 
@@ -2259,7 +2396,7 @@
         const showKanaHelper = state.showKanaSub && d.kana !== d.kanji;
 
         return `
-          <div class="line-card ${isSpeaking ? 'speaking' : ''} ${isTurn ? 'user-turn' : ''}">
+          <div class="line-card ${isSpeaking ? 'speaking' : ''} ${isTurn ? 'user-turn' : ''}" style="cursor:pointer;" onclick="playSingleLine(${idx})">
             <div style="flex:1; min-width:0;">
               <div>
                 <span class="spk-badge spk-${d.speaker}">話者${d.speaker} · ${d.roleJa} (${d.roleEn})</span>
@@ -2272,8 +2409,8 @@
                 ${state.showEn ? `<div class="line-en">${d.en}</div>` : ''}
               </div>
             </div>
-            <div class="line-actions">
-              <button class="btn sm" title="この1行を聞く" onclick="speakJa('${d.kana.replace(/'/g,"\\'")}')">▶ 聞く</button>
+            <div class="line-actions" onclick="event.stopPropagation()">
+              <button class="btn sm ${isSpeaking && !state.isPlayingAll && !isLoop ? 'primary' : ''}" title="この1行を聞く" onclick="playSingleLine(${idx})">▶ 聞く</button>
               <button class="btn sm ${isLoop ? 'pink' : ''}" onclick="toggleLoopLine(${idx})">🔁 ${isLoop ? 'ループ中' : '1行ループ'}</button>
             </div>
           </div>
@@ -2331,7 +2468,7 @@
           </div>
 
           ${state.chShowHint ? `<div class="pov-reveal"><strong>💡 ヒント:</strong> ${turn.hintJa}</div>` : ''}
-          ${state.chShowModel ? `<div class="pov-reveal"><strong>✅ 模範解答:</strong> ${turn.modelJa}<div style="font-size:12.5px; color:var(--muted); margin-top:3px;">${turn.modelRomaji}</div><button class="btn sm" style="margin-top:8px;" onclick="speakJa('${turn.modelJa.replace(/'/g,"\\'")}')">▶ 模範音声を聞く</button></div>` : ''}
+          ${state.chShowModel ? `<div class="pov-reveal"><strong>✅ 模範解答:</strong> ${turn.modelJa}<div style="font-size:12.5px; color:var(--muted); margin-top:3px;">${turn.modelRomaji}</div><button class="btn sm" style="margin-top:8px;" onclick="playChallengeModel()">▶ 模範音声を聞く</button></div>` : ''}
         </div>
       ` : `<p style="color:var(--muted);">この課のチャレンジデータはまだありません。</p>`;
 
@@ -2400,10 +2537,14 @@
                 <div class="step-subtitle">Speaking practice · ロールプレイ＆1行ループ</div>
               </div>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
               <button class="btn sm primary" onclick="playDialogueFrom(0)">▶ 通し再生</button>
               <button class="btn sm" onclick="stopAudio()">⏹ 停止</button>
-              <button class="btn sm ${state.speed===0.75 ? 'teal' : ''}" onclick="state.speed=(state.speed===1.0?0.75:1.0);render()">🐢 ${state.speed}x</button>
+              <div style="display:inline-flex; gap:4px; background:var(--surface-soft); padding:2px; border-radius:999px; border:1px solid var(--line);" role="group" aria-label="再生速度">
+                <button class="btn sm ${state.speed===0.75 ? 'teal' : ''}" style="border:none;" onclick="setSpeed(0.75)">0.75x</button>
+                <button class="btn sm ${state.speed===1.0 ? 'teal' : ''}" style="border:none;" onclick="setSpeed(1.0)">1.0x</button>
+                <button class="btn sm ${state.speed===1.25 ? 'teal' : ''}" style="border:none;" onclick="setSpeed(1.25)">1.25x</button>
+              </div>
             </div>
           </div>
 
@@ -2816,11 +2957,14 @@
       renderMyListModal();
     };
     window.speakJa = speakJa;
+    window.setSpeed = setSpeed;
+    window.playSingleLine = playSingleLine;
     window.playDialogueFrom = playDialogueFrom;
     window.stopAudio = stopAudio;
     window.toggleLoopLine = toggleLoopLine;
     window.toggleMyList = toggleMyList;
     window.startChallengeTurn = startChallengeTurn;
+    window.playChallengeModel = playChallengeModel;
     window.nextChallengeTurn = () => {
       const turns = (getLesson().challenge && getLesson().challenge.turns) || [];
       state.chTurnIdx = (state.chTurnIdx + 1) % Math.max(1, turns.length);
