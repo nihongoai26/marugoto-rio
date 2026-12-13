@@ -1446,6 +1446,7 @@
       function revealAndPlayModel() {
         stopCountdown();
         challengeState = "model";
+        setPovState("model");
         modelAnswerBlock.classList.add("is-revealed", "is-active");
         challengeBtnLabel.textContent = "Replay Challenge";
         playFile(MODEL_AUDIO, {
@@ -1453,12 +1454,14 @@
           onEnded: () => {
             modelAnswerBlock.classList.remove("is-active");
             challengeState = "done";
+            setPovState("done");
           },
         });
       }
 
       function startCountdown() {
         challengeState = "countdown";
+        setPovState("countdown");
         turnPanel.classList.add("is-visible");
         skipCountdownBtn.hidden = false;
         countdownStart = performance.now();
@@ -1466,7 +1469,9 @@
         function tick(now) {
           const elapsed = now - countdownStart;
           const remaining = Math.max(0, COUNTDOWN_MS - elapsed);
-          turnTimer.textContent = (remaining / 1000).toFixed(1);
+          const secs = (remaining / 1000).toFixed(1);
+          turnTimer.textContent = secs;
+          povTurnTime.textContent = `${secs}s`;
           turnFill.style.transform = `scaleX(${remaining / COUNTDOWN_MS})`;
 
           if (remaining <= 0) {
@@ -1484,6 +1489,7 @@
         stopAllAudio();
         modelAnswerBlock.classList.remove("is-revealed", "is-active");
         challengeState = "staff";
+        setPovState("staff");
         challengeBtnLabel.textContent = "Restart Challenge";
         staffPromptBlock.classList.add("is-active");
 
@@ -1506,26 +1512,18 @@
 
       replayStaffBtn.addEventListener("click", () => {
         stopAllAudio();
+        setPovState("staff");
         staffPromptBlock.classList.add("is-active");
         playFile(STAFF_AUDIO, {
           muted: false,
-          onEnded: () => staffPromptBlock.classList.remove("is-active"),
+          onEnded: () => {
+            staffPromptBlock.classList.remove("is-active");
+            setPovState(challengeState === "done" ? "done" : "idle");
+          },
         });
       });
 
       replayModelBtn.addEventListener("click", () => {
-        stopAllAudio();
-        modelAnswerBlock.classList.add("is-revealed", "is-active");
-        playFile(MODEL_AUDIO, {
-          muted: false,
-          onEnded: () => modelAnswerBlock.classList.remove("is-active"),
-        });
-      });
-    })();
-  </script>
-</body>
-</html>
-r("click", () => {
         stopAllAudio();
         setPovState("model");
         modelAnswerBlock.classList.add("is-revealed", "is-active");
