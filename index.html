@@ -1630,25 +1630,29 @@
       .countdown-sub { font-size: 7px; margin-bottom: 1px; }
     }
   
-    /* ===== Intro 16:9 Interactive Slide Deck ===== */
+    /* ===== Intro 16:9 Full-Image Slide Viewer ===== */
     .intro-deck-shell {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .intro-deck-shell.present-mode {
       position: fixed;
       inset: 0;
       z-index: 120;
       background: #0f172a;
-      padding: 16px 24px 20px;
+      padding: 14px 20px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      align-items: center;
       gap: 12px;
     }
-    .intro-deck-shell.present-mode .intro-topbar {
+    .intro-deck-shell.present-mode .intro-topbar,
+    .intro-deck-shell.present-mode .intro-nav-bar {
+      width: 100%;
+      max-width: min(1240px, calc((100vh - 148px) * 16 / 9));
       background: rgba(30, 41, 59, 0.92);
       border-color: rgba(148, 163, 184, 0.25);
       color: #f8fafc;
@@ -1668,17 +1672,9 @@
       color: #fff;
     }
     .intro-deck-shell.present-mode .intro-stage {
-      max-width: 1240px;
       width: 100%;
-      margin: 0 auto;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
-    }
-    .intro-deck-shell.present-mode .intro-nav-bar {
-      max-width: 1240px;
-      width: 100%;
-      margin: 0 auto;
-      background: rgba(30, 41, 59, 0.92);
-      border-color: rgba(148, 163, 184, 0.25);
+      max-width: min(1240px, calc((100vh - 148px) * 16 / 9));
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
     }
     .intro-deck-shell.present-mode .intro-dot { background: rgba(255,255,255,0.28); }
     .intro-deck-shell.present-mode .intro-dot.active { background: var(--pink); }
@@ -1688,10 +1684,10 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px 12px;
       background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
       padding: 10px 14px;
       box-shadow: var(--shadow-sm);
     }
@@ -1702,13 +1698,13 @@
       align-items: center;
     }
     .intro-chap-btn {
-      border: 1.5px solid var(--border-strong);
+      border: 1px solid #cbd5e1;
       background: #fff;
       color: var(--ink);
       border-radius: 999px;
-      padding: 6px 13px;
+      padding: 5px 12px;
       font-size: 12.5px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
       white-space: nowrap;
@@ -1718,7 +1714,6 @@
       background: var(--pink);
       border-color: var(--pink);
       color: #fff;
-      box-shadow: 0 3px 10px rgba(226, 69, 133, 0.25);
     }
     .intro-topbar-right {
       display: flex;
@@ -1732,426 +1727,114 @@
       font-weight: 800;
       color: var(--step-blue);
       background: var(--step-blue-soft);
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
+    /* Clean Full-Bleed 16:9 Slide Stage */
     .intro-stage {
-      background: linear-gradient(180deg, #ffffff 0%, #fcfcf9 100%);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
       box-shadow: var(--shadow-md);
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+    }
+    .intro-slide-img {
+      width: 100%;
+      height: auto;
       aspect-ratio: 16 / 9;
-      min-height: 540px;
-      padding: 24px 28px;
+      object-fit: contain;
+      background: #fff;
+      display: block;
+    }
+    .intro-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 18px;
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .intro-caption-bar strong {
+      color: var(--ink);
+      font-weight: 800;
+      margin-right: 6px;
+    }
+    .intro-mora-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Slide 8: Minimal 3-Question Check */
+    .intro-stage.is-quiz {
+      aspect-ratio: 16 / 9;
+      min-height: 480px;
+      padding: 28px 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      overflow: hidden;
-      position: relative;
+      gap: 18px;
     }
-    .intro-slide-head {
+    .intro-quiz-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      border-bottom: 2px solid #f1f5f9;
-      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
     }
-    .intro-slide-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--pink);
-      background: var(--pink-soft);
-      padding: 3px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.03em;
-    }
-    .intro-slide-title {
-      margin: 4px 0 0;
+    .intro-quiz-title {
+      margin: 0;
       font-family: var(--font-round);
-      font-size: clamp(20px, 2.2vw, 27px);
+      font-size: clamp(20px, 2.1vw, 25px);
       font-weight: 800;
       color: var(--ink);
-      line-height: 1.25;
     }
-    .intro-slide-sub {
+    .intro-quiz-score {
       font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .intro-slide-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 14px;
-      min-height: 0;
-    }
-    .intro-split {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 20px;
-      align-items: center;
-      min-height: 0;
-    }
-    .intro-img-frame {
-      width: 100%;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1.5px solid var(--border);
-      background: #f8fafc;
-      box-shadow: var(--shadow-sm);
-    }
-    .intro-img-frame img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
-    }
-    .intro-seasons-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .intro-season-pill {
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 10px;
-      text-align: center;
-      font-size: 12.5px;
       font-weight: 800;
-    }
-    .intro-greeting-strip {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .intro-mini-callout {
-      background: var(--surface-blue);
-      border: 1.5px solid #cfe0f5;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-    .intro-mini-callout.pink {
-      background: var(--pink-soft);
-      border-color: #f8bbd0;
-    }
-    .intro-mini-callout.teal {
+      color: var(--teal);
       background: var(--teal-soft);
-      border-color: #99f6e4;
-    }
-    .intro-mini-callout.amber {
-      background: var(--amber-soft);
-      border-color: #fcd34d;
-    }
-
-    /* Slide 2 SOV interactive */
-    .sov-compare-box {
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .sov-lane-label {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
-    .sov-blocks {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .sov-block {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 8px 13px;
-      border-radius: 11px;
-      font-weight: 800;
-      font-size: 15px;
-      line-height: 1.25;
-      border: 2px solid transparent;
-    }
-    .sov-block small { font-size: 10px; font-weight: 800; opacity: 0.85; }
-    .sov-block.s { background: #e8f0fe; border-color: #93c5fd; color: #1e3a8a; }
-    .sov-block.o { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
-    .sov-block.v { background: #fdf0f5; border-color: #f48fb1; color: #9d174d; }
-    .sov-block.m { background: #e6f7f5; border-color: #5eead4; color: #115e59; }
-    .sov-ex-switcher {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    /* Slide 3 Particles & 3 simple rules */
-    .particle-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .particle-card {
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-top: 4px solid var(--pcolor, var(--cyan));
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .particle-char {
-      font-family: var(--font-round);
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--pcolor, var(--cyan));
-      line-height: 1.1;
-    }
-    .simple-rules-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .simple-rule-card {
-      background: var(--teal-soft);
-      border: 1.5px solid #99f6e4;
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    /* Slide 4 Scripts sentence highlight */
-    .script-hero-sentence {
-      background: #fff;
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      text-align: center;
-      font-family: var(--font-round);
-      font-size: clamp(20px, 2.2vw, 26px);
-      font-weight: 800;
-      letter-spacing: 0.04em;
-    }
-    .sc-hira { color: var(--pink); background: var(--pink-soft); padding: 2px 7px; border-radius: 8px; }
-    .sc-kata { color: var(--cyan); background: var(--cyan-soft); padding: 2px 7px; border-radius: 8px; }
-    .sc-kanji { color: var(--amber); background: var(--amber-soft); padding: 2px 7px; border-radius: 8px; }
-    .script-cards-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .script-role-card {
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-top: 4px solid var(--scolor, var(--pink));
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-    }
-
-    /* Slide 5 Kami 3-panel aligned grid */
-    .kami-triptych-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .kami-img-crop {
-      width: 100%;
-      max-height: 255px;
-      object-fit: cover;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      display: block;
-    }
-    .kami-3col {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .kami-panel-card {
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-top: 4px solid var(--kcolor, var(--step-blue));
-      border-radius: 12px;
-      padding: 11px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    /* Slide 6 On/Kun & Radicals */
-    .kanji-system-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .kanji-info-panel {
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .tree-chain {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--surface-soft);
-      padding: 10px 12px;
-      border-radius: 12px;
-    }
-    .tree-node {
-      flex: 1;
-      text-align: center;
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 6px;
-    }
-    .tree-node .big-k { font-size: 28px; font-weight: 900; color: var(--teal); line-height: 1.1; }
-    .radical-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .radical-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--cyan-soft);
-      border: 1.5px solid #bae6fd;
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
-    .radical-item .big-k { font-size: 26px; font-weight: 900; color: var(--step-blue); line-height: 1; }
-
-    /* Slide 7 Interactive Mora Tapper */
-    .mora-word-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .mora-word-btn {
-      border: 1.5px solid var(--border-strong);
-      background: #fff;
-      color: var(--ink);
+      padding: 4px 12px;
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.14s;
+      white-space: nowrap;
     }
-    .mora-word-btn.active {
-      background: var(--cyan);
-      border-color: var(--cyan);
-      color: #fff;
-    }
-    .mora-tap-stage {
-      background: #fff;
-      border: 2px solid #bae6fd;
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .mora-tap-boxes {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .mora-tap-tile {
-      width: 60px;
-      height: 60px;
-      border-radius: 14px;
-      background: var(--cyan-soft);
-      border: 2px solid #7dd3fc;
-      color: var(--step-blue);
-      font-family: var(--font-round);
-      font-size: 24px;
-      font-weight: 800;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.12s, background 0.12s, box-shadow 0.12s;
-    }
-    .mora-tap-tile small { font-size: 10px; font-weight: 700; opacity: 0.75; }
-    .mora-tap-tile.beat-on {
-      background: var(--pink);
-      border-color: var(--pink);
-      color: #fff;
-      transform: scale(1.1);
-      box-shadow: 0 6px 18px rgba(226, 69, 133, 0.35);
-    }
-
-    /* Slide 8 Pitch Accent 2 rules + SVG grid */
-    .pitch-slide-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .pitch-mini-card {
-      background: #fff;
-      border: 1.5px solid #dbeafe;
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .pitch-mini-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    /* Slide 9 Quiz & CTA */
     .intro-quiz-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
+      flex: 1;
+      align-items: stretch;
     }
     .intro-quiz-card {
       background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
     .quiz-opt-btn {
       width: 100%;
       text-align: left;
-      border: 1.5px solid var(--border-strong);
+      border: 1px solid #cbd5e1;
       background: #fff;
       color: var(--ink);
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 13px;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.14s;
@@ -2165,10 +1848,8 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      background: var(--surface-blue);
-      border: 1.5px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 10px 16px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 14px;
     }
 
     /* Bottom Slide Navigation Bar */
@@ -2178,8 +1859,8 @@
       justify-content: space-between;
       gap: 12px;
       background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
       padding: 10px 16px;
       box-shadow: var(--shadow-sm);
     }
@@ -2764,10 +2445,7 @@
     }
 
     @media (max-width: 960px) {
-      .intro-stage { aspect-ratio: auto; min-height: 0; padding: 16px; }
-      .intro-split, .kanji-system-grid { grid-template-columns: 1fr; }
-      .particle-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .pitch-slide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .intro-stage.is-quiz { aspect-ratio: auto; min-height: 0; padding: 18px 16px; }
       .intro-quiz-grid { grid-template-columns: 1fr; }
       .g-notes-layout { grid-template-columns: 1fr; gap: 16px; }
       .g-topic-nav { position: static; }
@@ -2793,16 +2471,15 @@
       }
     }
     @media (max-width: 600px) {
-      .intro-seasons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .intro-greeting-strip, .simple-rules-grid, .script-cards-3, .kami-3col, .pitch-slide-grid { grid-template-columns: 1fr; }
-      .intro-topbar { padding: 10px 12px; }
+      .intro-topbar { padding: 8px 10px; }
+      .intro-chap-tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+      .intro-caption-bar { padding: 10px 12px; font-size: 12.5px; }
       .intro-nav-bar { padding: 8px 10px; }
       .g-note-card { padding: 18px 16px; gap: 20px; }
       .g-appendix-card { padding: 18px 14px; }
       .g-table th, .g-table td { padding: 8px 10px; font-size: 13px; }
       .g-practice-item { padding: 14px; }
       .g-subtab-btn { padding: 8px 12px; font-size: 13px; }
-      .mora-tap-tile { width: 52px; height: 52px; font-size: 21px; }
     }
 
   </style>
@@ -2824,7 +2501,7 @@
       </button>
 
       <div class="header-desc" id="headerDesc">
-        Starter A1 (Topic 1–9 / All 18 Lessons) — Practice roleplay, 5-sec POV Challenge, Pitch SVG &amp; MY LIST.
+        Starter A1 (Topic 1–9 / All 18 Lessons) — Practice roleplay, 5-sec POV Challenge, Intro Slides &amp; MY LIST.
       </div>
 
       <div class="header-actions">
@@ -3600,13 +3277,13 @@
         </section>
 
         <section class="intro-wide-box" aria-label="Introduction">
-          <div class="intro-wide-title">Introduction — 日本語のしくみ・発音・ピッチ高低SVG</div>
+          <div class="intro-wide-title">Introduction — 日本語のしくみ・文字・発音スライド (全8枚)</div>
           <div class="intro-pills-row">
-            <button class="intro-pill-btn" style="--ic:#e24585;" onclick="openIntroTab('japan')">1. 日本・四季</button>
-            <button class="intro-pill-btn" style="--ic:#e6513a;" onclick="openIntroTab('sov')">2. 文法 (SOV)</button>
+            <button class="intro-pill-btn" style="--ic:#e24585;" onclick="openIntroTab('japan')">1. 四季・あいさつ</button>
+            <button class="intro-pill-btn" style="--ic:#e6513a;" onclick="openIntroTab('sov')">2. 語順 (SOV)</button>
             <button class="intro-pill-btn" style="--ic:#0089a7;" onclick="openIntroTab('scripts')">3. 3つの文字</button>
-            <button class="intro-pill-btn" style="--ic:#b45309;" onclick="openIntroTab('homophones')">4. 漢字・かみ</button>
-            <button class="intro-pill-btn" style="--ic:#0d47a1;" onclick="openIntroTab('mora')">5. 発音・ピッチ</button>
+            <button class="intro-pill-btn" style="--ic:#b45309;" onclick="openIntroTab('homophones')">4. 漢字の役割</button>
+            <button class="intro-pill-btn" style="--ic:#0d47a1;" onclick="openIntroTab('mora')">5. モーラ・アクセント</button>
           </div>
         </section>
       `;
@@ -4262,66 +3939,82 @@
       `;
     }
 
-    const INTRO_SOV_SAMPLES = [
+    const INTRO_SLIDES = [
       {
-        label: "りんご (Apple)",
-        enParts: [{t:"I", r:"s", tag:"S"}, {t:"eat", r:"v", tag:"V"}, {t:"an apple.", r:"o", tag:"O"}],
-        jaParts: [{t:"わたし は", r:"s", tag:"S (Topic)"}, {t:"りんご を", r:"o", tag:"O (Object)"}, {t:"たべます。", r:"v", tag:"V (Verb)"}],
-        romaji: "Watashi wa ringo o tabemasu."
+        tab: "1. 四季",
+        title: "日本の四季と暮らし",
+        img: "assets/img/intro_seasons.jpg",
+        alt: "日本の四季（春・夏・秋・冬）と暮らしのイラスト",
+        captionTitle: "日本の四季と暮らし",
+        captionText: "春（桜）・夏（花火）・秋（紅葉）・冬（雪）— 四季の移ろいが日々の挨拶や言葉に表れます。"
       },
       {
-        label: "コーヒー (Coffee)",
-        enParts: [{t:"I", r:"s", tag:"S"}, {t:"drink", r:"v", tag:"V"}, {t:"coffee.", r:"o", tag:"O"}],
-        jaParts: [{t:"わたし は", r:"s", tag:"S (Topic)"}, {t:"コーヒー を", r:"o", tag:"O (Object)"}, {t:"のみます。", r:"v", tag:"V (Verb)"}],
-        romaji: "Watashi wa koohii o nomimasu."
+        tab: "2. あいさつ",
+        title: "日常のあいさつ",
+        img: "assets/img/intro_slide_greetings.jpg",
+        alt: "日常のあいさつ（おはようございます・こんにちは・こんばんは・ありがとうございます）"
       },
       {
-        label: "レストラン (Sushi)",
-        enParts: [{t:"I", r:"s", tag:"S"}, {t:"eat", r:"v", tag:"V"}, {t:"sushi", r:"o", tag:"O"}, {t:"at a restaurant.", r:"m", tag:"Place"}],
-        jaParts: [{t:"わたし は", r:"s", tag:"S"}, {t:"レストラン で", r:"m", tag:"Place"}, {t:"すし を", r:"o", tag:"O"}, {t:"たべます。", r:"v", tag:"V"}],
-        romaji: "Watashi wa resutoran de sushi o tabemasu."
+        tab: "3. 語順 SOV",
+        title: "語順：SVO vs SOV",
+        img: "assets/img/intro_slide_sov.jpg",
+        alt: "語順の比較：英語 SVO vs 日本語 SOV"
+      },
+      {
+        tab: "4. 3つの文字",
+        title: "日本語の3つの文字",
+        img: "assets/img/intro_slide_writing.jpg",
+        alt: "日本語の3つの文字（ひらがな・カタカナ・漢字）"
+      },
+      {
+        tab: "5. 漢字",
+        title: "漢字の役割（紙・髪・神）",
+        img: "assets/img/intro_kanji_kami.jpg",
+        alt: "同じ読み「かみ」を表す3つの漢字：紙（paper）・髪（hair）・神（god）",
+        captionTitle: "漢字の役割（紙・髪・神）",
+        captionText: "同じ音「かみ」でも、紙（paper）・髪（hair）・神（god）のように漢字で意味が一瞬で区別できます。"
+      },
+      {
+        tab: "6. モーラ",
+        title: "日本語の等拍リズム（モーラ）",
+        img: "assets/img/intro_slide_mora.jpg",
+        alt: "日本語の等拍リズム（モーラ）：さくら（3拍）・とうきょう（4拍）",
+        moraFooter: true
+      },
+      {
+        tab: "7. アクセント",
+        title: "高低アクセント（はし）",
+        img: "assets/img/intro_slide_pitch.jpg",
+        alt: "日本語の高低アクセント：箸（頭高）・橋（尾高）・端（平板）"
+      },
+      {
+        tab: "8. チェック",
+        title: "理解チェック（3問）",
+        isQuiz: true
       }
-    ];
-
-    const INTRO_MORA_WORDS = [
-      { word: "ねこ", en: "cat", romaji: "ne-ko", moras: ["ね", "こ"], beats: 2 },
-      { word: "にく", en: "meat", romaji: "ni-ku", moras: ["に", "く"], beats: 2 },
-      { word: "はな", en: "flower / nose", romaji: "ha-na", moras: ["は", "な"], beats: 2 },
-      { word: "たまご", en: "egg", romaji: "ta-ma-go", moras: ["た", "ま", "ご"], beats: 3 },
-      { word: "かぞく", en: "family", romaji: "ka-zo-ku", moras: ["か", "ぞ", "く"], beats: 3 },
-      { word: "なまえ", en: "name", romaji: "na-ma-e", moras: ["な", "ま", "え"], beats: 3 }
-    ];
-
-    const INTRO_PITCH_ITEMS = [
-      { title: "ねこ (頭高 H-L)", en: "cat", moras: ["ね", "こ", "が"], levels: [1, 0, 0] },
-      { title: "たまご (中高 L-H-L)", en: "egg", moras: ["た", "ま", "ご", "が"], levels: [0, 1, 0, 0] },
-      { title: "かぞく (頭高 H-L-L)", en: "family", moras: ["か", "ぞ", "く", "が"], levels: [1, 0, 0, 0] },
-      { title: "はし：箸 (頭高 H-L)", en: "chopsticks", moras: ["は", "し", "が"], levels: [1, 0, 0] },
-      { title: "はし：橋 (尾高 L-H-L)", en: "bridge", moras: ["は", "し", "が"], levels: [0, 1, 0] },
-      { title: "なまえ (平板 L-H-H)", en: "name", moras: ["な", "ま", "え", "が"], levels: [0, 1, 1, 1] }
     ];
 
     const INTRO_QUIZ_ITEMS = [
       {
         id: "q1",
-        q: "Q1. 「私はりんごを食べます」で動詞（Verb）はどこに来る？",
+        q: "Q1. 「わたしは りんごを たべます」で動詞（Verb）はどこに来る？",
         choices: ["文のいちばん最初", "主語のすぐ後ろ", "文のいちばん最後"],
         answer: 2,
-        exp: "日本語は SOV 語順。動詞（たべます）は必ず文末に来ます！"
+        exp: "日本語は SOV 語順。動詞（たべます）は必ず文末に来ます。"
       },
       {
         id: "q2",
-        q: "Q2. 同じ「かみ」でも「神社・鳥居」を表す漢字はどれ？",
+        q: "Q2. 同じ「かみ」でも「神社」を表す漢字はどれ？",
         choices: ["紙 (paper)", "髪 (hair)", "神 (god)"],
         answer: 2,
-        exp: "紙＝paper、髪＝hair、神＝god。漢字で同音異義語を一瞬で見分けます！"
+        exp: "紙＝paper、髪＝hair、神＝god。漢字で同音異義語を一瞬で見分けます。"
       },
       {
         id: "q3",
-        q: "Q3. 「たまご」は日本語の拍（モーラ）で何拍？",
-        choices: ["2拍 (た・まご)", "3拍 (た・ま・ご)", "4拍 (た・ま・ご・お)"],
-        answer: 1,
-        exp: "た・ま・ご の均等な3拍（3クラップ）です！"
+        q: "Q3. 「とうきょう（と・う・きょ・う）」は等拍リズムで何拍？",
+        choices: ["2拍 (とう・きょう)", "3拍 (と・う・きょう)", "4拍 (と・う・きょ・う)"],
+        answer: 2,
+        exp: "長音「う」も1拍として数え、と・う・きょ・う の均等な4拍です。"
       }
     ];
 
@@ -4352,407 +4045,32 @@
     }
 
     let _moraTimers = [];
-    function playMoraRhythm(idx) {
+    function playMoraBeats(count) {
       _moraTimers.forEach(t => clearTimeout(t));
       _moraTimers = [];
-      state.introMoraIdx = idx;
-      const item = INTRO_MORA_WORDS[idx] || INTRO_MORA_WORDS[0];
       const stepMs = 380;
-      item.moras.forEach((_, bi) => {
+      for (let i = 0; i < count; i++) {
         const tid = setTimeout(() => {
-          state.introMoraBeat = bi;
-          playWoodblockBeat(bi === 0 ? 860 : 720, 0.09);
-          document.querySelectorAll(".mora-tap-tile").forEach((el, ei) => {
-            el.classList.toggle("beat-on", ei === bi);
-          });
-        }, bi * stepMs);
+          playWoodblockBeat(i === 0 ? 860 : 720, 0.09);
+        }, i * stepMs);
         _moraTimers.push(tid);
-      });
-      const endTid = setTimeout(() => {
-        state.introMoraBeat = -1;
-        document.querySelectorAll(".mora-tap-tile").forEach(el => el.classList.remove("beat-on"));
-      }, item.moras.length * stepMs + 220);
-      _moraTimers.push(endTid);
-      render();
-    }
-
-    function tapSingleMora(bi) {
-      playWoodblockBeat(820, 0.085);
-      document.querySelectorAll(".mora-tap-tile").forEach((el, ei) => {
-        el.classList.toggle("beat-on", ei === bi);
-      });
-      setTimeout(() => {
-        document.querySelectorAll(".mora-tap-tile").forEach(el => el.classList.remove("beat-on"));
-      }, 220);
-    }
-
-    function playPitchToneContour(levels) {
-      const ctx = getIntroAudioCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      levels.forEach((lv, i) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(lv ? 440 : 310, now + i * 0.24);
-        gain.gain.setValueAtTime(0.001, now + i * 0.24);
-        gain.gain.linearRampToValueAtTime(0.18, now + i * 0.24 + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.24 + 0.20);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + i * 0.24);
-        osc.stop(now + i * 0.24 + 0.22);
-      });
+      }
     }
 
     function renderIntroModule() {
-      const chapters = [
-        { label: "1. 日本", slide: 0, range: [0] },
-        { label: "2. 文法SOV", slide: 1, range: [1, 2] },
-        { label: "3. 文字", slide: 3, range: [3] },
-        { label: "4. 漢字", slide: 4, range: [4, 5] },
-        { label: "5. 発音・ピッチ", slide: 6, range: [6, 7, 8] }
-      ];
-      const slideIdx = Math.max(0, Math.min(8, state.introSlideIdx || 0));
-      let slideHtml = "";
+      const total = INTRO_SLIDES.length;
+      const slideIdx = Math.max(0, Math.min(total - 1, state.introSlideIdx || 0));
+      const slide = INTRO_SLIDES[slideIdx];
+      let stageHtml = "";
 
-      if (slideIdx === 0) {
-        slideHtml = `
-          <div class="intro-slide-head">
-            <div>
-              <span class="intro-slide-kicker">CHAPTER 1 · 日本の文化とあいさつ</span>
-              <h2 class="intro-slide-title">日本の四季と、ていねいな挨拶</h2>
-            </div>
-            <span class="intro-slide-sub">Four Seasons &amp; Polite Greetings</span>
-          </div>
-          <div class="intro-slide-body">
-            <div class="intro-img-frame">
-              <img src="assets/img/intro_seasons.jpg" alt="日本の四季（春・夏・秋・冬）" style="max-height:260px;" />
-            </div>
-            <div class="intro-seasons-grid">
-              <div class="intro-season-pill">🌸 <strong>春 (はる)</strong><div style="font-size:11px;color:var(--muted);">Spring · 桜</div></div>
-              <div class="intro-season-pill">🎆 <strong>夏 (なつ)</strong><div style="font-size:11px;color:var(--muted);">Summer · 花火</div></div>
-              <div class="intro-season-pill">🍁 <strong>秋 (あき)</strong><div style="font-size:11px;color:var(--muted);">Autumn · 紅葉</div></div>
-              <div class="intro-season-pill">⛄ <strong>冬 (ふゆ)</strong><div style="font-size:11px;color:var(--muted);">Winter · 雪景色</div></div>
-            </div>
-            <div class="intro-greeting-strip">
-              <div class="intro-mini-callout pink">
-                <strong>🙇 お辞儀（Ojigi）の文化</strong><br />
-                握手やハグの代わりに、軽く頭を下げて挨拶・感謝・お詫びを伝えます。
-              </div>
-              <div class="intro-mini-callout">
-                <strong>✨ 丁寧な語尾「〜です / 〜ます」</strong><br />
-                おはよう<strong>ございます</strong> / ありがとう<strong>ございます</strong> — 語尾を丁寧にするのが基本！
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (slideIdx === 1) {
-        const sIdx = state.introSovIdx || 0;
-        const sample = INTRO_SOV_SAMPLES[sIdx] || INTRO_SOV_SAMPLES[0];
-        slideHtml = `
-          <div class="intro-slide-head">
-            <div>
-              <span class="intro-slide-kicker">CHAPTER 2 · 日本語の語順</span>
-              <h2 class="intro-slide-title">語順のちがい：SOV vs SVO</h2>
-            </div>
-            <span class="intro-slide-sub">Verb ALWAYS comes at the end!</span>
-          </div>
-          <div class="intro-slide-body">
-            <div class="intro-split">
-              <div class="intro-img-frame">
-                <img src="assets/img/intro_sov.jpg" alt="りんごを食べるSOV語順シーン" />
-              </div>
-              <div style="display:flex; flex-direction:column; gap:10px;">
-                <div class="sov-ex-switcher">
-                  ${INTRO_SOV_SAMPLES.map((it, i) => `<button class="mora-word-btn ${i===sIdx?'active':''}" onclick="state.introSovIdx=${i};render()">${it.label}</button>`).join("")}
-                </div>
-                <div class="sov-compare-box">
-                  <div class="sov-lane-label">🇬🇧 English (S - V - O)</div>
-                  <div class="sov-blocks">
-                    ${sample.enParts.map(p => `<span class="sov-block ${p.r}"><small>${p.tag}</small>${p.t}</span>`).join('<span style="color:#94a3b8;font-weight:800;">→</span>')}
-                  </div>
-                </div>
-                <div class="sov-compare-box" style="border-color:#f48fb1; background:#fffafc;">
-                  <div class="sov-lane-label" style="color:var(--pink);">🇯🇵 日本語 (S - O - V)</div>
-                  <div class="sov-blocks">
-                    ${sample.jaParts.map(p => `<span class="sov-block ${p.r}"><small>${p.tag}</small>${p.t}</span>`).join('<span style="color:#e24585;font-weight:800;">→</span>')}
-                  </div>
-                  <div style="font-size:12.5px; color:var(--step-blue); font-weight:700;">${sample.romaji}</div>
-                </div>
-                <div class="intro-mini-callout teal">
-                  <strong>💡 ポイント：</strong> 動詞（V）はいつでも<strong>文のいちばん最後</strong>！最後まで聞くと肯定か否定かがわかります。
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (slideIdx === 2) {
-        slideHtml = `
-          <div class="intro-slide-head">
-            <div>
-              <span class="intro-slide-kicker">CHAPTER 2 · 助詞とシンプルなルール</span>
-              <h2 class="intro-slide-title">助詞（は・を・に・で）＆ 英語より簡単な3大ルール</h2>
-            </div>
-            <span class="intro-slide-sub">Particles &amp; 3 Good-News Rules</span>
-          </div>
-          <div class="intro-slide-body">
-            <div class="particle-grid-4">
-              <div class="particle-card" style="--pcolor:#e24585;">
-                <div class="particle-char">は <span style="font-size:13px;color:var(--muted);">(wa)</span></div>
-                <div style="font-weight:800; font-size:13px;">Topic（話題）</div>
-                <div style="font-size:12px; color:var(--muted);">わたし<strong>は</strong> がくせいです</div>
-              </div>
-              <div class="particle-card" style="--pcolor:#d97706;">
-                <div class="particle-char">を <span style="font-size:13px;color:var(--muted);">(o)</span></div>
-                <div style="font-weight:800; font-size:13px;">Object（目的語）</div>
-                <div style="font-size:12px; color:var(--muted);">りんご<strong>を</strong> たべます</div>
-              </div>
-              <div class="particle-card" style="--pcolor:#0d47a1;">
-                <div class="particle-char">に <span style="font-size:13px;color:var(--muted);">(ni)</span></div>
-                <div style="font-weight:800; font-size:13px;">Time / Place（時点・場所）</div>
-                <div style="font-size:12px; color:var(--muted);">7じ<strong>に</strong> おきます</div>
-              </div>
-              <div class="particle-card" style="--pcolor:#0f766e;">
-                <div class="particle-char">で <span style="font-size:13px;color:var(--muted);">(de)</span></div>
-                <div style="font-weight:800; font-size:13px;">Place / Means（動作・手段）</div>
-                <div style="font-size:12px; color:var(--muted);">でんしゃ<strong>で</strong> いきます</div>
-              </div>
-            </div>
-            <div class="simple-rules-grid">
-              <div class="simple-rule-card">
-                <div style="font-weight:800; color:var(--teal); font-size:14px;">① 名詞の「性」なし</div>
-                <div style="font-size:12px; color:var(--muted); margin-top:4px;">No grammatical gender! 男性名詞・女性名詞の暗記はゼロ。</div>
-              </div>
-              <div class="simple-rule-card">
-                <div style="font-weight:800; color:var(--teal); font-size:14px;">② 複数形（-s）なし</div>
-                <div style="font-size:12px; color:var(--muted); margin-top:4px;">1 book も 2 books も同じ「ほん」。語尾変化なし！</div>
-              </div>
-              <div class="simple-rule-card">
-                <div style="font-weight:800; color:var(--teal); font-size:14px;">③ 冠詞（a / the）なし</div>
-                <div style="font-size:12px; color:var(--muted); margin-top:4px;">No a / an / the! 名詞をそのまま置くだけでOK。</div>
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (slideIdx === 3) {
-        slideHtml = `
-          <div class="intro-slide-head">
-            <div>
-              <span class="intro-slide-kicker">CHAPTER 3 · 日本語の3つの文字</span>
-              <h2 class="intro-slide-title">ひらがな・カタカナ・漢字のチームワーク</h2>
-            </div>
-            <span class="intro-slide-sub">Three Scripts Working Together</span>
-          </div>
-          <div class="intro-slide-body">
-            <div class="intro-split">
-              <div class="intro-img-frame">
-                <img src="assets/img/intro_writing.jpg" alt="学習デスク・3つの文字" />
-              </div>
-              <div style="display:flex; flex-direction:column; gap:12px;">
-                <div class="script-hero-sentence">
-                  <span class="sc-hira">わたしは</span>
-                  <span class="sc-kata">コーヒー</span><span class="sc-hira">を</span>
-                  <span class="sc-kanji">飲</span><span class="sc-hira">みます</span>
-                </div>
-                <div class="script-cards-3">
-                  <div class="script-role-card" style="--scolor:var(--pink);">
-                    <strong style="color:var(--pink); font-size:14px;">ひらがな</strong>
-                    <div style="margin-top:4px;">文法・助詞・語尾を担当するやわらかい文字（46文字）</div>
-                  </div>
-                  <div class="script-role-card" style="--scolor:var(--cyan);">
-                    <strong style="color:var(--cyan); font-size:14px;">カタカナ</strong>
-                    <div style="margin-top:4px;">コーヒー・ホテルなど外来語や音を表す角ばった文字</div>
-                  </div>
-                  <div class="script-role-card" style="--scolor:var(--amber);">
-                    <strong style="color:var(--amber); font-size:14px;">漢字 (Kanji)</strong>
-                    <div style="margin-top:4px;">「飲・食・行」など言葉のコアな意味を一瞬で伝える</div>
-                  </div>
-                </div>
-                <div class="intro-mini-callout">
-                  <strong>💡 なぜ3種類？</strong> スペースがない日本語でも、文字の種類が変わるだけで単語の区切りがパッと読めるようになります！
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (slideIdx === 4) {
-        slideHtml = `
-          <div class="intro-slide-head">
-            <div>
-              <span class="intro-slide-kicker">CHAPTER 4 · なぜ漢字が必要？</span>
-              <h2 class="intro-slide-title">同じ音「かみ」も、漢字なら一瞬でわかる！</h2>
-            </div>
-            <span class="intro-slide-sub">Why Kanji Matters — Homophones "kami"</span>
-          </div>
-          <div class="intro-slide-body">
-            <div class="kami-triptych-wrap">
-              <img class="kami-img-crop" src="assets/img/intro_kanji_kami.jpg" alt="紙・髪・神 3連トリプティク" />
-              <div class="kami-3col">
-                <div class="kami-panel-card" style="--kcolor:#0d47a1;">
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:28px; font-weight:900; color:#0d47a1;">紙</span>
-                    <span class="a1-pill" style="background:#0d47a1;">paper · L-H</span>
-                  </div>
-                  <div style="font-weight:800; font-size:13.5px;">かみ（尾高）</div>
-                  <div style="font-size:12px; color:var(--muted);">おり<strong>がみ</strong> / <strong>紙</strong>があります</div>
-                </div>
-                <div class="kami-panel-card" style="--kcolor:#e24585;">
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:28px; font-weight:900; color:#e24585;">髪</span>
-                    <span class="a1-pill" style="background:#e24585;">hair · L-H</span>
-                  </div>
-                  <div style="font-weight:800; font-size:13.5px;">かみ（尾高）</div>
-                  <div style="font-size:12px; color:var(--muted);"><strong>髪</strong>が ながい / <strong>髪</strong>を切る</div>
-                </div>
-                <div class="kami-panel-card" style="--kcolor:#d97706;">
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:28px; font-weight:900; color:#d97706;">神</span>
-                    <span class="a1-pill" style="background:#d97706;">god · H-L</span>
-                  </div>
-                  <div style="font-weight:800; font-size:13.5px;">かみ（頭高）</div>
-                  <div style="font-size:12px; color:var(--muted);"><strong>神</strong>さま / <strong>神</strong>社（じんじゃ）</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (slideIdx === 5) {
-        slideHtml = `
-          <div class="intro-slide-head">
-            <div>
-              <span class="intro-slide-kicker">CHAPTER 4 · 漢字のしくみ</span>
-              <h2 class="intro-slide-title">音読み・訓読み ＆ 部首（Radicals）の法則</h2>
-            </div>
-            <span class="intro-slide-sub">On'yomi / Kun'yomi &amp; Visual Radicals</span>
-          </div>
-          <div class="intro-slide-body">
-            <div class="kanji-system-grid">
-              <div class="kanji-info-panel">
-                <div style="font-weight:800; color:var(--step-blue); font-size:15px;">⛰️ 1つの漢字に2つの読み方</div>
-                <div style="display:flex; align-items:center; gap:14px; background:var(--surface-blue); padding:12px; border-radius:12px;">
-                  <div style="font-size:48px; font-weight:900; color:var(--step-blue); line-height:1;">山</div>
-                  <div style="font-size:13px; line-height:1.6;">
-                    <div><span class="a1-pill" style="background:var(--pink);">訓読み</span> <strong>やま</strong>（1文字で使う：高い<strong>山</strong>）</div>
-                    <div style="margin-top:4px;"><span class="a1-pill" style="background:var(--step-blue);">音読み</span> <strong>サン</strong>（熟語で使う：富士<strong>山</strong>・火<strong>山</strong>）</div>
-                  </div>
-                </div>
-                <div style="font-weight:800; color:var(--teal); font-size:14px; margin-top:2px;">🌳 組み合わせで意味が広がる！</div>
-                <div class="tree-chain">
-                  <div class="tree-node"><div class="big-k">木</div><div style="font-size:12px;font-weight:800;">き (tree)</div></div>
-                  <span style="font-weight:900; color:var(--muted);">→</span>
-                  <div class="tree-node"><div class="big-k">林</div><div style="font-size:12px;font-weight:800;">はやし (woods)</div></div>
-                  <span style="font-weight:900; color:var(--muted);">→</span>
-                  <div class="tree-node"><div class="big-k">森</div><div style="font-size:12px;font-weight:800;">もり (forest)</div></div>
-                </div>
-              </div>
-
-              <div class="kanji-info-panel">
-                <div style="font-weight:800; color:var(--cyan); font-size:15px;">💧 部首（Radical）で意味を推測しよう！</div>
-                <div style="background:var(--cyan-soft); border:1.5px solid #7dd3fc; border-radius:12px; padding:10px 14px; font-size:13.5px;">
-                  左側の <strong style="font-size:20px; color:var(--step-blue);">氵</strong>（さんずい）＝ <strong>水 (Water)</strong> に関係するサイン！
-                </div>
-                <div class="radical-grid-4">
-                  <div class="radical-item"><span class="big-k">海</span><div><strong>うみ</strong><div style="font-size:11.5px;color:var(--muted);">sea</div></div></div>
-                  <div class="radical-item"><span class="big-k">池</span><div><strong>いけ</strong><div style="font-size:11.5px;color:var(--muted);">pond</div></div></div>
-                  <div class="radical-item"><span class="big-k">洗</span><div><strong>あらう</strong><div style="font-size:11.5px;color:var(--muted);">wash</div></div></div>
-                  <div class="radical-item"><span class="big-k">泳</span><div><strong>およぐ</strong><div style="font-size:11.5px;color:var(--muted);">swim</div></div></div>
-                </div>
-                <div class="intro-mini-callout amber">
-                  <strong>💡 学習のコツ：</strong> 知らない漢字でも「部首」を見れば意味のヒントがわかります！
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (slideIdx === 6) {
-        const mIdx = state.introMoraIdx || 0;
-        const mWord = INTRO_MORA_WORDS[mIdx] || INTRO_MORA_WORDS[0];
-        slideHtml = `
-          <div class="intro-slide-head">
-            <div>
-              <span class="intro-slide-kicker">CHAPTER 5 · 発音のリズム</span>
-              <h2 class="intro-slide-title">拍（Mora）のリズムを手拍子で体感！</h2>
-            </div>
-            <span class="intro-slide-sub">Equal-length beats — Tap &amp; Feel!</span>
-          </div>
-          <div class="intro-slide-body">
-            <div class="intro-split">
-              <div class="intro-img-frame">
-                <img src="assets/img/intro_mora.jpg" alt="先生と生徒の手拍子・ねこ/はな/たまご" />
-              </div>
-              <div style="display:flex; flex-direction:column; gap:12px;">
-                <div class="mora-word-pills">
-                  ${INTRO_MORA_WORDS.map((w, i) => `<button class="mora-word-btn ${i===mIdx?'active':''}" onclick="playMoraRhythm(${i})">${w.word} (${w.beats}拍)</button>`).join("")}
-                </div>
-                <div class="mora-tap-stage">
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                    <div>
-                      <strong style="font-size:20px; font-family:var(--font-round);">${mWord.word}</strong>
-                      <span style="font-size:13px; color:var(--muted); margin-left:6px;">${mWord.romaji} · ${mWord.en}</span>
-                    </div>
-                    <button class="btn sm pink" onclick="playMoraRhythm(${mIdx})">👏 リズムを鳴らす (${mWord.beats}拍)</button>
-                  </div>
-                  <div class="mora-tap-boxes">
-                    ${mWord.moras.map((m, bi) => `
-                      <button class="mora-tap-tile ${state.introMoraBeat===bi?'beat-on':''}" onclick="tapSingleMora(${bi})">
-                        <span>${m}</span>
-                        <small>${bi+1}拍目</small>
-                      </button>
-                    `).join("")}
-                  </div>
-                  <div style="font-size:12px; color:var(--muted);">各タイルをタップすると1拍ずつ均等なリズム音が鳴ります。</div>
-                </div>
-                <div class="intro-mini-callout teal">
-                  <strong>👏 拍のルール：</strong> 日本語は1文字＝1拍（均等な長さ）。英語のような強弱（ストレス）ではなく、メトロノームのように一定のリズムで話します！
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (slideIdx === 7) {
-        slideHtml = `
-          <div class="intro-slide-head">
-            <div>
-              <span class="intro-slide-kicker">CHAPTER 5 · 高低アクセント</span>
-              <h2 class="intro-slide-title">高低アクセント（Pitch Accent）の2大法則</h2>
-            </div>
-            <span class="intro-slide-sub">High / Low Pitch Contours (SVG)</span>
-          </div>
-          <div class="intro-slide-body">
-            <div class="intro-greeting-strip">
-              <div class="intro-mini-callout">
-                <strong>法則①：1拍目と2拍目は必ず高さが違う</strong>（低→高 または 高→低）
-              </div>
-              <div class="intro-mini-callout pink">
-                <strong>法則②：一度下がったら二度と上がらない</strong>（下がり目は最大1回だけ）
-              </div>
-            </div>
-            <div class="pitch-slide-grid">
-              ${INTRO_PITCH_ITEMS.map((pt, pi) => `
-                <div class="pitch-mini-card">
-                  <div class="pitch-mini-head">
-                    <strong style="font-size:13px; color:var(--step-blue);">${pt.title}</strong>
-                    <button class="btn sm" style="padding:3px 9px; font-size:11px;" onclick="playPitchToneContour(${JSON.stringify(pt.levels)})">🎵 音程</button>
-                  </div>
-                  <div style="font-size:11.5px; color:var(--muted);">${pt.en}</div>
-                  ${renderPitchSvg(pt.moras, pt.levels)}
-                </div>
-              `).join("")}
-            </div>
-          </div>
-        `;
-      } else {
+      if (slide.isQuiz) {
         const qScore = INTRO_QUIZ_ITEMS.filter(q => state.introQuizAnswers[q.id] === q.answer).length;
-        slideHtml = `
-          <div class="intro-slide-head">
-            <div>
-              <span class="intro-slide-kicker">CHAPTER 5 · 理解チェック＆次のステップ</span>
-              <h2 class="intro-slide-title">3問ミニクイズで日本語の基本をチェック！</h2>
+        stageHtml = `
+          <section class="intro-stage is-quiz" aria-label="Introduction Slide ${slideIdx + 1}: ${slide.title}">
+            <div class="intro-quiz-head">
+              <h2 class="intro-quiz-title">理解チェック（3問）</h2>
+              <span class="intro-quiz-score">スコア: ${qScore} / 3</span>
             </div>
-            <span class="a1-pill" style="background:var(--teal); font-size:12.5px; padding:4px 12px;">スコア: ${qScore} / 3</span>
-          </div>
-          <div class="intro-slide-body">
             <div class="intro-quiz-grid">
               ${INTRO_QUIZ_ITEMS.map(q => {
                 const ans = state.introQuizAnswers[q.id];
@@ -4760,8 +4078,8 @@
                 const ok = done && ans === q.answer;
                 return `
                   <div class="intro-quiz-card">
-                    <div style="font-size:13.5px; font-weight:800; line-height:1.45;">${q.q}</div>
-                    <div style="display:flex; flex-direction:column; gap:6px;">
+                    <div style="font-size:14px; font-weight:800; line-height:1.5; color:var(--ink);">${q.q}</div>
+                    <div style="display:flex; flex-direction:column; gap:7px;">
                       ${q.choices.map((ch, ci) => {
                         let cls = "quiz-opt-btn";
                         if (done) {
@@ -4771,23 +4089,47 @@
                         return `<button class="${cls}" onclick="answerIntroQuiz('${q.id}', ${ci})">${ch}</button>`;
                       }).join("")}
                     </div>
-                    ${done ? `<div class="drill-feedback ${ok?'ok':'ng'}" style="margin-top:auto;">${ok ? '✅ 正解！' : '❌ もう一度確認'} ${q.exp}</div>` : ''}
+                    ${done ? `<div class="drill-feedback ${ok?'ok':'ng'}" style="margin-top:auto;">${ok ? '正解！' : 'もう一度確認：'} ${q.exp}</div>` : ''}
                   </div>
                 `;
               }).join("")}
             </div>
             <div class="intro-cta-bar">
-              <div>
-                <strong style="font-size:15px; color:var(--step-blue);">🎉 準備完了！さっそくレッスンを始めよう</strong>
-                <div style="font-size:12.5px; color:var(--muted);">Topic 1（あいさつ）や定番の L6（カフェで注文）、ぶんぽうノートへ進めます。</div>
+              <div style="font-size:13.5px; color:#475569;">
+                <strong style="color:var(--ink);">準備完了：</strong>最初のトピックや文法ノートへ進めます。
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button class="btn pink" onclick="exitIntroPresentAndGo('lesson','L1')">📘 Topic 1 (L1) をはじめる</button>
-                <button class="btn primary" onclick="exitIntroPresentAndGo('lesson','L6')">☕ 定番 L6 へ進む</button>
+                <button class="btn pink" onclick="exitIntroPresentAndGo('lesson','L1')">Topic 1 (L1) をはじめる</button>
+                <button class="btn primary" onclick="exitIntroPresentAndGo('lesson','L6')">定番 L6 へ進む</button>
                 <button class="btn" onclick="exitIntroPresentAndGo('module','grammar')">ぶんぽう (Grammar)</button>
               </div>
             </div>
-          </div>
+          </section>
+        `;
+      } else {
+        let footerHtml = "";
+        if (slide.captionTitle) {
+          footerHtml = `
+            <div class="intro-caption-bar">
+              <div><strong>${slide.captionTitle}</strong>${slide.captionText}</div>
+            </div>
+          `;
+        } else if (slide.moraFooter) {
+          footerHtml = `
+            <div class="intro-caption-bar">
+              <div><strong>リズムを聴く</strong>1拍ずつ均等なメトロノーム拍を音で確認できます。</div>
+              <div class="intro-mora-controls">
+                <button class="btn sm" onclick="playMoraBeats(3)">▶ さくら（3拍）</button>
+                <button class="btn sm" onclick="playMoraBeats(4)">▶ とうきょう（4拍）</button>
+              </div>
+            </div>
+          `;
+        }
+        stageHtml = `
+          <section class="intro-stage" aria-label="Introduction Slide ${slideIdx + 1}: ${slide.title}">
+            <img class="intro-slide-img" src="${slide.img}" alt="${slide.alt}" />
+            ${footerHtml}
+          </section>
         `;
       }
 
@@ -4795,37 +4137,35 @@
         ${state.introPresentMode ? '' : renderSubpageHeader("Introduction")}
         ${state.introPresentMode ? '' : `
           <div class="section-title-bar">
-            <div class="section-title-left"><h1>🧭 イントロダクション (Interactive Slide Deck)</h1></div>
-            <span class="section-sub">Google Meet 画面共有対応 · キーボード ← / → でスライド操作</span>
+            <div class="section-title-left"><h1>イントロダクション (Introduction Slides)</h1></div>
+            <span class="section-sub">キーボード ← / → でスライド移動 · ESC で拡大終了</span>
           </div>
         `}
         <div class="intro-deck-shell ${state.introPresentMode ? 'present-mode' : ''}">
           <div class="intro-topbar">
-            <div class="intro-chap-tabs">
-              ${chapters.map(c => `
-                <button class="intro-chap-btn ${c.range.includes(slideIdx) ? 'active' : ''}" onclick="setIntroSlide(${c.slide})">${c.label}</button>
+            <div class="intro-chap-tabs" role="tablist" aria-label="スライド一覧">
+              ${INTRO_SLIDES.map((s, i) => `
+                <button class="intro-chap-btn ${i === slideIdx ? 'active' : ''}" onclick="setIntroSlide(${i})">${s.tab}</button>
               `).join("")}
             </div>
             <div class="intro-topbar-right">
-              <span class="intro-slide-counter">${slideIdx + 1} / 9</span>
+              <span class="intro-slide-counter">${slideIdx + 1} / ${total}</span>
               <button class="btn sm ${state.introPresentMode ? 'pink' : ''}" onclick="toggleIntroPresent()">
                 ${state.introPresentMode ? '✕ 通常表示へ戻す' : '⛶ プレゼン拡大'}
               </button>
             </div>
           </div>
 
-          <section class="intro-stage" aria-label="Introduction Slide ${slideIdx + 1}">
-            ${slideHtml}
-          </section>
+          ${stageHtml}
 
           <div class="intro-nav-bar">
             <button class="btn sm" onclick="stepIntroSlide(-1)" ${slideIdx === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>← 前へ</button>
             <div class="intro-dots" role="tablist" aria-label="Slide selector">
-              ${Array.from({length: 9}, (_, i) => `
-                <button class="intro-dot ${i === slideIdx ? 'active' : ''}" title="Slide ${i + 1}" aria-label="Slide ${i + 1}" onclick="setIntroSlide(${i})"></button>
+              ${INTRO_SLIDES.map((s, i) => `
+                <button class="intro-dot ${i === slideIdx ? 'active' : ''}" title="${i + 1}. ${s.title}" aria-label="${i + 1}. ${s.title}" onclick="setIntroSlide(${i})"></button>
               `).join("")}
             </div>
-            <button class="btn sm pink" onclick="stepIntroSlide(1)" ${slideIdx === 8 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>次へ →</button>
+            <button class="btn sm pink" onclick="stepIntroSlide(1)" ${slideIdx === total - 1 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>次へ →</button>
           </div>
         </div>
       `;
@@ -4924,7 +4264,7 @@
     };
     window.openIntroTab = (tab) => {
       stopAudio();
-      const map = { japan: 0, sov: 1, particles: 2, scripts: 3, homophones: 4, kanji: 5, mora: 6, pitch: 7, quiz: 8 };
+      const map = { japan: 0, greetings: 1, sov: 2, scripts: 3, homophones: 4, mora: 5, pitch: 6, quiz: 7 };
       state.activeMod = "intro";
       state.introTab = tab;
       state.introSlideIdx = map[tab] !== undefined ? map[tab] : 0;
@@ -4933,11 +4273,11 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
     window.setIntroSlide = (idx) => {
-      state.introSlideIdx = Math.max(0, Math.min(8, idx));
+      state.introSlideIdx = Math.max(0, Math.min(INTRO_SLIDES.length - 1, idx));
       render();
     };
     window.stepIntroSlide = (delta) => {
-      state.introSlideIdx = Math.max(0, Math.min(8, (state.introSlideIdx || 0) + delta));
+      state.introSlideIdx = Math.max(0, Math.min(INTRO_SLIDES.length - 1, (state.introSlideIdx || 0) + delta));
       render();
     };
     window.toggleIntroPresent = () => {
@@ -4949,9 +4289,7 @@
       if (kind === "lesson") openLesson(target);
       else openModule(target);
     };
-    window.playMoraRhythm = playMoraRhythm;
-    window.tapSingleMora = tapSingleMora;
-    window.playPitchToneContour = playPitchToneContour;
+    window.playMoraBeats = playMoraBeats;
     window.answerIntroQuiz = (qid, choiceIdx) => {
       state.introQuizAnswers[qid] = choiceIdx;
       render();
