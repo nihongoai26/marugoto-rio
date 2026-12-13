@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "MARUGOTO+ A1 — Rio Edition",
+    "title": "MARUGOTO+ 入門 A1",
     "subtitle": "Online Japanese Lesson Studio (Starter A1 · Topic 1–9 / All 18 Lessons)",
-    "edition": "Rio Edition",
+    "edition": "Starter A1",
     "version": "2.0.0",
     "lastUpdated": "2026-12-13",
     "ratioGuide": {
@@ -987,8 +987,8 @@
       "dialogues": [
         {
           "speaker": "A",
-          "roleJa": "りょうた",
-          "roleEn": "Ryota",
+          "roleJa": "けんじ",
+          "roleEn": "Kenji",
           "kana": "こんにちは！",
           "kanji": "こんにちは！",
           "romaji": "Konnichiwa!",
@@ -996,8 +996,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "こんにちは。おげんきですか。",
           "kanji": "こんにちは。お元気ですか。",
           "romaji": "Konnichiwa. Ogenki desu ka?",
@@ -1005,8 +1005,8 @@
         },
         {
           "speaker": "A",
-          "roleJa": "りょうた",
-          "roleEn": "Ryota",
+          "roleJa": "けんじ",
+          "roleEn": "Kenji",
           "kana": "はい、げんきです。ありがとうございます。",
           "kanji": "はい、元気です。ありがとうございます。",
           "romaji": "Hai, genki desu. Arigatou gozaimasu.",
@@ -1014,8 +1014,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "じゃあ、またね！",
           "kanji": "じゃあ、またね！",
           "romaji": "Jaa, mata ne!",
@@ -1144,8 +1144,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "すみません、もういちど おねがいします。",
           "kanji": "すみません、もう一度 お願いします。",
           "romaji": "Sumimasen, mou ichido onegaishimasu.",
@@ -1162,8 +1162,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "わかりました。ありがとうございます。",
           "kanji": "わかりました。ありがとうございます。",
           "romaji": "Wakarimashita. Arigatou gozaimasu.",
@@ -1274,12 +1274,12 @@
       "dialogues": [
         {
           "speaker": "A",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
-          "kana": "はじめまして。リオです。",
-          "kanji": "はじめまして。リオです。",
-          "romaji": "Hajimemashite. Rio desu.",
-          "en": "Nice to meet you. I'm Rio."
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
+          "kana": "はじめまして。さくらです。",
+          "kanji": "はじめまして。さくらです。",
+          "romaji": "Hajimemashite. Sakura desu.",
+          "en": "Nice to meet you. I'm Sakura."
         },
         {
           "speaker": "B",
@@ -1292,8 +1292,8 @@
         },
         {
           "speaker": "A",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "エンジニアです。どうぞ よろしく おねがいします。",
           "kanji": "エンジニアです。どうぞ よろしく お願いします。",
           "romaji": "Enjinia desu. Douzo yoroshiku onegaishimasu.",
@@ -1319,8 +1319,8 @@
             "npcRomaji": "Hajimemashite! Onamae wa nan desu ka?",
             "npcEn": "Nice to meet you! What is your name?",
             "hintJa": "はじめまして。〇〇です。",
-            "modelJa": "はじめまして。リオです。どうぞよろしく。",
-            "modelRomaji": "Hajimemashite. Rio desu. Douzo yoroshiku."
+            "modelJa": "はじめまして。さくらです。どうぞよろしく。",
+            "modelRomaji": "Hajimemashite. Sakura desu. Douzo yoroshiku."
           },
           {
             "npcJa": "おしごとは なんですか。",
@@ -1340,10 +1340,10 @@
           "explanationJa": "主語を「は」で提示し、文末に「です」を置きます。",
           "examples": [
             {
-              "kana": "わたしは リオ です。",
-              "kanji": "私は リオ です。",
-              "romaji": "Watashi wa Rio desu.",
-              "en": "I am Rio."
+              "kana": "わたしは さくら です。",
+              "kanji": "私は さくら です。",
+              "romaji": "Watashi wa Sakura desu.",
+              "en": "I am Sakura."
             }
           ]
         }
@@ -1431,8 +1431,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "さんにんです。ちちと ははと わたしです。",
           "kanji": "三人です。父と 母と 私です。",
           "romaji": "Sannin desu. Chichi to haha to watashi desu.",
@@ -1449,8 +1449,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "とうきょうに すんでいます。",
           "kanji": "東京に 住んでいます。",
           "romaji": "Toukyou ni sunde imasu.",
@@ -1570,17 +1570,17 @@
       "dialogues": [
         {
           "speaker": "A",
-          "roleJa": "りょうた",
-          "roleEn": "Ryota",
-          "kana": "リオさんは どんな たべものが すきですか。",
-          "kanji": "リオさんは どんな 食べ物が 好きですか。",
-          "romaji": "Rio-san wa donna tabemono ga suki desu ka?",
-          "en": "What kind of food do you like, Rio?"
+          "roleJa": "けんじ",
+          "roleEn": "Kenji",
+          "kana": "さくらさんは どんな たべものが すきですか。",
+          "kanji": "さくらさんは どんな 食べ物が 好きですか。",
+          "romaji": "Sakura-san wa donna tabemono ga suki desu ka?",
+          "en": "What kind of food do you like, Sakura?"
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "ラーメンが すきです。でも、からい たべものは あまり すきじゃないです。",
           "kanji": "ラーメンが 好きです。でも、辛い 食べ物は あまり 好きじゃないです。",
           "romaji": "Raamen ga suki desu. Demo, karai tabemono wa amari suki ja nai desu.",
@@ -1588,8 +1588,8 @@
         },
         {
           "speaker": "A",
-          "roleJa": "りょうた",
-          "roleEn": "Ryota",
+          "roleJa": "けんじ",
+          "roleEn": "Kenji",
           "kana": "あさごはんは いつも なにを たべますか。",
           "kanji": "朝ごはんは いつも 何を 食べますか。",
           "romaji": "Asagohan wa itsumo nani o tabemasu ka?",
@@ -1597,8 +1597,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "パンと コーヒーを のみます。",
           "kanji": "パンと コーヒーを 飲みます。",
           "romaji": "Pan to koohii o nomimasu.",
@@ -1749,8 +1749,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "はい。カフェラテを ひとつ ください。",
           "kanji": "はい。カフェラテを 一つ ください。",
           "romaji": "Hai. Kaferate o hitotsu kudasai.",
@@ -1771,8 +1771,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "アイスの エムサイズを おねがいします。",
           "kanji": "アイスの Mサイズを お願いします。",
           "romaji": "Aisu no emu-saizu o onegaishimasu.",
@@ -1793,8 +1793,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "はい、ここで のみます。あと、チーズケーキも ひとつ ください。",
           "kanji": "はい、ここで 飲みます。あと、チーズケーキも 一つ ください。",
           "romaji": "Hai, koko de nomimasu. Ato, chiizukeeki mo hitotsu kudasai.",
@@ -1935,15 +1935,15 @@
           "speaker": "A",
           "roleJa": "ともだち",
           "roleEn": "Friend",
-          "kana": "リオさんの いえは どんな いえですか。",
-          "kanji": "リオさんの 家は どんな 家ですか。",
-          "romaji": "Rio-san no ie wa donna ie desu ka?",
+          "kana": "さくらさんの いえは どんな いえですか。",
+          "kanji": "さくらさんの 家は どんな 家ですか。",
+          "romaji": "Sakura-san no ie wa donna ie desu ka?",
           "en": "What kind of home do you live in?"
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "あたらしい アパートです。へやが みっつ あります。",
           "kanji": "新しい アパートです。部屋が 三つ あります。",
           "romaji": "Atarashii apaato desu. Heya ga mittsu arimasu.",
@@ -1960,8 +1960,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "いいえ、あまり ひろくないです。でも、あかるいです。",
           "kanji": "いいえ、あまり 広くないです。でも、明るいです。",
           "romaji": "Iie, amari hirokunai desu. Demo, akarui desu.",
@@ -1973,9 +1973,9 @@
         "countdownSec": 5,
         "turns": [
           {
-            "npcJa": "リオさんの いえは どんな いえですか。",
-            "npcKanji": "リオさんの 家は どんな 家ですか。",
-            "npcRomaji": "Rio-san no ie wa donna ie desu ka?",
+            "npcJa": "さくらさんの いえは どんな いえですか。",
+            "npcKanji": "さくらさんの 家は どんな 家ですか。",
+            "npcRomaji": "Sakura-san no ie wa donna ie desu ka?",
             "npcEn": "What kind of house do you live in?",
             "hintJa": "〇〇な いえです。へやが 〇つ あります。",
             "modelJa": "しずかな マンションです。へやが ふたつ あります。",
@@ -2072,8 +2072,8 @@
       "dialogues": [
         {
           "speaker": "A",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "おじゃまします！わあ、いい へやですね。",
           "kanji": "おじゃまします！わあ、いい 部屋ですね。",
           "romaji": "Ojamashimasu! Waa, ii heya desu ne.",
@@ -2090,8 +2090,8 @@
         },
         {
           "speaker": "A",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "あれ、リモコンは どこに ありますか。",
           "kanji": "あれ、リモコンは どこに ありますか。",
           "romaji": "Are, rimokon wa doko ni arimasu ka?",
@@ -2219,8 +2219,8 @@
       "dialogues": [
         {
           "speaker": "A",
-          "roleJa": "りょうた",
-          "roleEn": "Ryota",
+          "roleJa": "けんじ",
+          "roleEn": "Kenji",
           "kana": "まいにち なんじに おきますか。",
           "kanji": "毎日 何時に 起きますか。",
           "romaji": "Mainichi nanji ni okimasu ka?",
@@ -2228,8 +2228,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "しちじごろ おきます。",
           "kanji": "7時ごろ 起きます。",
           "romaji": "Shichiji-goro okimasu.",
@@ -2237,8 +2237,8 @@
         },
         {
           "speaker": "A",
-          "roleJa": "りょうた",
-          "roleEn": "Ryota",
+          "roleJa": "けんじ",
+          "roleEn": "Kenji",
           "kana": "しごとは なんじから なんじまで ですか。",
           "kanji": "仕事は 何時から 何時まで ですか。",
           "romaji": "Shigoto wa nanji kara nanji made desu ka?",
@@ -2246,8 +2246,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "くじから ろくじまで です。",
           "kanji": "9時から 6時まで です。",
           "romaji": "Kuji kara rokuji made desu.",
@@ -2359,8 +2359,8 @@
       "dialogues": [
         {
           "speaker": "A",
-          "roleJa": "りょうた",
-          "roleEn": "Ryota",
+          "roleJa": "けんじ",
+          "roleEn": "Kenji",
           "kana": "つぎの レッスン、いつが いいですか。",
           "kanji": "次の レッスン、いつが いいですか。",
           "romaji": "Tsugi no ressun, itsu ga ii desu ka?",
@@ -2368,8 +2368,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "きんようびは どうですか。",
           "kanji": "金曜日は どうですか。",
           "romaji": "Kinyoubi wa dou desu ka?",
@@ -2377,8 +2377,8 @@
         },
         {
           "speaker": "A",
-          "roleJa": "りょうた",
-          "roleEn": "Ryota",
+          "roleJa": "けんじ",
+          "roleEn": "Kenji",
           "kana": "きんようびは ちょっと… どようびの ごぜんは だいじょうぶです。",
           "kanji": "金曜日は ちょっと… 土曜日の 午前は 大丈夫です。",
           "romaji": "Kinyoubi wa chotto... Doyoubi no gozen wa daijoubu desu.",
@@ -2386,8 +2386,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "じゃあ、どようびの じゅうじに しましょう！",
           "kanji": "じゃあ、土曜日の 10時に しましょう！",
           "romaji": "Jaa, doyoubi no juuji ni shimashou!",
@@ -2500,15 +2500,15 @@
           "speaker": "A",
           "roleJa": "ともだち",
           "roleEn": "Friend",
-          "kana": "リオさんの しゅみは なんですか。",
-          "kanji": "リオさんの 趣味は 何ですか。",
-          "romaji": "Rio-san no shumi wa nan desu ka?",
-          "en": "What is your hobby, Rio?"
+          "kana": "さくらさんの しゅみは なんですか。",
+          "kanji": "さくらさんの 趣味は 何ですか。",
+          "romaji": "Sakura-san no shumi wa nan desu ka?",
+          "en": "What is your hobby, Sakura?"
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "しゃしんを とることです。よく こうえんに いきます。",
           "kanji": "写真を 撮ることです。よく 公園に 行きます。",
           "romaji": "Shashin o toru koto desu. Yoku kouen ni ikimasu.",
@@ -2525,8 +2525,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "はい、ときどき みます。",
           "kanji": "はい、ときどき 見ます。",
           "romaji": "Hai, tokidoki mimasu.",
@@ -2630,8 +2630,8 @@
       "dialogues": [
         {
           "speaker": "A",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "こんしゅうの どようび、コンサートが あります。いっしょに いきませんか。",
           "kanji": "今週の 土曜日、コンサートが あります。一緒に 行きませんか。",
           "romaji": "Konshuu no doyoubi, konsaato ga arimasu. Issho ni ikimasen ka?",
@@ -2648,8 +2648,8 @@
         },
         {
           "speaker": "A",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "じゃあ、えきで さんじに あいましょう。",
           "kanji": "じゃあ、駅で 3時に 会いましょう。",
           "romaji": "Jaa, eki de sanji ni aimashou.",
@@ -2769,8 +2769,8 @@
       "dialogues": [
         {
           "speaker": "A",
-          "roleJa": "りょうた",
-          "roleEn": "Ryota",
+          "roleJa": "けんじ",
+          "roleEn": "Kenji",
           "kana": "くうこうまで どうやって いきますか。",
           "kanji": "空港まで どうやって 行きますか。",
           "romaji": "Kuukou made douyatte ikimasu ka?",
@@ -2778,8 +2778,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "でんしゃで いきます。しんじゅくで のりかえます。",
           "kanji": "電車で 行きます。新宿で 乗り換えます。",
           "romaji": "Densha de ikimasu. Shinjuku de norikaemasu.",
@@ -2787,8 +2787,8 @@
         },
         {
           "speaker": "A",
-          "roleJa": "りょうた",
-          "roleEn": "Ryota",
+          "roleJa": "けんじ",
+          "roleEn": "Kenji",
           "kana": "どのくらい かかりますか。",
           "kanji": "どのくらい かかりますか。",
           "romaji": "Donokurai kakarimasu ka?",
@@ -2796,8 +2796,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "いちじかんぐらい です。",
           "kanji": "1時間ぐらい です。",
           "romaji": "Ichijikan-gurai desu.",
@@ -2908,8 +2908,8 @@
       "dialogues": [
         {
           "speaker": "A",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "すみません、ゆうびんきょくは どこですか。",
           "kanji": "すみません、郵便局は どこですか。",
           "romaji": "Sumimasen, yuubinkyoku wa doko desu ka?",
@@ -2926,8 +2926,8 @@
         },
         {
           "speaker": "A",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "ありがとうございます！この まちは きれいで しずかですね。",
           "kanji": "ありがとうございます！この 町は きれいで 静かですね。",
           "romaji": "Arigatou gozaimasu! Kono machi wa kirei de shizuka desu ne.",
@@ -3047,8 +3047,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "あたらしい くつが ほしいです。",
           "kanji": "新しい 靴が 欲しいです。",
           "romaji": "Atarashii kutsu ga hoshii desu.",
@@ -3065,8 +3065,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "ほんとうですね！はいてみたいです。",
           "kanji": "本当ですね！履いてみたいです。",
           "romaji": "Hontou desu ne! Haite mitai desu.",
@@ -3170,8 +3170,8 @@
       "dialogues": [
         {
           "speaker": "A",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "すみません、この しゃつは いくらですか。",
           "kanji": "すみません、この シャツは いくらですか。",
           "romaji": "Sumimasen, kono shatsu wa ikura desu ka?",
@@ -3188,8 +3188,8 @@
         },
         {
           "speaker": "A",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "くろは ありますか。",
           "kanji": "黒は ありますか。",
           "romaji": "Kuro wa arimasu ka?",
@@ -3206,8 +3206,8 @@
         },
         {
           "speaker": "A",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "じゃあ、これ、ください。カードで はらえますか。",
           "kanji": "じゃあ、これ、ください。カードで 払えますか。",
           "romaji": "Jaa, kore, kudasai. Kaado de haraemasu ka?",
@@ -3327,8 +3327,8 @@
       "dialogues": [
         {
           "speaker": "A",
-          "roleJa": "りょうた",
-          "roleEn": "Ryota",
+          "roleJa": "けんじ",
+          "roleEn": "Kenji",
           "kana": "しゅうまつは どうでしたか。",
           "kanji": "週末は どうでしたか。",
           "romaji": "Shuumatsu wa dou deshita ka?",
@@ -3336,8 +3336,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "ともだちと うみに いきました。とても たのしかったです！",
           "kanji": "友達と 海に 行きました。とても 楽しかったです！",
           "romaji": "Tomodachi to umi ni ikimashita. Totemo tanoshikatta desu!",
@@ -3345,8 +3345,8 @@
         },
         {
           "speaker": "A",
-          "roleJa": "りょうた",
-          "roleEn": "Ryota",
+          "roleJa": "けんじ",
+          "roleEn": "Kenji",
           "kana": "いいですね！なにを たべましたか。",
           "kanji": "いいですね！何を 食べましたか。",
           "romaji": "Ii desu ne! Nani o tabemashita ka?",
@@ -3354,8 +3354,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "おいしい シーフードを たべました。",
           "kanji": "おいしい シーフードを 食べました。",
           "romaji": "Oishii shiifuudo o tabemashita.",
@@ -3459,8 +3459,8 @@
       "dialogues": [
         {
           "speaker": "A",
-          "roleJa": "りょうた",
-          "roleEn": "Ryota",
+          "roleJa": "けんじ",
+          "roleEn": "Kenji",
           "kana": "つぎの りょこうは どこに いきたいですか。",
           "kanji": "次の 旅行は どこに 行きたいですか。",
           "romaji": "Tsugi no ryokou wa doko ni ikitai desu ka?",
@@ -3468,8 +3468,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "つぎは きょうとに いきたいです。",
           "kanji": "次は 京都に 行きたいです。",
           "romaji": "Tsugi wa Kyouto ni ikitai desu.",
@@ -3477,8 +3477,8 @@
         },
         {
           "speaker": "A",
-          "roleJa": "りょうた",
-          "roleEn": "Ryota",
+          "roleJa": "けんじ",
+          "roleEn": "Kenji",
           "kana": "きょうとで なにを したいですか。",
           "kanji": "京都で 何を したいですか。",
           "romaji": "Kyouto de nani o shitai desu ka?",
@@ -3486,8 +3486,8 @@
         },
         {
           "speaker": "B",
-          "roleJa": "リオ",
-          "roleEn": "Rio",
+          "roleJa": "さくら",
+          "roleEn": "Sakura",
           "kana": "おてらを みて、まっちゃを のみたいです！",
           "kanji": "お寺を 見て、抹茶を 飲みたいです！",
           "romaji": "Otera o mite, matcha o nomitai desu!",

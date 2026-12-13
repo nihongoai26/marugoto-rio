@@ -1,6 +1,6 @@
-# MARUGOTO+ A1 — Rio Edition
+# MARUGOTO+ 入門 A1
 
-オンライン日本語レッスン用の **Marugoto+ Starter A1 完全クローン（Rio Edition）** です。  
+オンライン日本語レッスン用の **まるごと+ 入門 A1（MARUGOTO+ Starter A1）** です。  
 公開サイト URL: https://nihongoai26.github.io/marugoto-rio/
 
 ## ファイル構成
