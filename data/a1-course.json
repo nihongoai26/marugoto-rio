@@ -3690,5 +3690,729 @@
       ],
       "image": "assets/img/topic9.jpg"
     }
+  ],
+  "grammarGuide": [
+    {
+      "id": "g01",
+      "topicNumber": 1,
+      "lessonId": "L3",
+      "topicLabel": "Topic 1–2 · あいさつ・わたし",
+      "title": "[A] は [B] です / じゃありません",
+      "meaningEn": "A is / is not B",
+      "formula": [
+        {
+          "text": "A（トピック）",
+          "role": "noun"
+        },
+        {
+          "text": "は",
+          "role": "particle"
+        },
+        {
+          "text": "B（名詞）",
+          "role": "noun2"
+        },
+        {
+          "text": "です / じゃありません",
+          "role": "verb"
+        }
+      ],
+      "explanationJa": "話題の「A」を助詞「は（wa）」で提示し、文末に丁寧な「です」を置きます。否定は「じゃありません（または じゃないです）」です。",
+      "enDiff": "英語の be動詞（is/am/are）は主語のすぐ後に来ますが、日本語の「です」は必ず文のいちばん最後。人称変化（am/is/are）や冠詞（a/an）も一切不要です。",
+      "examples": [
+        {
+          "kanji": "私は さくら です。",
+          "kana": "わたしは さくら です。",
+          "romaji": "Watashi wa Sakura desu.",
+          "en": "I am Sakura."
+        },
+        {
+          "kanji": "けんじさんは 学生 です。",
+          "kana": "けんじさんは がくせい です。",
+          "romaji": "Kenji-san wa gakusei desu.",
+          "en": "Kenji is a student."
+        },
+        {
+          "kanji": "私は 先生 じゃありません。",
+          "kana": "わたしは せんせい じゃありません。",
+          "romaji": "Watashi wa sensei ja arimasen.",
+          "en": "I am not a teacher."
+        }
+      ],
+      "drill": {
+        "prompt": "空欄に入る助詞を選んでください：　わたし （　　） にほんじん です。",
+        "promptEn": "I am Japanese.",
+        "choices": [
+          "は",
+          "を",
+          "に",
+          "で"
+        ],
+        "answerIndex": 0,
+        "explainJa": "文のトピック（主語）を示すときは助詞「は（発音は wa）」を使います。"
+      }
+    },
+    {
+      "id": "g02",
+      "topicNumber": 2,
+      "lessonId": "L3",
+      "topicLabel": "Topic 2 · わたし",
+      "title": "[A] の [B]",
+      "meaningEn": "B of A / A's B",
+      "formula": [
+        {
+          "text": "A（所有・所属）",
+          "role": "noun"
+        },
+        {
+          "text": "の",
+          "role": "particle"
+        },
+        {
+          "text": "B（中心の名詞）",
+          "role": "noun2"
+        }
+      ],
+      "explanationJa": "名詞と名詞をつなぎ、所属・所有・種類を表します。「にほんご の せんせい（日本語の先生）」のように後ろの名詞を修飾します。",
+      "enDiff": "英語の「of」と語順が逆になります。teacher of Japanese → にほんご の せんせい（修飾する言葉が必ず前）。",
+      "examples": [
+        {
+          "kanji": "私は 東京大学の 学生 です。",
+          "kana": "わたしは とうきょうだいがくの がくせい です。",
+          "romaji": "Watashi wa Toukyou Daigaku no gakusei desu.",
+          "en": "I am a student of the University of Tokyo."
+        },
+        {
+          "kanji": "これは さくらさんの かばん です。",
+          "kana": "これは さくらさんの かばん です。",
+          "romaji": "Kore wa Sakura-san no kaban desu.",
+          "en": "This is Sakura's bag."
+        }
+      ],
+      "drill": {
+        "prompt": "「日本語の先生」を日本語で言うと？　にほんご （　　） せんせい",
+        "promptEn": "a Japanese language teacher",
+        "choices": [
+          "は",
+          "の",
+          "を",
+          "が"
+        ],
+        "answerIndex": 1,
+        "explainJa": "名詞＋名詞をつなぐときは「の」を使います（にほんご の せんせい）。"
+      }
+    },
+    {
+      "id": "g03",
+      "topicNumber": 2,
+      "lessonId": "L4",
+      "topicLabel": "Topic 2 · わたし",
+      "title": "[場所] に 住んでいます",
+      "meaningEn": "live in [place]",
+      "formula": [
+        {
+          "text": "場所（地名）",
+          "role": "place"
+        },
+        {
+          "text": "に",
+          "role": "particle"
+        },
+        {
+          "text": "住んでいます",
+          "role": "verb"
+        }
+      ],
+      "explanationJa": "現在住んでいる場所を伝える定番表現です。場所の後ろには必ず助詞「に」を付け、「すんでいます（住んでいる状態）」で結びます。",
+      "enDiff": "英語は現在形「I live in Osaka」ですが、日本語は状態を表す「〜ています（住んでいます）」を使うのがポイントです。",
+      "examples": [
+        {
+          "kanji": "大阪に 住んでいます。",
+          "kana": "おおさかに すんでいます。",
+          "romaji": "Oosaka ni sunde imasu.",
+          "en": "I live in Osaka."
+        },
+        {
+          "kanji": "家族と 横浜に 住んでいます。",
+          "kana": "かぞくと よこはまに すんでいます。",
+          "romaji": "Kazoku to Yokohama ni sunde imasu.",
+          "en": "I live in Yokohama with my family."
+        }
+      ],
+      "drill": {
+        "prompt": "空欄に合う形は？　きょうと （　　） すんでいます。",
+        "promptEn": "I live in Kyoto.",
+        "choices": [
+          "で",
+          "を",
+          "に",
+          "へ"
+        ],
+        "answerIndex": 2,
+        "explainJa": "「住んでいます」は存在・居住点を示す動詞なので、場所には「で」ではなく「に」を使います。"
+      }
+    },
+    {
+      "id": "g04",
+      "topicNumber": 3,
+      "lessonId": "L5",
+      "topicLabel": "Topic 3 · たべもの",
+      "title": "[N] が 好きです / あまり 好きじゃないです",
+      "meaningEn": "like N / don't like N very much",
+      "formula": [
+        {
+          "text": "好きなモノ（N）",
+          "role": "noun"
+        },
+        {
+          "text": "が",
+          "role": "particle"
+        },
+        {
+          "text": "好きです",
+          "role": "verb"
+        }
+      ],
+      "explanationJa": "好み・得意不得意の対象には助詞「が」を使います。「あまり〜じゃないです」で柔らかく控えめに否定できます。",
+      "enDiff": "英語の「like」は動詞ですが、日本語の「すき（好き）」はな形容詞。そのため目的語の「を」ではなく、対象を示す「が」を使います。",
+      "examples": [
+        {
+          "kanji": "私は 魚が 好きです。",
+          "kana": "わたしは さかなが すきです。",
+          "romaji": "Watashi wa sakana ga suki desu.",
+          "en": "I like fish."
+        },
+        {
+          "kanji": "甘いものは あまり 好きじゃないです。",
+          "kana": "あまいものは あまり すきじゃないです。",
+          "romaji": "Amai mono wa amari suki ja nai desu.",
+          "en": "I don't like sweet things very much."
+        }
+      ],
+      "drill": {
+        "prompt": "正しい助詞を選んでください：　わたしは ラーメン （　　） すきです。",
+        "promptEn": "I like ramen.",
+        "choices": [
+          "を",
+          "が",
+          "に",
+          "で"
+        ],
+        "answerIndex": 1,
+        "explainJa": "「好きです」「嫌いです」の前は「を」ではなく必ず「が」を使います。"
+      }
+    },
+    {
+      "id": "g05",
+      "topicNumber": 3,
+      "lessonId": "L6",
+      "topicLabel": "Topic 3 · たべもの",
+      "title": "[N] を [数] ください",
+      "meaningEn": "Please give me [number] of N",
+      "formula": [
+        {
+          "text": "ほしいモノ（N）",
+          "role": "noun"
+        },
+        {
+          "text": "を",
+          "role": "particle"
+        },
+        {
+          "text": "数（ひとつ・ふたつ）",
+          "role": "accent"
+        },
+        {
+          "text": "ください",
+          "role": "verb"
+        }
+      ],
+      "explanationJa": "カフェやレストラン、買い物で最も使う注文フレーズです。数量詞（ひとつ・ふたつ・みっつ）は「を」の後ろにそのまま置きます。",
+      "enDiff": "英語は「two coffees」と数が名詞の前ですが、日本語は「コーヒー を ふたつ」のように助詞「を」の後ろに数を置くのが自然です。",
+      "examples": [
+        {
+          "kanji": "アイスコーヒーを 一つ ください。",
+          "kana": "あいすこーひーを ひとつ ください。",
+          "romaji": "Aisu koohii o hitotsu kudasai.",
+          "en": "One iced coffee, please."
+        },
+        {
+          "kanji": "チーズケーキを 二つ お願いします。",
+          "kana": "ちーずけーきを ふたつ おねがいします。",
+          "romaji": "Chiizukeeki o futatsu onegaishimasu.",
+          "en": "Two cheesecakes, please."
+        }
+      ],
+      "drill": {
+        "prompt": "カフェでコーヒーを2つ注文するときは？　コーヒー （　　） ふたつ ください。",
+        "promptEn": "Two coffees, please.",
+        "choices": [
+          "が",
+          "に",
+          "を",
+          "で"
+        ],
+        "answerIndex": 2,
+        "explainJa": "「〜をください」で欲しいモノ（目的語）を指定します。"
+      }
+    },
+    {
+      "id": "g06",
+      "topicNumber": 4,
+      "lessonId": "L7",
+      "topicLabel": "Topic 4 · いえ",
+      "title": "[場所] に [N] が あります / います",
+      "meaningEn": "There is / are N in [place]",
+      "formula": [
+        {
+          "text": "場所",
+          "role": "place"
+        },
+        {
+          "text": "に",
+          "role": "particle"
+        },
+        {
+          "text": "モノ・人（N）",
+          "role": "noun"
+        },
+        {
+          "text": "が",
+          "role": "particle"
+        },
+        {
+          "text": "あります / います",
+          "role": "verb"
+        }
+      ],
+      "explanationJa": "部屋や街に何があるかを説明する基本構文。モノ・植物には「あります」、人・動物には「います」を使い分けます。",
+      "enDiff": "英語はどちらも「There is / are」1つですが、日本語は「生き物（います）」と「モノ（あります）」を明確に区別します。",
+      "examples": [
+        {
+          "kanji": "部屋に エアコンが 二つ あります。",
+          "kana": "へやに えあこんが ふたつ あります。",
+          "romaji": "Heya ni eakon ga futatsu arimasu.",
+          "en": "There are two air conditioners in the room."
+        },
+        {
+          "kanji": "家に ねこが います。",
+          "kana": "いえに ねこが います。",
+          "romaji": "Ie ni neko ga imasu.",
+          "en": "There is a cat at home."
+        }
+      ],
+      "drill": {
+        "prompt": "正しい動詞を選んでください：　こうえんに いぬが （　　）。",
+        "promptEn": "There is a dog in the park.",
+        "choices": [
+          "あります",
+          "います",
+          "です",
+          "します"
+        ],
+        "answerIndex": 1,
+        "explainJa": "犬は動物（生き物）なので「あります」ではなく「います」を使います。"
+      }
+    },
+    {
+      "id": "g07",
+      "topicNumber": 4,
+      "lessonId": "L8",
+      "topicLabel": "Topic 4 · いえ",
+      "title": "[N1] は [N2] の [上・下・中・となり] に あります",
+      "meaningEn": "N1 is [on/under/in/next to] N2",
+      "formula": [
+        {
+          "text": "探すモノ（N1）",
+          "role": "noun"
+        },
+        {
+          "text": "は",
+          "role": "particle"
+        },
+        {
+          "text": "基準（N2）の 位置",
+          "role": "place"
+        },
+        {
+          "text": "に",
+          "role": "particle"
+        },
+        {
+          "text": "あります",
+          "role": "verb"
+        }
+      ],
+      "explanationJa": "特定のモノがどこにあるかを説明する構文です。上（うえ）・下（した）・中（なか）・となり（隣）を「の」でつなぎます。",
+      "enDiff": "英語の前置詞（in / on / under）は名詞の前に置きますが、日本語の位置名詞は「かばん の なか」のように名詞の後ろに置きます。",
+      "examples": [
+        {
+          "kanji": "本は かばんの 中に あります。",
+          "kana": "ほんは かばんの なかに あります。",
+          "romaji": "Hon wa kaban no naka ni arimasu.",
+          "en": "The book is inside the bag."
+        },
+        {
+          "kanji": "スマホは テーブルの 上に あります。",
+          "kana": "すまほは てーぶるの うえに あります。",
+          "romaji": "Sumaho wa teeburu no ue ni arimasu.",
+          "en": "The smartphone is on the table."
+        }
+      ],
+      "drill": {
+        "prompt": "「かぎは テーブルの 上に あります」の空欄は？　かぎは テーブル （　　） うえに あります。",
+        "promptEn": "The key is on the table.",
+        "choices": [
+          "に",
+          "の",
+          "を",
+          "で"
+        ],
+        "answerIndex": 1,
+        "explainJa": "基準の名詞（テーブル）と位置名詞（うえ）は「の」でつなぎます。"
+      }
+    },
+    {
+      "id": "g08",
+      "topicNumber": 5,
+      "lessonId": "L9",
+      "topicLabel": "Topic 5 · せいかつ",
+      "title": "[時間] に [V-ます] / [時間] から [時間] まで",
+      "meaningEn": "do V at [time] / from [time] to [time]",
+      "formula": [
+        {
+          "text": "時刻・曜日",
+          "role": "accent"
+        },
+        {
+          "text": "に",
+          "role": "particle"
+        },
+        {
+          "text": "動詞（V-ます）",
+          "role": "verb"
+        }
+      ],
+      "explanationJa": "「7時に」「月曜日に」など具体的な数字・曜日には「に」を付けます。「きょう・あした・まいにち」には「に」は不要です。",
+      "enDiff": "英語では at 7:00 / on Monday / in May と前置詞が変わりますが、日本語はぜんぶ助詞「に」1つでOK！",
+      "examples": [
+        {
+          "kanji": "毎朝 7時に 起きます。",
+          "kana": "まいあさ しちじに おきます。",
+          "romaji": "Maiasa shichiji ni okimasu.",
+          "en": "I wake up at 7:00 every morning."
+        },
+        {
+          "kanji": "仕事は 9時から 5時まで です。",
+          "kana": "しごとは くじから ごじまで です。",
+          "romaji": "Shigoto wa kuji kara goji made desu.",
+          "en": "Work is from 9:00 to 5:00."
+        }
+      ],
+      "drill": {
+        "prompt": "空欄に入る助詞は？　8じはん （　　） いえを でます。",
+        "promptEn": "I leave home at 8:30.",
+        "choices": [
+          "で",
+          "を",
+          "に",
+          "は"
+        ],
+        "answerIndex": 2,
+        "explainJa": "具体的な時刻（8時半）には「に」を付けます。"
+      }
+    },
+    {
+      "id": "g09",
+      "topicNumber": 6,
+      "lessonId": "L11",
+      "topicLabel": "Topic 6 · やすみのひ",
+      "title": "よく / ときどき / あまり [V-ません]",
+      "meaningEn": "often / sometimes / not very often",
+      "formula": [
+        {
+          "text": "頻度の副詞",
+          "role": "accent"
+        },
+        {
+          "text": "目的語 を",
+          "role": "noun"
+        },
+        {
+          "text": "V-ます / V-ません",
+          "role": "verb"
+        }
+      ],
+      "explanationJa": "習慣の頻度を表します。「よく」「ときどき」は肯定、「あまり」「ぜんぜん」は必ず否定形（〜ません）とセットで使います。",
+      "enDiff": "英語の「not very often」は否定語 not と一緒に使いますが、日本語では「あまり」だけで後ろが必ず否定形になる呼応ルールがあります。",
+      "examples": [
+        {
+          "kanji": "休みの日に よく 映画を 見ます。",
+          "kana": "やすみのひに よく えいがを みます。",
+          "romaji": "Yasumi no hi ni yoku eiga o mimasu.",
+          "en": "I often watch movies on my days off."
+        },
+        {
+          "kanji": "あまり テレビを 見ません。",
+          "kana": "あまり てれびを みません。",
+          "romaji": "Amari terebi o mimasen.",
+          "en": "I don't watch TV very often."
+        }
+      ],
+      "drill": {
+        "prompt": "正しい組み合わせは？　わたしは あまり コーヒーを （　　）。",
+        "promptEn": "I don't drink coffee very often.",
+        "choices": [
+          "のみます",
+          "のみません",
+          "のみました",
+          "のみましょう"
+        ],
+        "answerIndex": 1,
+        "explainJa": "「あまり」は必ず否定形（〜ません）とペアで使います。"
+      }
+    },
+    {
+      "id": "g10",
+      "topicNumber": 6,
+      "lessonId": "L12",
+      "topicLabel": "Topic 6 · やすみのひ",
+      "title": "いっしょに [V-ませんか] / [V-ましょう]",
+      "meaningEn": "Won't you V together? / Let's V",
+      "formula": [
+        {
+          "text": "いっしょに",
+          "role": "accent"
+        },
+        {
+          "text": "目的語 を",
+          "role": "noun"
+        },
+        {
+          "text": "V-ませんか / V-ましょう",
+          "role": "verb"
+        }
+      ],
+      "explanationJa": "「V-ませんか」は相手の都合を気遣う丁寧な誘い、「V-ましょう」は「いいですね、行きましょう！」と応じたり提案する表現です。",
+      "enDiff": "英語の「Why don't we...? / Would you like to...?」に相当。日本語の「V-ませんか」は否定の疑問形にすることで丁寧さと配慮を示します。",
+      "examples": [
+        {
+          "kanji": "いっしょに ランチを 食べませんか。",
+          "kana": "いっしょに らんちを たべませんか。",
+          "romaji": "Issho ni ranchi o tabemasen ka.",
+          "en": "Won't you have lunch together?"
+        },
+        {
+          "kanji": "いいですね！ 行きましょう。",
+          "kana": "いいですね！ いきましょう。",
+          "romaji": "Ii desu ne! Ikimashou.",
+          "en": "Sounds great! Let's go."
+        }
+      ],
+      "drill": {
+        "prompt": "友だちを丁寧にカフェへ誘うときは？　いっしょに コーヒーを （　　）。",
+        "promptEn": "Won't you drink coffee together?",
+        "choices": [
+          "のみませんか",
+          "のみましたか",
+          "のみません",
+          "のんでいます"
+        ],
+        "answerIndex": 0,
+        "explainJa": "丁寧な誘いには「V-ませんか（のみませんか）」を使います。"
+      }
+    },
+    {
+      "id": "g11",
+      "topicNumber": 7,
+      "lessonId": "L13",
+      "topicLabel": "Topic 7 · まち",
+      "title": "[手段] で 行きます / 歩いて 行きます",
+      "meaningEn": "go by [transport] / go on foot",
+      "formula": [
+        {
+          "text": "交通手段（電車・バス）",
+          "role": "place"
+        },
+        {
+          "text": "で",
+          "role": "particle"
+        },
+        {
+          "text": "行きます / 来ます",
+          "role": "verb"
+        }
+      ],
+      "explanationJa": "乗り物や道具などの「手段」には助詞「で」を使います。ただし徒歩のときだけは「で」を付けず「歩いて（あるいて）」と言います。",
+      "enDiff": "英語の「by train / by bus」の「by」が助詞「で」に当たります。「on foot」だけが例外になる点も英語とそっくりです！",
+      "examples": [
+        {
+          "kanji": "地下鉄で 会社へ 行きます。",
+          "kana": "ちかてつで かいしゃへ いきます。",
+          "romaji": "Chikatetsu de kaisha e ikimasu.",
+          "en": "I go to work by subway."
+        },
+        {
+          "kanji": "駅から 歩いて 5分 です。",
+          "kana": "えきから あるいて ごふん です。",
+          "romaji": "Eki kara aruite gofun desu.",
+          "en": "It's a 5-minute walk from the station."
+        }
+      ],
+      "drill": {
+        "prompt": "空欄に入る助詞は？　しんかんせん （　　） きょうとへ いきます。",
+        "promptEn": "I go to Kyoto by Shinkansen.",
+        "choices": [
+          "に",
+          "を",
+          "で",
+          "が"
+        ],
+        "answerIndex": 2,
+        "explainJa": "電車・バス・新幹線などの交通手段には「で」を使います。"
+      }
+    },
+    {
+      "id": "g12",
+      "topicNumber": 8,
+      "lessonId": "L15",
+      "topicLabel": "Topic 8 · かいもの",
+      "title": "[N] が ほしいです / [V-たいです]",
+      "meaningEn": "I want N / I want to V",
+      "formula": [
+        {
+          "text": "V（ます語幹）",
+          "role": "noun"
+        },
+        {
+          "text": "たいです",
+          "role": "verb"
+        }
+      ],
+      "explanationJa": "モノが欲しいときは「[N] が ほしいです」、動作をしたいときは動詞の「ます」を取って「たいです（食べます→食べたいです）」にします。",
+      "enDiff": "英語はどちらも「want / want to」ですが、日本語はモノ＝「ほしいです」、動作＝「V-たいです」と2つを使い分けます。",
+      "examples": [
+        {
+          "kanji": "新しい カメラが ほしいです。",
+          "kana": "あたらしい かめらが ほしいです。",
+          "romaji": "Atarashii kamera ga hoshii desu.",
+          "en": "I want a new camera."
+        },
+        {
+          "kanji": "日本で おすしを 食べたいです。",
+          "kana": "にほんで おすしを たべたいです。",
+          "romaji": "Nihon de osushi o tabetai desu.",
+          "en": "I want to eat sushi in Japan."
+        }
+      ],
+      "drill": {
+        "prompt": "「京都へ行きたいです」の正しい形は？　きょうとへ （　　）。",
+        "promptEn": "I want to go to Kyoto.",
+        "choices": [
+          "いくたいです",
+          "いきたいです",
+          "いっほしいです",
+          "いきますたい"
+        ],
+        "answerIndex": 1,
+        "explainJa": "「いきます」の「ます」を取って「たいです」を付けるので「いきたいです」になります。"
+      }
+    },
+    {
+      "id": "g13",
+      "topicNumber": 8,
+      "lessonId": "L16",
+      "topicLabel": "Topic 8 · かいもの",
+      "title": "これ / それ / あれ は いくらですか",
+      "meaningEn": "How much is this / that?",
+      "formula": [
+        {
+          "text": "これ / それ / あれ",
+          "role": "noun"
+        },
+        {
+          "text": "は",
+          "role": "particle"
+        },
+        {
+          "text": "いくらですか",
+          "role": "verb"
+        }
+      ],
+      "explanationJa": "話し手に近い＝「これ」、聞き手に近い＝「それ」、両方から遠い＝「あれ」。後ろに名詞を付けるときは「この・その・あの＋名詞」に変わります。",
+      "enDiff": "英語は this / that の2段階ですが、日本語は「こ（自分）・そ（相手）・あ（遠い）」の3段階（コソアド体系）です。",
+      "examples": [
+        {
+          "kanji": "これは いくらですか。",
+          "kana": "これは いくらですか。",
+          "romaji": "Kore wa ikura desu ka.",
+          "en": "How much is this?"
+        },
+        {
+          "kanji": "その 黒い かばんを 見せてください。",
+          "kana": "その くろい かばんを みせてください。",
+          "romaji": "Sono kuroi kaban o misete kudasai.",
+          "en": "Please show me that black bag (near you)."
+        }
+      ],
+      "drill": {
+        "prompt": "店員さんの手元にある帽子を指して聞くときは？　（　　） ぼうしは いくらですか。",
+        "promptEn": "How much is that hat (near you)?",
+        "choices": [
+          "それ",
+          "その",
+          "あれ",
+          "これ"
+        ],
+        "answerIndex": 1,
+        "explainJa": "聞き手（店員さん）の近くで、後ろに名詞（ぼうし）が続くので「その」を使います。"
+      }
+    },
+    {
+      "id": "g14",
+      "topicNumber": 9,
+      "lessonId": "L17",
+      "topicLabel": "Topic 9 · やすみのひ2",
+      "title": "[V-ました] / い形容詞 〜かったです",
+      "meaningEn": "Past tense for verbs & i-adjectives",
+      "formula": [
+        {
+          "text": "い形容詞（い除去）",
+          "role": "noun"
+        },
+        {
+          "text": "かったです",
+          "role": "verb"
+        }
+      ],
+      "explanationJa": "動詞の過去形は「ます → ました」、い形容詞の過去形は末尾の「い」を取って「かったです（おいしい → おいしかったです）」にします。",
+      "enDiff": "英語は形容詞自体は変えず be動詞を was/were にしますが、日本語は形容詞そのものが「たのしい → たのしかったです」と変化します。",
+      "examples": [
+        {
+          "kanji": "きのう 友だちと 映画を 見ました。",
+          "kana": "きのう ともだちと えいがを みました。",
+          "romaji": "Kinou tomodachi to eiga o mimashita.",
+          "en": "I watched a movie with a friend yesterday."
+        },
+        {
+          "kanji": "日本の 料理は とても おいしかったです。",
+          "kana": "にほんの りょうりは とても おいしかったです。",
+          "romaji": "Nihon no ryouri wa totemo oishikatta desu.",
+          "en": "Japanese food was very delicious."
+        }
+      ],
+      "drill": {
+        "prompt": "「たのしい（楽しい）」の過去形はどれ？　りょこうは とても （　　）。",
+        "promptEn": "The trip was very fun.",
+        "choices": [
+          "たのしいでした",
+          "たのしかったです",
+          "たのしました",
+          "たのしいかったです"
+        ],
+        "answerIndex": 1,
+        "explainJa": "い形容詞は末尾の「い」を取って「かったです」を付けます（たのしい → たのしかったです）。"
+      }
+    }
   ]
 }
