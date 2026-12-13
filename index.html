@@ -721,6 +721,7 @@
 
     /* ===== Official Step Header (Step 1 Practice / Step 2 Challenge) ===== */
     .step-section {
+      scroll-margin-top: 86px;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -1289,9 +1290,9 @@
       .mod-tile-title { font-size: 14px; }
       .mod-tile-art { height: 64px; font-size: 28px; }
       .intro-pills-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .topic-hero-banner { padding: 14px 16px; }
+      .topic-hero-banner { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px 16px; }
       .thb-right { text-align: left; min-width: 0; }
-      .step-section { padding: 16px 14px 20px; }
+      .step-section { scroll-margin-top: 108px; padding: 16px 14px 20px; }
       .line-card { flex-direction: column; align-items: stretch; }
       .line-actions { justify-content: flex-end; }
       .line-jp { font-size: 18px; }
