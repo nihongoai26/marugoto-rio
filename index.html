@@ -3,393 +3,1395 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MARUGOTO+ A1 — Rio Edition</title>
+  <title>MARUGOTO+ A1 — Rio Edition | 日本のことばと文化</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e24585'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='26' font-weight='900' fill='white' font-family='sans-serif'%3E%E3%81%BE%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f7f6f2;
+      --bg: #fcfcf8;
       --surface: #ffffff;
-      --surface-2: #f1efe9;
-      --ink: #1e2430;
-      --muted: #5f697a;
-      --border: #e3dfd5;
-      --accent: #d9483b;
-      --accent-soft: #fdece9;
-      --indigo: #3949ab;
-      --indigo-soft: #eef0fb;
+      --surface-soft: #f6f7f2;
+      --surface-blue: #f0f6fc;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --ink: #222934;
+      --muted: #5f6b7a;
+      --pink: #e24585;
+      --pink-soft: #fdf0f5;
+      --pink-bar: #f48fb1;
+      --pink-bar-hover: #ec6d98;
+      --cyan: #0089a7;
+      --cyan-soft: #e6f6fa;
+      --coral: #e6513a;
+      --coral-soft: #fef0ed;
+      --step-blue: #0d47a1;
+      --step-blue-soft: #e8f0fe;
       --teal: #0f766e;
-      --teal-soft: #e6f6f4;
-      --amber: #b45309;
+      --teal-soft: #e6f7f5;
+      --amber: #d97706;
       --amber-soft: #fef3c7;
-      --violet: #6d28d9;
-      --violet-soft: #f3e8ff;
-      --sky: #0369a1;
-      --sky-soft: #e0f2fe;
-      --rose: #be123c;
-      --rose-soft: #ffe4e6;
       --radius: 14px;
-      --shadow: 0 4px 18px rgba(30, 36, 48, 0.06);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --font-sans: "Noto Sans JP", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+      --font-round: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+      font-family: var(--font-sans);
       background: var(--bg);
       color: var(--ink);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    button, input, textarea, select { font-family: inherit; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px 64px; }
 
-    /* Header */
-    header.topbar {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(255,255,255,0.92);
+    button, input, select, textarea { font-family: inherit; }
+
+    /* ===== Top Header (Official Marugoto+ style) ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-    .topbar-inner {
-      max-width: 1120px; margin: 0 auto; padding: 12px 18px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-badge {
-      background: var(--accent); color: #fff; font-weight: 800; font-size: 13px;
-      padding: 5px 10px; border-radius: 8px; letter-spacing: 0.04em;
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      flex-shrink: 0;
     }
-    .brand-title { font-weight: 800; font-size: 17px; }
-    .brand-sub { font-size: 12px; color: var(--muted); }
-    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .pill-status {
-      font-size: 11px; padding: 4px 9px; border-radius: 999px;
-      background: var(--teal-soft); color: var(--teal); font-weight: 600;
+    .marugoto-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--pink);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-round);
+      font-weight: 800;
+      font-size: 11px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(226, 69, 133, 0.28);
     }
-    .pill-status.fallback { background: var(--amber-soft); color: var(--amber); }
-    .btn {
-      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
-      padding: 7px 13px; border-radius: 10px; font-size: 13px; font-weight: 600;
-      cursor: pointer; transition: 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
     }
-    .btn:hover { background: var(--surface-2); }
-    .btn.primary { background: var(--indigo); color: #fff; border-color: var(--indigo); }
-    .btn.primary:hover { filter: brightness(1.06); }
-    .btn.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .btn.teal { background: var(--teal); color: #fff; border-color: var(--teal); }
-    .btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .btn.sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
-    .count-badge {
-      background: var(--accent); color: #fff; border-radius: 999px;
-      padding: 1px 7px; font-size: 11px; font-weight: 700;
+    .brand-kicker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .a1-pill {
+      display: inline-block;
+      background: var(--pink);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .brand-main {
+      font-family: var(--font-round);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #2f3542;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .brand-main .plus {
+      color: var(--pink);
+      font-size: 14px;
+      vertical-align: super;
+      margin-left: 1px;
+    }
+    .brand-edition {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--step-blue);
+      margin-left: 6px;
+      background: var(--step-blue-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      vertical-align: middle;
+    }
+    .header-desc {
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 360px;
+      line-height: 1.45;
+      display: block;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
-    /* Teacher Mode Dock */
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .btn:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn.sm { padding: 6px 12px; font-size: 12.5px; }
+    .btn.primary { background: var(--step-blue); border-color: var(--step-blue); color: #fff; }
+    .btn.primary:hover { background: #0a3880; }
+    .btn.pink { background: var(--pink); border-color: var(--pink); color: #fff; }
+    .btn.pink:hover { background: #c93372; }
+    .btn.pink-outline { background: #fff; border: 2px solid var(--pink); color: var(--pink); }
+    .btn.pink-outline:hover { background: var(--pink-soft); }
+    .btn.teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .count-badge {
+      background: var(--pink);
+      color: #fff;
+      border-radius: 999px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===== Container ===== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* ===== Teacher Dock (Collapsible) ===== */
     #teacherDock {
       display: none;
-      margin: 16px 0 8px;
-      background: #181c26; color: #f3f4f6;
-      border-radius: var(--radius); padding: 18px;
-      box-shadow: var(--shadow);
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
     }
     #teacherDock.open { display: block; }
-    .teacher-grid { display: grid; grid-template-columns: 1.1fr 1.2fr; gap: 16px; }
-    @media (max-width: 820px) { .teacher-grid { grid-template-columns: 1fr; } }
+    .teacher-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .data-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+    .data-pill.fallback { background: rgba(245, 158, 11, 0.25); color: #fcd34d; }
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
     .teacher-card {
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 12px; padding: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 14px;
     }
-    .teacher-card h3 { margin: 0 0 8px; font-size: 14px; color: #fcd34d; display: flex; justify-content: space-between; align-items: center; }
+    .teacher-card h4 { margin: 0 0 8px; font-size: 13.5px; color: #93c5fd; }
     .ratio-bar {
-      height: 14px; border-radius: 999px; overflow: hidden; background: #374151;
-      display: flex; margin: 8px 0;
+      display: flex;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.12);
+      margin: 8px 0 10px;
     }
-    .ratio-student { background: #10b981; transition: width 0.3s; }
-    .ratio-teacher { background: #f59e0b; transition: width 0.3s; }
-    .phrase-item {
-      background: rgba(255,255,255,0.08); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px;
-    }
-    .phrase-item:last-child { margin-bottom: 0; }
+    .ratio-student { background: #10b981; transition: width 0.25s; }
+    .ratio-teacher { background: #f59e0b; transition: width 0.25s; }
     .teacher-btn {
-      background: #374151; color: #fff; border: 1px solid rgba(255,255,255,0.18);
-      padding: 5px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; font-weight: 600;
+      background: rgba(255,255,255,0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    .teacher-btn:hover { background: #4b5563; }
+    .teacher-btn:hover { background: rgba(255,255,255,0.18); }
     .teacher-btn.on { background: #10b981; border-color: #10b981; color: #052e16; }
-    .json-editor-wrap { margin-top: 14px; }
-    .json-editor-wrap textarea {
-      width: 100%; min-height: 220px; border-radius: 10px; border: 1px solid #374151;
-      background: #0f172a; color: #e2e8f0; padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px; line-height: 1.5; resize: vertical;
+    .phrase-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      background: rgba(255,255,255,0.05);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+    }
+    #inlineJsonArea {
+      width: 100%;
+      min-height: 140px;
+      margin-top: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
     }
 
-    /* 7-Module 2-Row Grid */
-    .module-nav { margin: 18px 0 22px; display: flex; flex-direction: column; gap: 10px; }
-    .module-row { display: grid; gap: 10px; }
-    .module-row.row-1 { grid-template-columns: repeat(4, 1fr); }
-    .module-row.row-2 { grid-template-columns: repeat(3, 1fr); }
-    @media (max-width: 760px) {
-      .module-row.row-1, .module-row.row-2 { grid-template-columns: repeat(2, 1fr); }
+    /* ===== HOME VIEW: Official Marugoto+ Section Heading ===== */
+    .section-title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 4px 0 18px;
     }
-    .mod-card {
-      background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius);
-      padding: 13px 14px; text-align: left; cursor: pointer; transition: 0.16s ease;
-      display: flex; align-items: center; gap: 11px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    .section-title-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .mod-card:hover { transform: translateY(-1px); border-color: #cbd5e1; }
-    .mod-card.active { border-color: var(--mod-color, var(--indigo)); background: var(--mod-bg, var(--indigo-soft)); }
-    .mod-icon {
-      width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
-      font-size: 19px; flex-shrink: 0; background: var(--mod-bg, var(--indigo-soft)); color: var(--mod-color, var(--indigo));
+    .section-title-left::before {
+      content: "";
+      display: block;
+      width: 5px;
+      height: 24px;
+      border-radius: 3px;
+      background: var(--pink);
     }
-    .mod-title { font-weight: 800; font-size: 14px; line-height: 1.25; }
-    .mod-sub { font-size: 11.5px; color: var(--muted); }
+    .section-title-left h1, .section-title-left h2 {
+      margin: 0;
+      font-family: var(--font-round);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--pink);
+      letter-spacing: 0.01em;
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
 
-    /* Cards & Layout */
-    .panel {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    /* ===== HOME VIEW: Topic 1–9 Color Cards (Official Marugoto+ faithful) ===== */
+    .topic-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 34px;
     }
-    .section-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-    .section-head h2 { margin: 0; font-size: 20px; }
-    .lesson-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px;
+    .topic-card {
+      background: var(--surface);
+      border: 3px solid var(--tc, #b71c1c);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .topic-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .tc-head {
+      padding: 14px 16px 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .tc-num-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      color: var(--tc);
+      flex-shrink: 0;
+    }
+    .tc-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+    .tc-num {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 0.95;
+    }
+    .tc-titles {
+      min-width: 0;
+      padding-top: 2px;
+    }
+    .tc-ja {
+      font-family: var(--font-round);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--tc);
+      line-height: 1.25;
+    }
+    .tc-en {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--tc);
+      opacity: 0.85;
+      line-height: 1.3;
+    }
+    .tc-visual {
+      height: 104px;
+      background: var(--tc-bg, #fef2f2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(0,0,0,0.04);
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+    }
+    .tc-visual-emoji {
+      font-size: 46px;
+      line-height: 1;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.08));
+      z-index: 1;
+    }
+    .tc-visual-deco {
+      position: absolute;
+      inset: 0;
+      opacity: 0.14;
+      background-image: radial-gradient(var(--tc) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+    }
+    .tc-lessons {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .tc-lesson-btn {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background: var(--tc);
+      color: #fff;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: filter 0.15s ease, transform 0.12s ease;
+    }
+    .tc-lesson-btn:hover { filter: brightness(1.09); transform: translateX(2px); }
+    .tc-l-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      opacity: 0.92;
+      letter-spacing: 0.03em;
+    }
+    .tc-l-ja {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .tc-l-en {
+      font-size: 11.5px;
+      opacity: 0.88;
+      line-height: 1.25;
+    }
+    .video-chip {
+      background: rgba(255, 255, 255, 0.24);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* ===== HOME VIEW: Lower Modules (Official 2x2 Cyan + Tall Coral + Wide Intro) ===== */
+    .home-lower-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.15fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .mod-tile {
+      background: #fff;
+      border: 3px solid var(--cyan);
+      border-radius: 16px;
+      padding: 14px 16px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .mod-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .mod-tile.culture-tile {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+      border-color: var(--coral);
+      justify-content: space-between;
+    }
+    .mod-tile-title {
+      font-family: var(--font-round);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--cyan);
+      line-height: 1.25;
+    }
+    .mod-tile.culture-tile .mod-tile-title { color: var(--coral); font-size: 18px; }
+    .mod-tile-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .mod-tile-art {
+      width: 100%;
+      height: 84px;
+      border-radius: 10px;
+      background: var(--cyan-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+    .mod-tile.culture-tile .mod-tile-art {
+      height: 100%;
+      min-height: 190px;
+      background: linear-gradient(135deg, #fff1f2 0%, #ffedd5 55%, #fef3c7 100%);
+      color: var(--coral);
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px;
+    }
+
+    /* Official Wide Introduction Box */
+    .intro-wide-box {
+      background: #fff;
+      border: 3px solid var(--cyan);
+      border-radius: 16px;
+      padding: 16px 18px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .intro-wide-title {
+      font-family: var(--font-round);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+    .intro-pills-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .intro-pill-btn {
+      background: #fff;
+      border: 2.5px solid var(--ic, var(--cyan));
+      color: var(--ic, var(--cyan));
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.3;
+    }
+    .intro-pill-btn:hover {
+      background: var(--ic);
+      color: #fff;
+    }
+
+    /* ===== SUBPAGE: Breadcrumb Bar (Official pink ribbon) ===== */
+    .breadcrumb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .crumb-ribbon {
+      display: inline-flex;
+      align-items: center;
+      background: var(--pink);
+      color: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .crumb-home {
+      background: #c93372;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .crumb-home:hover { background: #b12560; }
+    .crumb-cur {
+      padding: 7px 14px;
+      white-space: nowrap;
+    }
+    .crumb-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== Topic Banner (Official Can-do8 style) ===== */
+    .topic-hero-banner {
+      background: linear-gradient(135deg, var(--tc-bg, #eff6ff) 0%, #ffffff 70%);
+      border: 2px solid var(--tc, #0d47a1);
+      border-left: 8px solid var(--tc, #0d47a1);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .thb-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .thb-num-wrap {
+      color: var(--tc);
+      text-align: center;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .thb-num-label { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; }
+    .thb-num { font-family: "Plus Jakarta Sans", sans-serif; font-size: 40px; font-weight: 800; }
+    .thb-topic-ja { font-family: var(--font-round); font-size: 20px; font-weight: 800; color: var(--tc); }
+    .thb-topic-en { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .thb-right {
+      flex: 1;
+      min-width: 260px;
+      text-align: right;
+    }
+    .cando-tag {
+      display: inline-block;
+      background: var(--tc);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .thb-lesson-title {
+      font-family: var(--font-round);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+    .thb-cando-ja { font-size: 14px; font-weight: 700; color: var(--tc); }
+    .thb-cando-en { font-size: 12.5px; color: var(--muted); }
+
+    /* ===== Select Can-do Drawer (Official pink bar) ===== */
+    .select-cando-bar {
+      width: 100%;
+      background: var(--pink-bar);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       margin-bottom: 18px;
+      transition: background 0.15s;
     }
-    .lesson-pill {
-      border: 1px solid var(--border); background: var(--surface); border-radius: 10px;
-      padding: 9px 11px; text-align: left; cursor: pointer; transition: 0.15s;
+    .select-cando-bar:hover { background: var(--pink-bar-hover); }
+    .lesson-drawer {
+      background: #fff;
+      border: 2px solid var(--pink-bar);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: -10px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
     }
-    .lesson-pill:hover { border-color: var(--indigo); }
-    .lesson-pill.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
-    .lesson-pill .lp-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; opacity: 0.85; font-weight: 700; }
-    .lesson-pill .lp-title { font-size: 13px; font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .video-badge { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; }
+    .drawer-item {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .drawer-item:hover { border-color: var(--pink); background: var(--pink-soft); }
+    .drawer-item.active { border-color: var(--tc, var(--step-blue)); background: var(--tc-bg, #eff6ff); }
+    .drawer-item-top { font-size: 11px; font-weight: 800; color: var(--tc, var(--muted)); }
+    .drawer-item-title { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.35; }
 
-    /* Lesson Header & Can-do */
-    .lesson-banner {
-      background: linear-gradient(135deg, #eef2ff 0%, #fff7ed 100%);
-      border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px;
+    /* ===== Official Step Header (Step 1 Practice / Step 2 Challenge) ===== */
+    .step-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
     }
-    .cando-box {
-      margin-top: 8px; background: rgba(255,255,255,0.85); border-left: 4px solid var(--accent);
-      padding: 8px 12px; border-radius: 6px; font-size: 13.5px;
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 2.5px solid var(--tc, var(--step-blue));
+      margin-bottom: 20px;
+    }
+    .step-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .step-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--tc, var(--step-blue));
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .step-circle span:first-child { font-size: 11px; opacity: 0.92; }
+    .step-circle span:last-child { font-size: 20px; font-family: "Plus Jakarta Sans", sans-serif; }
+    .step-title {
+      font-family: var(--font-round);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--tc, var(--step-blue));
+      margin: 0;
+    }
+    .step-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
     }
 
-    /* Sub-tabs */
-    .subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-    .subtab {
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
-      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    /* ===== Practice Top Split: Video/Scene Left + Official Checkbox Controls Right ===== */
+    .practice-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+      margin-bottom: 22px;
     }
-    .subtab.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
-
-    /* Video Slot */
-    .video-slot {
-      border: 1px dashed #cbd5e1; background: #f8fafc; border-radius: 12px; padding: 14px; margin-bottom: 16px;
+    .scene-box {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #111827;
     }
+    .scene-poster {
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, var(--tc-bg, #eff6ff) 0%, #ffffff 55%, var(--tc-bg, #eff6ff) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+    .scene-poster-emoji { font-size: 56px; line-height: 1; margin-bottom: 10px; }
+    .scene-poster-title {
+      font-family: var(--font-round);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .scene-poster-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
     .video-frame-wrap {
-      position: relative; width: 100%; padding-top: 56.25%; background: #0f172a;
-      border-radius: 10px; overflow: hidden; margin-top: 10px;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
     }
     .video-frame-wrap iframe, .video-frame-wrap video {
-      position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
-    .cue-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .cue-bar {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .teacher-video-input {
+      background: #fefce8;
+      border-top: 1px dashed #eab308;
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .teacher-video-input input {
+      flex: 1;
+      min-width: 180px;
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 12px;
+    }
 
-    /* Practice Controls & Dialogue */
-    .control-bar {
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-      background: var(--surface-2); padding: 12px; border-radius: 12px; margin-bottom: 14px;
+    /* Official-style Right Control Panel */
+    .marugoto-controls {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
-    .ctrl-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; padding-right: 8px; border-right: 1px solid var(--border); }
-    .ctrl-group:last-child { border-right: 0; }
-    .ctrl-label { font-size: 11px; font-weight: 700; color: var(--muted); margin-right: 2px; }
-    .dialogue-list { display: flex; flex-direction: column; gap: 10px; }
+    .mc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .mc-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .mc-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 120px;
+    }
+    .mc-label small { display: block; font-size: 11px; color: var(--muted); font-weight: 500; }
+    .mc-checks {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pink-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s;
+    }
+    .pink-check.checked {
+      border-color: var(--pink);
+      background: var(--pink-soft);
+      color: #9d174d;
+    }
+    .pink-box {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 2px solid var(--pink);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #fff;
+      line-height: 1;
+    }
+    .pink-check.checked .pink-box { background: var(--pink); }
+
+    /* ===== Dialogue Lines ===== */
+    .dialogue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
     .line-card {
-      border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      background: var(--surface); transition: 0.15s;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.16s ease;
     }
-    .line-card.speaking { border-color: var(--indigo); background: var(--indigo-soft); box-shadow: 0 0 0 2px rgba(57,73,171,0.18); }
-    .line-card.user-turn { border-color: var(--accent); background: var(--accent-soft); }
+    .line-card.speaking {
+      border-color: var(--step-blue);
+      background: #eff6ff;
+      box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.12);
+    }
+    .line-card.user-turn {
+      border-color: var(--pink);
+      background: var(--pink-soft);
+      box-shadow: 0 0 0 3px rgba(226, 69, 133, 0.15);
+    }
     .spk-badge {
-      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; margin-right: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
     }
-    .spk-A { background: var(--indigo-soft); color: var(--indigo); }
-    .spk-B { background: var(--teal-soft); color: var(--teal); }
-    .line-jp { font-size: 17px; font-weight: 700; margin: 4px 0 2px; }
-    .line-en { font-size: 12.5px; color: var(--muted); }
-    .blurred { filter: blur(6px); user-select: none; cursor: pointer; }
-    .blurred:hover { filter: blur(0); }
+    .spk-A { background: #e0e7ff; color: #1e3a8a; }
+    .spk-B { background: #d1fae5; color: #065f46; }
+    .line-jp {
+      font-family: var(--font-round);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.45;
+      transition: filter 0.2s;
+    }
+    .line-sub {
+      font-size: 13px;
+      color: var(--step-blue);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .line-en {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .blurred {
+      filter: blur(7px);
+      user-select: none;
+    }
+    .line-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
 
-    /* Challenge POV */
+    /* Official Pink NEXT STEP Bar */
+    .next-step-bar {
+      width: 100%;
+      background: var(--pink-bar);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.25;
+      margin: 18px 0 4px;
+      transition: background 0.15s;
+    }
+    .next-step-bar:hover { background: var(--pink-bar-hover); }
+
+    /* ===== Step 2 Challenge (Bright, Clean POV Stage) ===== */
     .pov-stage {
-      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
-      color: #f8fafc; border-radius: 16px; padding: 24px; text-align: center;
+      background: linear-gradient(180deg, #f5f8ff 0%, #ffffff 100%);
+      border: 2px solid #c7d7f4;
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .pov-meta {
+      display: inline-block;
+      background: var(--step-blue-soft);
+      color: var(--step-blue);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .pov-scene-title {
+      font-family: var(--font-round);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 10px 0 16px;
     }
     .pov-bubble {
-      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 14px; padding: 16px; max-width: 640px; margin: 14px auto;
+      max-width: 620px;
+      margin: 0 auto 18px;
+      background: #fff;
+      border: 2px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
     }
-    .countdown-wrap { margin: 18px auto; width: 124px; height: 124px; position: relative; }
+    .pov-npc-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--step-blue);
+      margin-bottom: 4px;
+    }
+    .pov-npc-text {
+      font-family: var(--font-round);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .pov-npc-en {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .countdown-wrap {
+      position: relative;
+      width: 116px;
+      height: 116px;
+      margin: 0 auto 16px;
+    }
     .countdown-num {
-      position: absolute; inset: 0; display: grid; place-items: center;
-      font-size: 38px; font-weight: 900; color: #fbbf24;
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--step-blue);
     }
+    .countdown-num.urgent { color: #dc2626; }
     .pov-reveal {
-      background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.4);
-      border-radius: 10px; padding: 12px; max-width: 560px; margin: 12px auto 0; text-align: left;
+      max-width: 620px;
+      margin: 12px auto 0;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-left: 5px solid var(--teal);
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 14px;
     }
 
-    /* Vocab & Kana & Intro */
-    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+    /* ===== Cards, Grids, Pitch SVG, Kana Table ===== */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .pitch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
     .vocab-card {
-      border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px; background: var(--surface);
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
     }
-    .kana-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    .kana-table th, .kana-table td { border: 1px solid var(--border); padding: 8px; text-align: center; }
-    .kana-cell { cursor: pointer; border-radius: 8px; transition: 0.12s; }
-    .kana-cell:hover { background: var(--indigo-soft); }
-    .kana-big { font-size: 22px; font-weight: 800; display: block; }
-    .kana-romaji { font-size: 11px; color: var(--muted); }
-    .mora-boxes { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
-    .mora-box {
-      min-width: 38px; height: 38px; border-radius: 9px; background: var(--indigo-soft); color: var(--indigo);
-      font-weight: 800; font-size: 16px; display: grid; place-items: center; border: 1px solid #c7d2fe;
+    .pitch-card {
+      background: #fff;
+      border: 2px solid #dbeafe;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .sov-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
-    .sov-chip { padding: 6px 11px; border-radius: 8px; font-weight: 700; font-size: 13px; background: var(--surface-2); border: 1px solid var(--border); }
-    .sov-chip.v { background: var(--accent-soft); color: var(--accent); border-color: #fecaca; }
+    .pitch-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pitch-card-title {
+      font-family: var(--font-round);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--step-blue);
+      line-height: 1.3;
+    }
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .subtab {
+      border: 2px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s;
+    }
+    .subtab:hover { border-color: var(--cyan); color: var(--cyan); }
+    .subtab.active { background: var(--cyan); border-color: var(--cyan); color: #fff; }
 
-    /* Modal (MY LIST) */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 60;
-      display: none; place-items: center; padding: 18px;
+    .sov-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0;
     }
-    .modal-backdrop.open { display: grid; }
+    .sov-chip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .sov-chip.v {
+      background: var(--pink-soft);
+      border-color: #f9a8d4;
+      color: #9d174d;
+    }
+    .mora-boxes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .mora-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--cyan-soft);
+      border: 1.5px solid #99d5e3;
+      color: var(--cyan);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .kana-table-wrap { overflow-x: auto; }
+    .kana-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 6px;
+    }
+    .kana-cell {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .kana-cell:hover { border-color: var(--pink); background: var(--pink-soft); transform: translateY(-1px); }
+    .kana-big { display: block; font-family: var(--font-round); font-size: 24px; font-weight: 800; line-height: 1.2; }
+    .kana-romaji { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+
+    /* ===== Footer ===== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: #fff;
+      padding: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer-brand {
+      font-family: var(--font-round);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--coral);
+      margin-bottom: 6px;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    /* ===== Modal & Toast ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: var(--surface); border-radius: 16px; max-width: 720px; width: 100%;
-      max-height: 85vh; overflow: auto; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px 22px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
     }
     .toast {
-      position: fixed; bottom: 20px; right: 20px; z-index: 80;
-      background: #111827; color: #fff; padding: 10px 16px; border-radius: 10px;
-      font-size: 13px; font-weight: 600; opacity: 0; transform: translateY(10px);
-      transition: 0.2s; pointer-events: none;
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 80;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ===== Responsive (Tablet & Mobile 390px) ===== */
+    @media (max-width: 980px) {
+      .header-desc { display: none; }
+      .topic-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .home-lower-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mod-tile.culture-tile { grid-column: 1 / span 2; grid-row: auto; }
+      .mod-tile.culture-tile .mod-tile-art { min-height: 110px; }
+      .intro-pills-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .practice-stage { grid-template-columns: 1fr; }
+      .pitch-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        padding: 10px 14px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .marugoto-circle { width: 38px; height: 38px; font-size: 9.5px; }
+      .brand-main { font-size: 16px; }
+      .brand-edition { display: none; }
+      .header-actions { width: 100%; justify-content: flex-end; }
+      .btn { padding: 7px 12px; font-size: 12px; }
+      .container { padding: 16px 14px 48px; }
+      .topic-cards-grid { grid-template-columns: 1fr; gap: 14px; }
+      .home-lower-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .mod-tile { padding: 12px 10px; }
+      .mod-tile-title { font-size: 14px; }
+      .mod-tile-art { height: 64px; font-size: 28px; }
+      .intro-pills-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topic-hero-banner { padding: 14px 16px; }
+      .thb-right { text-align: left; min-width: 0; }
+      .step-section { padding: 16px 14px 20px; }
+      .line-card { flex-direction: column; align-items: stretch; }
+      .line-actions { justify-content: flex-end; }
+      .line-jp { font-size: 18px; }
+      .pov-npc-text { font-size: 19px; }
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-badge">MARUGOTO+ A1</span>
-        <div>
-          <div class="brand-title" id="siteTitle">MARUGOTO+ A1 — Rio Edition</div>
-          <div class="brand-sub" id="siteSubtitle">Starter A1 · Topic 1–9 (全18課)</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand-link" id="homeLogoBtn" title="HOMEへ戻る">
+        <div class="marugoto-circle"><span>まる</span><span>ごと+</span></div>
+        <div class="brand-text-wrap">
+          <div class="brand-kicker">
+            <span>日本のことばと文化</span>
+            <span class="a1-pill">入門 A1</span>
+          </div>
+          <div class="brand-main">
+            MARUGOTO<span class="plus">Plus</span><span class="brand-edition">Rio Edition</span>
+          </div>
         </div>
+      </button>
+
+      <div class="header-desc" id="headerDesc">
+        Starter A1 (Topic 1–9 / All 18 Lessons) — Practice roleplay, 5-sec POV Challenge, Pitch SVG &amp; MY LIST.
       </div>
-      <div class="top-actions">
-        <span id="dataStatus" class="pill-status">読込中...</span>
-        <button class="btn" id="openMyListBtn">⭐ まるごとのことば MY LIST <span class="count-badge" id="myListCount">0</span></button>
+
+      <div class="header-actions">
+        <button class="btn pink-outline" id="openMyListBtn">
+          ⭐ MY LIST <span class="count-badge" id="myListCount">0</span>
+        </button>
         <button class="btn" id="toggleTeacherBtn">🎓 Teacher Mode</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Teacher Mode Dock -->
+    <!-- Teacher Mode Dock (hidden by default for clean student experience) -->
     <section id="teacherDock" aria-label="Teacher Mode">
+      <div class="teacher-top-bar">
+        <strong style="font-size:15px;">🎓 Teacher Mode — 講師コントロール &amp; JSONエディタ</strong>
+        <span id="dataStatus" class="data-pill">読込中...</span>
+      </div>
       <div class="teacher-grid">
         <div class="teacher-card">
-          <h3>
-            <span>🎯 生徒 60 : 講師 40 発話ガイド</span>
-            <span id="ratioReadout">目標 60% / 40%</span>
-          </h3>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h4>⏱ 発話比率トラッカー（目標 60:40）</h4>
+            <span id="ratioReadout" style="font-size:12px; color:#cbd5e1;">目標 60% / 40%</span>
+          </div>
           <div class="ratio-bar">
             <div class="ratio-student" id="ratioStudentBar" style="width:60%"></div>
             <div class="ratio-teacher" id="ratioTeacherBar" style="width:40%"></div>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin:10px 0;">
-            <button class="teacher-btn" id="timerStudentBtn">🗣️ 生徒発話中 (<span id="secStudent">0</span>s)</button>
-            <button class="teacher-btn" id="timerTeacherBtn">👨‍🏫 講師発話中 (<span id="secTeacher">0</span>s)</button>
-            <button class="teacher-btn" id="timerPauseBtn">⏸ 一時停止</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="teacher-btn" id="timerStudentBtn">🗣️ 生徒 (<span id="secStudent">0</span>s)</button>
+            <button class="teacher-btn" id="timerTeacherBtn">👨‍🏫 講師 (<span id="secTeacher">0</span>s)</button>
+            <button class="teacher-btn" id="timerPauseBtn">⏸ 停止</button>
             <button class="teacher-btn" id="timerResetBtn">↺ リセット</button>
           </div>
-          <ul id="ratioTips" style="margin:6px 0 0; padding-left:18px; font-size:12px; color:#d1d5db;"></ul>
+          <ul id="ratioTips" style="margin:8px 0 0; padding-left:18px; font-size:12px; color:#cbd5e1;"></ul>
         </div>
+
         <div class="teacher-card">
-          <h3><span>⚡ 訂正3フレーズ即コピー</span></h3>
+          <h4>💬 フィードバック定型フレーズ</h4>
           <div id="correctionPhrasesBox"></div>
         </div>
-      </div>
-      <div class="teacher-card json-editor-wrap">
-        <h3>
-          <span>🛠️ インライン JSON 編集（data/a1-course.json）</span>
-          <span style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button class="teacher-btn on" id="applyJsonBtn">即時プレビュー反映</button>
-            <button class="teacher-btn" id="copyJsonBtn">JSONをコピー</button>
-            <button class="teacher-btn" id="downloadJsonBtn">a1-course.json 保存</button>
-          </span>
-        </h3>
-        <textarea id="inlineJsonArea" spellcheck="false"></textarea>
+
+        <div class="teacher-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <h4 style="margin:0;">📦 コースJSON即時編集</h4>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button class="teacher-btn on" id="applyJsonBtn">即時反映</button>
+              <button class="teacher-btn" id="copyJsonBtn">コピー</button>
+              <button class="teacher-btn" id="downloadJsonBtn">保存</button>
+            </div>
+          </div>
+          <textarea id="inlineJsonArea" spellcheck="false"></textarea>
+        </div>
       </div>
     </section>
 
-    <!-- 7 Modules 2-Row Navigation -->
-    <nav class="module-nav" aria-label="7モジュール">
-      <div class="module-row row-1">
-        <button class="mod-card active" data-mod="topic" style="--mod-color:var(--accent);--mod-bg:var(--accent-soft);">
-          <div class="mod-icon">🗣️</div>
-          <div><div class="mod-title">Topic・Can-do</div><div class="mod-sub">Topic 1–9 / 全18課</div></div>
-        </button>
-        <button class="mod-card" data-mod="culture" style="--mod-color:var(--teal);--mod-bg:var(--teal-soft);">
-          <div class="mod-icon">🏮</div>
-          <div><div class="mod-title">せいかつとぶんか</div><div class="mod-sub">Life &amp; Culture</div></div>
-        </button>
-        <button class="mod-card" data-mod="grammar" style="--mod-color:var(--indigo);--mod-bg:var(--indigo-soft);">
-          <div class="mod-icon">📐</div>
-          <div><div class="mod-title">ぶんぽう</div><div class="mod-sub">Grammar A1</div></div>
-        </button>
-        <button class="mod-card" data-mod="kanji" style="--mod-color:var(--amber);--mod-bg:var(--amber-soft);">
-          <div class="mod-icon">漢</div>
-          <div><div class="mod-title">かんじ</div><div class="mod-sub">Starter Kanji</div></div>
-        </button>
-      </div>
-      <div class="module-row row-2">
-        <button class="mod-card" data-mod="hiragana" style="--mod-color:var(--rose);--mod-bg:var(--rose-soft);">
-          <div class="mod-icon">あ</div>
-          <div><div class="mod-title">ひらがな</div><div class="mod-sub">50音＋音声再生</div></div>
-        </button>
-        <button class="mod-card" data-mod="katakana" style="--mod-color:var(--sky);--mod-bg:var(--sky-soft);">
-          <div class="mod-icon">ア</div>
-          <div><div class="mod-title">カタカナ</div><div class="mod-sub">外来語・カフェ頻出</div></div>
-        </button>
-        <button class="mod-card" data-mod="intro" style="--mod-color:var(--violet);--mod-bg:var(--violet-soft);">
-          <div class="mod-icon">🧭</div>
-          <div><div class="mod-title">イントロダクション</div><div class="mod-sub">5タブ：SOV・かみ・拍・ピッチSVG</div></div>
-        </button>
-      </div>
-    </nav>
-
-    <!-- Main Dynamic Workspace -->
-    <section id="appView" class="panel"></section>
+    <!-- Main Dynamic View -->
+    <div id="appView"></div>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand" onclick="openMyList()">まるごとのことば MY LIST</div>
+    <div>MARUGOTO+ A1 — Rio Edition · Starter A1 (Topic 1–9 / 18 Lessons) · <span id="footerDataInfo">JSON Driven</span></div>
+  </footer>
 
   <!-- MY LIST Modal -->
   <div class="modal-backdrop" id="myListModal">
     <div class="modal-box">
-      <div class="section-head">
-        <div>
-          <h2 style="margin:0;">⭐ まるごとのことば MY LIST</h2>
-          <div style="font-size:12.5px; color:var(--muted);">レッスン中に登録した単語を復習できます（ブラウザ自動保存）</div>
-        </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <h3 style="margin:0; font-family:var(--font-round); color:var(--pink);">⭐ まるごとのことば MY LIST</h3>
         <button class="btn sm" id="closeMyListBtn">✕ とじる</button>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-        <input id="vocabSearchInput" placeholder="全18課のことばを検索 (日本語 / English)..." style="flex:1; min-width:200px; padding:8px 10px; border:1px solid var(--border); border-radius:9px;" />
-        <button class="btn sm" id="toggleMyListOnlyBtn">⭐ MY LISTのみ表示</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <input id="vocabSearchInput" placeholder="全18課のことばを検索 (日本語 / English)..." style="flex:1; min-width:200px; padding:8px 12px; border:1.5px solid var(--border-strong); border-radius:999px; font-size:13px;" />
+        <button class="btn sm" id="toggleMyListOnlyBtn">⭐ MY LISTのみ</button>
         <button class="btn sm" id="toggleFlashHideBtn">🙈 英語訳を隠す</button>
       </div>
       <div id="myListContent" class="vocab-grid"></div>
@@ -399,25 +1401,36 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    /* Official-inspired distinct topic palette (Topic 1 to 9) */
+    const TOPIC_META = {
+      1: { color: "#b71c1c", bg: "#fef2f2", romaji: "Nihongo", emoji: "✏️" },
+      2: { color: "#0d47a1", bg: "#eff6ff", romaji: "Watashi", emoji: "🪪" },
+      3: { color: "#2e7d32", bg: "#f0fdf4", romaji: "Tabemono", emoji: "☕" },
+      4: { color: "#d84315", bg: "#fff7ed", romaji: "Ie", emoji: "🏠" },
+      5: { color: "#6a1b9a", bg: "#faf5ff", romaji: "Seikatsu", emoji: "⏰" },
+      6: { color: "#00695c", bg: "#f0fdfa", romaji: "Yasumi no hi 1", emoji: "🎸" },
+      7: { color: "#ad1457", bg: "#fdf2f8", romaji: "Machi", emoji: "⛩️" },
+      8: { color: "#283593", bg: "#eef2ff", romaji: "Kaimono", emoji: "🛍️" },
+      9: { color: "#c2410c", bg: "#fffbeb", romaji: "Yasumi no hi 2", emoji: "🚄" }
+    };
+
     const FALLBACK_COURSE = {
       meta: {
         title: "MARUGOTO+ A1 — Rio Edition",
-        subtitle: "Online Japanese Lesson Studio (Fallback Mode)",
+        subtitle: "Starter A1 · Topic 1–9 / All 18 Lessons",
         ratioGuide: {
           studentTarget: 60, teacherTarget: 40,
           tips: ["講師の説明は15秒以内にとどめる", "沈黙は3〜5秒待つ", "Practice → Challenge で発話量を最大化"]
         },
         correctionPhrases: [
-          { id: "recast", label: "自然な言い直し", ja: "いいですね！自然な日本語だと「＿＿＿」と言います。もういちど言ってみましょう。" },
-          { id: "pitch_mora", label: "拍・ピッチ微調整", ja: "ばっちり伝わりました！リズムを整えて「＿＿＿」と言ってみましょう。" },
-          { id: "praise_extend", label: "褒めて拡張", ja: "ナイスです！今の文に「＿＿＿」を足してみましょう。" }
+          { id: "recast", label: "自然な言い直し", ja: "いいですね！自然な日本語だと「＿＿＿」と言います。もういちど言ってみましょう。" }
         ]
       },
       introTabs: {
-        sov: { titleJa: "語順（SOV）", summaryJa: "日本語は主語(S)＋目的語(O)＋動詞(V)の順です。", examples: [{ en: "I drink coffee.", enParts: ["I (S)","drink (V)","coffee (O)"], jaParts: ["わたし は (S)","コーヒー を (O)","のみます (V)"], romaji: "Watashi wa koohii o nomimasu." }] },
-        homophones: { titleJa: "かみ同音異義語", summaryJa: "音の高さと漢字で意味が変わります。", groups: [{ reading: "かみ (kami)", items: [{ kanji: "紙", en: "Paper", pitch: "L-H", pattern: [0,1,0], example: "かみ が あります" }, { kanji: "髪", en: "Hair", pitch: "L-H", pattern: [0,1,0], example: "かみ が ながい" }, { kanji: "神", en: "God", pitch: "H-L", pattern: [1,0,0], example: "かみ さま" }] }] },
+        sov: { titleJa: "語順（SOV）", summaryJa: "日本語は主語(S)＋目的語(O)＋動詞(V)の順です。", examples: [{ en: "I drink coffee.", jaParts: ["わたし は (S)","コーヒー を (O)","のみます (V)"], romaji: "Watashi wa koohii o nomimasu." }] },
+        homophones: { titleJa: "かみ同音異義語", summaryJa: "音の高さと漢字で意味が変わります。", groups: [{ reading: "かみ (kami)", items: [{ kanji: "紙", en: "Paper", pitch: "L-H", example: "かみ が あります" }, { kanji: "髪", en: "Hair", pitch: "L-H", example: "かみ が ながい" }, { kanji: "神", en: "God", pitch: "H-L", example: "かみ さま" }] }] },
         mora: { titleJa: "拍（モーラ）", summaryJa: "等間隔の1拍リズム。", pairs: [{ a: { word: "おばさん", moras: ["お","ば","さ","ん"], en: "Aunt (4拍)" }, b: { word: "おばあさん", moras: ["お","ば","あ","さ","ん"], en: "Grandmother (5拍)" } }] },
-        pitch: { titleJa: "ピッチ高低SVG", summaryJa: "1拍目と2拍目の高さが必ず異なります。", patterns: [{ type: "平板型", desc: "低く始まり高く続く", word: "さくら", moras: ["さ","く","ら","が"], levels: [0,1,1,1], en: "Cherry blossom" }, { type: "頭高型", desc: "1拍目だけ高い", word: "いのち", moras: ["い","の","ち","が"], levels: [1,0,0,0], en: "Life" }] },
+        pitch: { titleJa: "ピッチ高低SVG", summaryJa: "1拍目と2拍目の高さが必ず異なります。", patterns: [{ type: "平板型 (Heiban)", desc: "低く始まり高く続く", word: "さくら", particle: "が", moras: ["さ","く","ら","が"], levels: [0,1,1,1], en: "Cherry blossom" }, { type: "頭高型 (Atamadaka)", desc: "1拍目だけ高い", word: "いのち", particle: "が", moras: ["い","の","ち","が"], levels: [1,0,0,0], en: "Life" }] },
         scripts: { titleJa: "3つの文字", summaryJa: "ひらがな・カタカナ・漢字の使い分け。", cards: [{ name: "ひらがな", role: "文法・助詞", sample: "わたし は すし を たべます。", color: "#e11d48" }] }
       },
       hiragana: [{ row: "あ行", chars: [["あ","a"],["い","i"],["う","u"],["え","e"],["お","o"]] }],
@@ -427,9 +1440,9 @@
           id: "L6", topicNumber: 3, topicJa: "たべもの", topicEn: "Food",
           titleJa: "どこで たべますか（カフェ注文）", titleKanji: "どこで 食べますか（カフェ注文）", titleRomaji: "Doko de tabemasu ka", titleEn: "Ordering at a Cafe",
           canDo: { ja: "カフェでサイズ・ホット/アイス・店内/持ち帰りを注文できる", en: "Order drinks at a cafe." },
-          videoSlot: { enabled: true, url: "", title: "L6 カフェ注文 実動画スロット", notes: "data/a1-course.json の L6.videoSlot.url に動画URLを設定してください。", cuePoints: [{ label: "0:00 入店", sec: 0 }] },
+          videoSlot: { enabled: true, url: "", title: "L6 カフェ注文 シーン", cuePoints: [{ label: "0:00 入店", sec: 0 }] },
           dialogues: [
-            { speaker: "A", roleJa: "てんいん", roleEn: "Staff", kana: "いらっしゃいませ！ごちゅうもんは おきまりですか。", kanji: "いらっしゃいませ！ご注文は お決まりですか。", romaji: "Irasshaimase! Gochuumon wa okimari desu ka?", en: "Welcome! Ready to order?" },
+            { speaker: "A", roleJa: "てんいん", roleEn: "Cafe Staff", kana: "いらっしゃいませ！ごちゅうもんは おきまりですか。", kanji: "いらっしゃいませ！ご注文は お決まりですか。", romaji: "Irasshaimase! Gochuumon wa okimari desu ka?", en: "Welcome! Are you ready to order?" },
             { speaker: "B", roleJa: "リオ", roleEn: "Rio", kana: "はい。カフェラテを ひとつ ください。", kanji: "はい。カフェラテを 一つ ください。", romaji: "Hai. Kaferate o hitotsu kudasai.", en: "Yes. One cafe latte, please." }
           ],
           challenge: { sceneTitle: "カフェ注文 (POV)", countdownSec: 5, turns: [{ npcJa: "いらっしゃいませ！ごちゅうもんを どうぞ。", npcKanji: "いらっしゃいませ！ご注文を どうぞ。", npcRomaji: "Irasshaimase! Gochuumon o douzo.", npcEn: "Your order please.", hintJa: "〇〇を ひとつ ください。", modelJa: "アイスコーヒーを ひとつ ください。", modelRomaji: "Aisu koohii o hitotsu kudasai." }] },
@@ -443,14 +1456,17 @@
 
     const state = {
       course: null,
-      activeMod: "topic",
+      activeMod: "home",
       activeLessonId: "L6",
-      lessonTab: "practice",
+      drawerOpen: false,
       introTab: "sov",
-      muteA: false,
-      muteB: false,
-      scriptMode: "all",
-      notation: "kanji",
+      hearA: true,
+      hearB: true,
+      seeA: true,
+      seeB: true,
+      showJp: true,
+      showKanaSub: true,
+      showRomaji: false,
       showEn: true,
       speed: 1.0,
       loopLineIdx: null,
@@ -501,12 +1517,17 @@
       state.userTurnIdx = null;
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       clearTimeout(state._playTimer);
+      clearInterval(state.chTimer);
       render();
     }
 
     function getLesson() {
       const list = state.course.lessons || [];
       return list.find(l => l.id === state.activeLessonId) || list[0];
+    }
+
+    function getTopicMeta(num) {
+      return TOPIC_META[num] || TOPIC_META[1];
     }
 
     function allVocab() {
@@ -549,7 +1570,7 @@
         showToast(`動画 ${sec}秒へジャンプ`);
         return;
       }
-      showToast(`目安タイムスタンプ: ${sec}秒（実MP4またはYouTube設定時に連動）`);
+      showToast(`目安チャプター: ${sec}秒（動画設定時に連動）`);
     }
 
     function playDialogueFrom(idx) {
@@ -564,7 +1585,7 @@
       }
       state.isPlayingAll = true;
       const line = lines[idx];
-      const muted = (line.speaker === "A" && state.muteA) || (line.speaker === "B" && state.muteB);
+      const muted = (line.speaker === "A" && !state.hearA) || (line.speaker === "B" && !state.hearB);
       if (muted) {
         state.speakingIdx = null;
         state.userTurnIdx = idx;
@@ -622,7 +1643,7 @@
           if (state.chCountdown <= 0) {
             state.chCountdown = 0;
             clearInterval(state.chTimer);
-            showToast("⏱️ タイムアップ！模範解答をチェックしよう");
+            showToast("⏱ タイムアップ！模範解答をチェックしよう");
           }
           render();
         }, 1000);
@@ -630,263 +1651,535 @@
     }
 
     function renderPitchSvg(moras, levels) {
-      const step = 62;
-      const w = Math.max(220, moras.length * step + 40);
-      const h = 92;
+      const step = 64;
+      const w = Math.max(240, moras.length * step + 40);
+      const h = 96;
       const pts = moras.map((m, i) => ({
-        x: 34 + i * step,
-        y: levels[i] ? 24 : 60,
+        x: 36 + i * step,
+        y: levels[i] ? 24 : 62,
         m,
         isParticle: i === moras.length - 1
       }));
       const poly = pts.map(p => `${p.x},${p.y}`).join(" ");
       return `
-        <svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px; height:auto; display:block;">
-          <line x1="16" y1="24" x2="${w-16}" y2="24" stroke="#e2e8f0" stroke-dasharray="4 4" />
-          <line x1="16" y1="60" x2="${w-16}" y2="60" stroke="#e2e8f0" stroke-dasharray="4 4" />
-          <polyline fill="none" stroke="#3949ab" stroke-width="3.5" points="${poly}" />
+        <svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px; height:auto; display:block; margin:4px auto 0;">
+          <text x="6" y="28" font-size="10" font-weight="700" fill="#94a3b8">H</text>
+          <text x="6" y="66" font-size="10" font-weight="700" fill="#94a3b8">L</text>
+          <line x1="22" y1="24" x2="${w-12}" y2="24" stroke="#e2e8f0" stroke-dasharray="4 4" />
+          <line x1="22" y1="62" x2="${w-12}" y2="62" stroke="#e2e8f0" stroke-dasharray="4 4" />
+          <polyline fill="none" stroke="#0d47a1" stroke-width="3.5" stroke-linejoin="round" points="${poly}" />
           ${pts.map(p => `
-            <circle cx="${p.x}" cy="${p.y}" r="8" fill="${p.isParticle ? '#fff' : '#3949ab'}" stroke="#3949ab" stroke-width="3" />
-            <text x="${p.x}" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="${p.isParticle ? '#64748b' : '#1e2430'}">${p.m}</text>
+            <circle cx="${p.x}" cy="${p.y}" r="8.5" fill="${p.isParticle ? '#ffffff' : '#0d47a1'}" stroke="#0d47a1" stroke-width="3" />
+            <text x="${p.x}" y="88" text-anchor="middle" font-size="15" font-weight="800" fill="${p.isParticle ? '#64748b' : '#1e293b'}">${p.m}</text>
           `).join("")}
         </svg>
       `;
     }
 
+    /* ===== HOME VIEW (Official Marugoto+ A1 Faithful) ===== */
+    function renderHomeView() {
+      const lessons = state.course.lessons || [];
+      const topicMap = new Map();
+      lessons.forEach(l => {
+        if (!topicMap.has(l.topicNumber)) {
+          topicMap.set(l.topicNumber, {
+            num: l.topicNumber,
+            ja: l.topicJa,
+            en: l.topicEn,
+            lessons: []
+          });
+        }
+        topicMap.get(l.topicNumber).lessons.push(l);
+      });
+
+      const topicCards = Array.from(topicMap.values())
+        .sort((a, b) => a.num - b.num)
+        .map(t => {
+          const meta = getTopicMeta(t.num);
+          return `
+            <article class="topic-card" style="--tc:${meta.color}; --tc-bg:${meta.bg};">
+              <div class="tc-head">
+                <div class="tc-num-wrap">
+                  <span class="tc-label">TOPIC</span>
+                  <span class="tc-num">${t.num}</span>
+                </div>
+                <div class="tc-titles">
+                  <div class="tc-ja">${t.ja}</div>
+                  <div class="tc-en"><em>${meta.romaji}</em> / ${t.en}</div>
+                </div>
+              </div>
+              <div class="tc-visual">
+                <div class="tc-visual-deco"></div>
+                <div class="tc-visual-emoji" aria-hidden="true">${meta.emoji}</div>
+              </div>
+              <div class="tc-lessons">
+                ${t.lessons.map(l => `
+                  <button class="tc-lesson-btn" onclick="openLesson('${l.id}')">
+                    <div class="tc-l-top">
+                      <span>Lesson ${l.id.replace('L', '')}</span>
+                      ${l.videoSlot && l.videoSlot.enabled ? '<span class="video-chip">🎬 動画</span>' : ''}
+                    </div>
+                    <div class="tc-l-ja">${l.titleJa}</div>
+                    <div class="tc-l-en">${l.titleEn}</div>
+                  </button>
+                `).join("")}
+              </div>
+            </article>
+          `;
+        }).join("");
+
+      return `
+        <div class="section-title-bar">
+          <div class="section-title-left">
+            <h1>Communication Activities</h1>
+          </div>
+          <span class="section-sub">Topic 1–9 · 全18課（レッスンを選んで Practice &amp; Challenge を開始）</span>
+        </div>
+
+        <section class="topic-cards-grid" aria-label="Topics 1 to 9">
+          ${topicCards}
+        </section>
+
+        <section class="home-lower-grid" aria-label="Study Modules">
+          <button class="mod-tile" onclick="openModule('grammar')">
+            <div>
+              <div class="mod-tile-title">Grammar</div>
+              <div class="mod-tile-sub">ぶんぽう (A1文法一覧)</div>
+            </div>
+            <div class="mod-tile-art">📐</div>
+          </button>
+
+          <button class="mod-tile" onclick="openModule('kanji')">
+            <div>
+              <div class="mod-tile-title">Kanji</div>
+              <div class="mod-tile-sub">かんじ (入門A1漢字)</div>
+            </div>
+            <div class="mod-tile-art">漢</div>
+          </button>
+
+          <button class="mod-tile culture-tile" onclick="openModule('culture')">
+            <div>
+              <div class="mod-tile-title">Life and Culture</div>
+              <div class="mod-tile-sub">せいかつとぶんか (Topic 1–9)</div>
+            </div>
+            <div class="mod-tile-art">
+              <div style="font-size:54px; line-height:1;">🌸🏮</div>
+              <div style="font-size:13px; font-weight:700; color:#9a3412;">日本の暮らし・マナー・文化コラム</div>
+            </div>
+          </button>
+
+          <button class="mod-tile" onclick="openModule('hiragana')">
+            <div>
+              <div class="mod-tile-title">Hiragana</div>
+              <div class="mod-tile-sub">ひらがな (50音＋音声)</div>
+            </div>
+            <div class="mod-tile-art">あ い う</div>
+          </button>
+
+          <button class="mod-tile" onclick="openModule('katakana')">
+            <div>
+              <div class="mod-tile-title">Katakana</div>
+              <div class="mod-tile-sub">カタカナ (外来語・カフェ)</div>
+            </div>
+            <div class="mod-tile-art">ア イ ウ</div>
+          </button>
+        </section>
+
+        <section class="intro-wide-box" aria-label="Introduction">
+          <div class="intro-wide-title">Introduction — 日本語のしくみ・発音・ピッチ高低SVG</div>
+          <div class="intro-pills-row">
+            <button class="intro-pill-btn" style="--ic:#e6513a;" onclick="openIntroTab('sov')">1. 語順 (SOV)</button>
+            <button class="intro-pill-btn" style="--ic:#0d47a1;" onclick="openIntroTab('homophones')">2. かみ同音異義語</button>
+            <button class="intro-pill-btn" style="--ic:#0089a7;" onclick="openIntroTab('mora')">3. 拍 (モーラ)</button>
+            <button class="intro-pill-btn" style="--ic:#6a1b9a;" onclick="openIntroTab('pitch')">4. ピッチ高低SVG</button>
+            <button class="intro-pill-btn" style="--ic:#b45309;" onclick="openIntroTab('scripts')">5. 3つの文字</button>
+          </div>
+        </section>
+      `;
+    }
+
+    /* ===== TOPIC / CAN-DO VIEW (Official can-do8.php Faithful) ===== */
     function renderTopicModule() {
       const lesson = getLesson();
       const lessons = state.course.lessons || [];
-      const pills = lessons.map(l => `
-        <button class="lesson-pill ${l.id === lesson.id ? 'active' : ''}" onclick="selectLesson('${l.id}')">
-          <div class="lp-top">
-            <span>T${l.topicNumber} · ${l.id}</span>
-            ${l.videoSlot && l.videoSlot.enabled ? '<span class="video-badge">🎬 動画</span>' : ''}
-          </div>
-          <div class="lp-title">${l.titleJa}</div>
-        </button>
-      `).join("");
+      const curIdx = lessons.findIndex(l => l.id === lesson.id);
+      const prevL = curIdx > 0 ? lessons[curIdx - 1] : null;
+      const nextL = curIdx < lessons.length - 1 ? lessons[curIdx + 1] : null;
+      const meta = getTopicMeta(lesson.topicNumber);
+      const isTeacher = $("teacherDock").classList.contains("open");
 
-      let inner = "";
-      if (state.lessonTab === "practice") {
-        const vs = lesson.videoSlot || {};
-        const showVideoSlot = vs.enabled || $("teacherDock").classList.contains("open");
-        const videoHtml = showVideoSlot ? `
-          <div class="video-slot">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <strong>🎬 ${vs.title || lesson.id + ' 実動画スロット'}</strong>
-              <span style="font-size:12px; color:var(--muted);">YouTube / Google Drive / MP4 URL 対応</span>
-            </div>
-            <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
-              <input id="quickVideoUrl" value="${vs.url || ''}" placeholder="https://youtu.be/... または Drive/MP4 URL を貼付して反映" style="flex:1; min-width:220px; padding:7px 10px; border:1px solid var(--border); border-radius:8px; font-size:12.5px;" />
-              <button class="btn sm primary" onclick="applyQuickVideoUrl()">動画をセット</button>
-            </div>
-            ${vs.url ? buildEmbedHtml(vs.url) : `<div style="margin-top:8px; font-size:12px; color:var(--muted);">${vs.notes || 'URLを貼るか data/a1-course.json の videoSlot.url に設定すると実動画が表示されます。'}</div>`}
-            ${(vs.cuePoints && vs.cuePoints.length) ? `<div class="cue-row">${vs.cuePoints.map(c => `<button class="btn sm" onclick="jumpCue(${c.sec})">⏱ ${c.label}</button>`).join("")}</div>` : ""}
-          </div>
-        ` : "";
+      const drawerHtml = state.drawerOpen ? `
+        <div class="lesson-drawer">
+          ${lessons.map(l => {
+            const tm = getTopicMeta(l.topicNumber);
+            return `
+              <button class="drawer-item ${l.id === lesson.id ? 'active' : ''}" style="--tc:${tm.color}; --tc-bg:${tm.bg};" onclick="openLesson('${l.id}')">
+                <div class="drawer-item-top">Topic ${l.topicNumber} · ${l.id} (${l.topicJa})</div>
+                <div class="drawer-item-title">${l.titleJa}</div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      ` : "";
 
-        const linesHtml = (lesson.dialogues || []).map((d, idx) => {
-          const textMain = state.notation === "kana" ? d.kana : state.notation === "romaji" ? d.romaji : d.kanji;
-          const hidden = (state.scriptMode === "all") ? false :
-                         (state.scriptMode === "hideAll") ? true :
-                         (state.scriptMode === "hideA" && d.speaker === "A") || (state.scriptMode === "hideB" && d.speaker === "B");
-          const isSpeaking = state.speakingIdx === idx;
-          const isTurn = state.userTurnIdx === idx;
-          const isLoop = state.loopLineIdx === idx;
-          return `
-            <div class="line-card ${isSpeaking ? 'speaking' : ''} ${isTurn ? 'user-turn' : ''}">
-              <div style="flex:1;">
-                <div>
-                  <span class="spk-badge spk-${d.speaker}">話者${d.speaker} · ${d.roleJa} (${d.roleEn})</span>
-                  ${isTurn ? '<span style="font-size:12px; font-weight:800; color:var(--accent);">🎤 あなたの発話ターン！</span>' : ''}
-                </div>
-                <div class="line-jp ${hidden ? 'blurred' : ''}">${textMain}</div>
-                ${state.showEn ? `<div class="line-en ${hidden ? 'blurred' : ''}">${d.en}</div>` : ''}
-              </div>
-              <div style="display:flex; gap:6px; flex-shrink:0;">
-                <button class="btn sm" onclick="speakJa('${d.kana.replace(/'/g,"\\'")}')">▶</button>
-                <button class="btn sm ${isLoop ? 'accent' : ''}" onclick="toggleLoopLine(${idx})">🔁 ${isLoop ? 'ループ中' : '1行ループ'}</button>
-              </div>
-            </div>
-          `;
-        }).join("");
+      /* Step 1: Video / Scene Stage */
+      const vs = lesson.videoSlot || {};
+      const sceneMedia = vs.url ? buildEmbedHtml(vs.url) : `
+        <div class="scene-poster" style="--tc-bg:${meta.bg};">
+          <div class="scene-poster-emoji">${meta.emoji}</div>
+          <div class="scene-poster-title">${lesson.titleKanji}</div>
+          <div class="scene-poster-sub">${lesson.titleEn}</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button class="btn primary" onclick="playDialogueFrom(0)">▶ 会話を通し再生</button>
+            ${state.isPlayingAll ? `<button class="btn" onclick="stopAudio()">⏹ 停止</button>` : ''}
+          </div>
+        </div>
+      `;
 
-        inner = `
-          ${videoHtml}
-          <div class="control-bar">
-            <div class="ctrl-group">
-              <button class="btn sm primary" onclick="playDialogueFrom(0)">▶ 通し再生</button>
-              <button class="btn sm" onclick="stopAudio()">⏹ 停止</button>
-            </div>
-            <div class="ctrl-group">
-              <span class="ctrl-label">ミュート:</span>
-              <button class="btn sm ${state.muteA ? 'accent' : ''}" onclick="state.muteA=!state.muteA;render()">🔇 話者A</button>
-              <button class="btn sm ${state.muteB ? 'accent' : ''}" onclick="state.muteB=!state.muteB;render()">🔇 話者B</button>
-            </div>
-            <div class="ctrl-group">
-              <span class="ctrl-label">スクリプト:</span>
-              <select class="btn sm" onchange="state.scriptMode=this.value;render()">
-                <option value="all" ${state.scriptMode==='all'?'selected':''}>すべて表示</option>
-                <option value="hideA" ${state.scriptMode==='hideA'?'selected':''}>話者Aを隠す</option>
-                <option value="hideB" ${state.scriptMode==='hideB'?'selected':''}>話者Bを隠す</option>
-                <option value="hideAll" ${state.scriptMode==='hideAll'?'selected':''}>すべて隠す</option>
-              </select>
-            </div>
-            <div class="ctrl-group">
-              <span class="ctrl-label">3表記:</span>
-              <button class="btn sm ${state.notation==='kana'?'active':''}" onclick="state.notation='kana';render()">かな</button>
-              <button class="btn sm ${state.notation==='kanji'?'active':''}" onclick="state.notation='kanji';render()">漢字</button>
-              <button class="btn sm ${state.notation==='romaji'?'active':''}" onclick="state.notation='romaji';render()">ローマ字</button>
-            </div>
-            <div class="ctrl-group">
-              <button class="btn sm ${state.speed===0.75?'teal':''}" onclick="state.speed=(state.speed===1.0?0.75:1.0);render()">🐢 ${state.speed}x</button>
-              <button class="btn sm ${state.showEn?'active':''}" onclick="state.showEn=!state.showEn;render()">EN訳</button>
-            </div>
-          </div>
-          <div class="dialogue-list">${linesHtml}</div>
-        `;
-      } else if (state.lessonTab === "challenge") {
-        const ch = lesson.challenge || { sceneTitle: "POV Challenge", countdownSec: 5, turns: [] };
-        const turn = ch.turns[state.chTurnIdx] || ch.turns[0];
-        const maxSec = ch.countdownSec || 5;
-        const ratio = Math.max(0, state.chCountdown / maxSec);
-        const circ = 2 * Math.PI * 52;
-        const dashOffset = circ * (1 - ratio);
-        inner = turn ? `
-          <div class="pov-stage">
-            <div style="font-size:12px; letter-spacing:0.08em; color:#94a3b8; font-weight:700;">FIRST-PERSON POV CHALLENGE · TURN ${state.chTurnIdx + 1} / ${ch.turns.length}</div>
-            <h3 style="margin:6px 0 0; font-size:20px;">🎬 ${ch.sceneTitle}</h3>
-            <div class="pov-bubble">
-              <div style="font-size:12px; color:#cbd5e1; margin-bottom:4px;">相手の発話 (NPC)</div>
-              <div style="font-size:20px; font-weight:800;">${state.notation === 'romaji' ? turn.npcRomaji : state.notation === 'kana' ? turn.npcJa : turn.npcKanji}</div>
-              <div style="font-size:13px; color:#94a3b8; margin-top:4px;">${turn.npcEn}</div>
-            </div>
-            <div class="countdown-wrap">
-              <svg width="124" height="124" viewBox="0 0 124 124">
-                <circle cx="62" cy="62" r="52" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="10" />
-                <circle cx="62" cy="62" r="52" fill="none" stroke="${state.chCountdown <= 2 ? '#ef4444' : '#fbbf24'}" stroke-width="10"
-                  stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}" stroke-linecap="round"
-                  transform="rotate(-90 62 62)" style="transition: stroke-dashoffset 0.4s linear;" />
-              </svg>
-              <div class="countdown-num">${state.chCountdown}</div>
-            </div>
-            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-              <button class="btn accent" onclick="startChallengeTurn()">🎤 スタート（5秒カウント）</button>
-              <button class="btn" onclick="state.chShowHint=!state.chShowHint;render()">💡 ヒント</button>
-              <button class="btn" onclick="state.chShowModel=!state.chShowModel;render()">✅ 模範解答</button>
-              ${ch.turns.length > 1 ? `<button class="btn primary" onclick="nextChallengeTurn()">次のターン →</button>` : ''}
-            </div>
-            ${state.chShowHint ? `<div class="pov-reveal"><strong>💡 ヒント:</strong> ${turn.hintJa}</div>` : ''}
-            ${state.chShowModel ? `<div class="pov-reveal"><strong>✅ 模範解答:</strong> ${turn.modelJa}<br><span style="font-size:12px; color:#a7f3d0;">${turn.modelRomaji}</span> <button class="btn sm" style="margin-left:8px;" onclick="speakJa('${turn.modelJa.replace(/'/g,"\\'")}')">▶ 聞く</button></div>` : ''}
-          </div>
-        ` : `<p>この課のチャレンジデータはまだありません。</p>`;
-      } else {
-        const vCards = (lesson.vocabulary || []).map(v => {
-          const saved = state.myList.includes(v.id);
-          return `
-            <div class="vocab-card">
+      const cueHtml = (vs.cuePoints && vs.cuePoints.length) ? `
+        <div class="cue-bar">
+          ${vs.cuePoints.map(c => `<button class="btn sm" onclick="jumpCue(${c.sec})">⏱ ${c.label}</button>`).join("")}
+        </div>
+      ` : "";
+
+      const teacherVideoRow = isTeacher ? `
+        <div class="teacher-video-input">
+          <span style="font-size:11.5px; font-weight:800; color:#854d0e;">🎬 動画URL設定 (Teacher):</span>
+          <input id="quickVideoUrl" value="${vs.url || ''}" placeholder="YouTube / Google Drive / MP4 URL" />
+          <button class="btn sm primary" onclick="applyQuickVideoUrl()">反映</button>
+        </div>
+      ` : "";
+
+      /* Dialogue Lines */
+      const linesHtml = (lesson.dialogues || []).map((d, idx) => {
+        const hideLine = (d.speaker === "A" && !state.seeA) || (d.speaker === "B" && !state.seeB);
+        const isSpeaking = state.speakingIdx === idx;
+        const isTurn = state.userTurnIdx === idx;
+        const isLoop = state.loopLineIdx === idx;
+        const showKanaHelper = state.showKanaSub && d.kana !== d.kanji;
+
+        return `
+          <div class="line-card ${isSpeaking ? 'speaking' : ''} ${isTurn ? 'user-turn' : ''}">
+            <div style="flex:1; min-width:0;">
               <div>
-                <div style="font-weight:800; font-size:15px;">${v.kanji} <span style="font-size:12px; color:var(--muted);">(${v.kana})</span></div>
-                <div style="font-size:12px; color:var(--indigo);">${v.romaji}</div>
-                <div style="font-size:13px; color:var(--muted);">${v.en}</div>
+                <span class="spk-badge spk-${d.speaker}">話者${d.speaker} · ${d.roleJa} (${d.roleEn})</span>
+                ${isTurn ? '<span style="font-size:12px; font-weight:800; color:var(--pink); margin-left:6px;">🎤 あなたの発話ターン！</span>' : ''}
               </div>
-              <div style="display:flex; flex-direction:column; gap:5px;">
-                <button class="btn sm" onclick="speakJa('${v.kana.replace(/'/g,"\\'")}')">🔊</button>
-                <button class="btn sm ${saved ? 'accent' : ''}" onclick="toggleMyList('${v.id}')">${saved ? '★' : '☆'}</button>
+              <div class="${hideLine ? 'blurred' : ''}">
+                ${state.showJp ? `<div class="line-jp">${d.kanji}</div>` : ''}
+                ${(state.showJp && showKanaHelper) ? `<div class="line-sub">${d.kana}</div>` : ''}
+                ${state.showRomaji ? `<div class="line-sub" style="color:#475569;">${d.romaji}</div>` : ''}
+                ${state.showEn ? `<div class="line-en">${d.en}</div>` : ''}
               </div>
             </div>
-          `;
-        }).join("");
-        inner = `<div class="vocab-grid">${vCards}</div>`;
-      }
+            <div class="line-actions">
+              <button class="btn sm" title="この1行を聞く" onclick="speakJa('${d.kana.replace(/'/g,"\\'")}')">▶ 聞く</button>
+              <button class="btn sm ${isLoop ? 'pink' : ''}" onclick="toggleLoopLine(${idx})">🔁 ${isLoop ? 'ループ中' : '1行ループ'}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      /* Step 2: Challenge */
+      const ch = lesson.challenge || { sceneTitle: "POV Challenge", countdownSec: 5, turns: [] };
+      const turn = ch.turns[state.chTurnIdx] || ch.turns[0];
+      const maxSec = ch.countdownSec || 5;
+      const ratio = Math.max(0, state.chCountdown / maxSec);
+      const circ = 2 * Math.PI * 48;
+      const dashOffset = circ * (1 - ratio);
+
+      const challengeHtml = turn ? `
+        <div class="pov-stage">
+          <div class="pov-meta">FIRST-PERSON POV CHALLENGE · TURN ${state.chTurnIdx + 1} / ${ch.turns.length}</div>
+          <h3 class="pov-scene-title">🎬 ${ch.sceneTitle}</h3>
+          <div class="pov-bubble">
+            <div class="pov-npc-label">相手の発話 (NPC)</div>
+            <div class="pov-npc-text">${turn.npcKanji}</div>
+            ${turn.npcJa !== turn.npcKanji ? `<div style="font-size:13px; color:var(--step-blue); font-weight:600; margin-top:2px;">${turn.npcJa}</div>` : ''}
+            ${state.showRomaji ? `<div style="font-size:12.5px; color:#475569; margin-top:2px;">${turn.npcRomaji}</div>` : ''}
+            <div class="pov-npc-en">${turn.npcEn}</div>
+          </div>
+
+          <div class="countdown-wrap">
+            <svg width="116" height="116" viewBox="0 0 116 116">
+              <circle cx="58" cy="58" r="48" fill="#ffffff" stroke="#e2e8f0" stroke-width="9" />
+              <circle cx="58" cy="58" r="48" fill="none" stroke="${state.chCountdown <= 2 ? '#dc2626' : '#e24585'}" stroke-width="9"
+                stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}" stroke-linecap="round"
+                transform="rotate(-90 58 58)" style="transition: stroke-dashoffset 0.35s linear;" />
+            </svg>
+            <div class="countdown-num ${state.chCountdown <= 2 ? 'urgent' : ''}">${state.chCountdown}</div>
+          </div>
+
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn pink" onclick="startChallengeTurn()">🎤 スタート（${maxSec}秒カウント）</button>
+            <button class="btn" onclick="state.chShowHint=!state.chShowHint;render()">💡 ヒント</button>
+            <button class="btn" onclick="state.chShowModel=!state.chShowModel;render()">✅ 模範解答</button>
+            ${ch.turns.length > 1 ? `<button class="btn primary" onclick="nextChallengeTurn()">次のターン →</button>` : ''}
+          </div>
+
+          ${state.chShowHint ? `<div class="pov-reveal"><strong>💡 ヒント:</strong> ${turn.hintJa}</div>` : ''}
+          ${state.chShowModel ? `<div class="pov-reveal"><strong>✅ 模範解答:</strong> ${turn.modelJa}<div style="font-size:12.5px; color:var(--muted); margin-top:3px;">${turn.modelRomaji}</div><button class="btn sm" style="margin-top:8px;" onclick="speakJa('${turn.modelJa.replace(/'/g,"\\'")}')">▶ 模範音声を聞く</button></div>` : ''}
+        </div>
+      ` : `<p style="color:var(--muted);">この課のチャレンジデータはまだありません。</p>`;
+
+      /* Vocabulary cards for this lesson */
+      const vocabCards = (lesson.vocabulary || []).map(v => {
+        const saved = state.myList.includes(v.id);
+        return `
+          <div class="vocab-card">
+            <div>
+              <div style="font-weight:800; font-size:16px;">${v.kanji} <span style="font-size:12.5px; color:var(--muted); font-weight:600;">(${v.kana})</span></div>
+              <div style="font-size:12px; color:var(--step-blue); font-weight:600;">${v.romaji}</div>
+              <div style="font-size:13px; color:var(--muted);">${v.en}</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px; flex-shrink:0;">
+              <button class="btn sm" onclick="speakJa('${v.kana.replace(/'/g,"\\'")}')">🔊</button>
+              <button class="btn sm ${saved ? 'pink' : ''}" onclick="toggleMyList('${v.id}')">${saved ? '★' : '☆'}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
 
       return `
-        <div class="section-head">
-          <div>
-            <h2>Topic・Can-do（全18課）</h2>
-            <div style="font-size:12.5px; color:var(--muted);">Topic 1（にほんご）〜 Topic 9（やすみのひ2）をクリックして切り替え</div>
+        <div class="breadcrumb-bar">
+          <div class="crumb-ribbon">
+            <button class="crumb-home" onclick="openModule('home')">🏠 HOME</button>
+            <span class="crumb-cur">Topic ${lesson.topicNumber} · ${lesson.id}</span>
+          </div>
+          <div class="crumb-right">
+            ${prevL ? `<button class="btn sm" onclick="openLesson('${prevL.id}')">← ${prevL.id}</button>` : ''}
+            ${nextL ? `<button class="btn sm" onclick="openLesson('${nextL.id}')">${nextL.id} →</button>` : ''}
+            <button class="btn sm pink-outline" onclick="state.drawerOpen=!state.drawerOpen;render()">Select Topics ▾</button>
           </div>
         </div>
-        <div class="lesson-grid">${pills}</div>
-        <div class="lesson-banner">
-          <div style="font-size:12px; font-weight:800; color:var(--indigo);">Topic ${lesson.topicNumber}: ${lesson.topicJa} (${lesson.topicEn}) · ${lesson.id}</div>
-          <h3 style="margin:3px 0 2px; font-size:21px;">${lesson.titleKanji} <span style="font-size:14px; font-weight:600; color:var(--muted);">— ${lesson.titleEn}</span></h3>
-          <div class="cando-box"><strong>Can-do:</strong> ${lesson.canDo.ja}<div style="font-size:12px; color:var(--muted);">${lesson.canDo.en}</div></div>
+
+        <section class="topic-hero-banner" style="--tc:${meta.color}; --tc-bg:${meta.bg};">
+          <div class="thb-left">
+            <div class="thb-num-wrap">
+              <div class="thb-num-label">TOPIC</div>
+              <div class="thb-num">${lesson.topicNumber}</div>
+            </div>
+            <div>
+              <div class="thb-topic-ja">${lesson.topicJa}</div>
+              <div class="thb-topic-en"><em>${meta.romaji}</em> / ${lesson.topicEn}</div>
+            </div>
+          </div>
+          <div class="thb-right">
+            <span class="cando-tag">Can-do · ${lesson.id}</span>
+            <h1 class="thb-lesson-title">${lesson.titleKanji}</h1>
+            <div class="thb-cando-ja">${lesson.canDo.ja}</div>
+            <div class="thb-cando-en">${lesson.canDo.en}</div>
+          </div>
+        </section>
+
+        <button class="select-cando-bar" onclick="state.drawerOpen=!state.drawerOpen;render()">
+          Select Can-do (全18課から選ぶ) ${state.drawerOpen ? '▴' : '▾'}
+        </button>
+        ${drawerHtml}
+
+        <!-- STEP 1: PRACTICE -->
+        <section class="step-section" id="step1Section" style="--tc:${meta.color};">
+          <div class="step-header">
+            <div class="step-header-left">
+              <div class="step-circle"><span>Step</span><span>1</span></div>
+              <div>
+                <h2 class="step-title">Practice</h2>
+                <div class="step-subtitle">Speaking practice · ロールプレイ＆1行ループ</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn sm primary" onclick="playDialogueFrom(0)">▶ 通し再生</button>
+              <button class="btn sm" onclick="stopAudio()">⏹ 停止</button>
+              <button class="btn sm ${state.speed===0.75 ? 'teal' : ''}" onclick="state.speed=(state.speed===1.0?0.75:1.0);render()">🐢 ${state.speed}x</button>
+            </div>
+          </div>
+
+          <div class="practice-stage">
+            <div class="scene-box">
+              ${sceneMedia}
+              ${cueHtml}
+              ${teacherVideoRow}
+            </div>
+
+            <div class="marugoto-controls">
+              <div class="mc-row">
+                <div class="mc-label">Hear the spoken lines<small>音声を聞く（外すと自分の番）</small></div>
+                <div class="mc-checks">
+                  <button class="pink-check ${state.hearA ? 'checked' : ''}" onclick="state.hearA=!state.hearA;render()">
+                    A <span class="pink-box">${state.hearA ? '✓' : ''}</span>
+                  </button>
+                  <button class="pink-check ${state.hearB ? 'checked' : ''}" onclick="state.hearB=!state.hearB;render()">
+                    B <span class="pink-box">${state.hearB ? '✓' : ''}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="mc-row">
+                <div class="mc-label">See the script<small>セリフ表示（外すと隠す）</small></div>
+                <div class="mc-checks">
+                  <button class="pink-check ${state.seeA ? 'checked' : ''}" onclick="state.seeA=!state.seeA;render()">
+                    A <span class="pink-box">${state.seeA ? '✓' : ''}</span>
+                  </button>
+                  <button class="pink-check ${state.seeB ? 'checked' : ''}" onclick="state.seeB=!state.seeB;render()">
+                    B <span class="pink-box">${state.seeB ? '✓' : ''}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="mc-row">
+                <div class="mc-label">Script display<small>表記・ふりがな・英語</small></div>
+                <div class="mc-checks">
+                  <button class="pink-check ${state.showJp ? 'checked' : ''}" onclick="state.showJp=!state.showJp;render()">
+                    漢字・かな <span class="pink-box">${state.showJp ? '✓' : ''}</span>
+                  </button>
+                  <button class="pink-check ${state.showKanaSub ? 'checked' : ''}" onclick="state.showKanaSub=!state.showKanaSub;render()">
+                    ふりがな <span class="pink-box">${state.showKanaSub ? '✓' : ''}</span>
+                  </button>
+                  <button class="pink-check ${state.showRomaji ? 'checked' : ''}" onclick="state.showRomaji=!state.showRomaji;render()">
+                    Roma-ji <span class="pink-box">${state.showRomaji ? '✓' : ''}</span>
+                  </button>
+                  <button class="pink-check ${state.showEn ? 'checked' : ''}" onclick="state.showEn=!state.showEn;render()">
+                    English <span class="pink-box">${state.showEn ? '✓' : ''}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dialogue-list">${linesHtml}</div>
+
+          <button class="next-step-bar" onclick="document.getElementById('step2Section').scrollIntoView({behavior:'smooth'})">
+            <span>NEXT STEP</span>
+            <span>⌄</span>
+          </button>
+        </section>
+
+        <!-- STEP 2: CHALLENGE -->
+        <section class="step-section" id="step2Section" style="--tc:${meta.color};">
+          <div class="step-header">
+            <div class="step-header-left">
+              <div class="step-circle"><span>Step</span><span>2</span></div>
+              <div>
+                <h2 class="step-title">Challenge</h2>
+                <div class="step-subtitle">Let's try! · 一人称POV 5秒カウントダウン</div>
+              </div>
+            </div>
+          </div>
+          ${challengeHtml}
+        </section>
+
+        <!-- LESSON VOCABULARY -->
+        <section class="step-section" style="--tc:${meta.color};">
+          <div class="step-header">
+            <div class="step-header-left">
+              <h2 class="step-title" style="font-size:19px;">⭐ この課のことば (${(lesson.vocabulary||[]).length})</h2>
+            </div>
+            <button class="btn sm pink-outline" onclick="openMyList()">MY LISTを開く</button>
+          </div>
+          <div class="vocab-grid">${vocabCards}</div>
+        </section>
+      `;
+    }
+
+    function renderSubpageHeader(title) {
+      return `
+        <div class="breadcrumb-bar">
+          <div class="crumb-ribbon">
+            <button class="crumb-home" onclick="openModule('home')">🏠 HOME</button>
+            <span class="crumb-cur">${title}</span>
+          </div>
+          <button class="btn sm" onclick="openModule('home')">← トップへ戻る</button>
         </div>
-        <div class="subtabs">
-          <button class="subtab ${state.lessonTab==='practice'?'active':''}" onclick="state.lessonTab='practice';render()">🎧 Practice（ロールプレイ・1行ループ）</button>
-          <button class="subtab ${state.lessonTab==='challenge'?'active':''}" onclick="state.lessonTab='challenge';state.chTurnIdx=0;render()">🔥 Challenge（一人称POV 5秒）</button>
-          <button class="subtab ${state.lessonTab==='vocab'?'active':''}" onclick="state.lessonTab='vocab';render()">⭐ この課のことば (${(lesson.vocabulary||[]).length})</button>
-        </div>
-        ${inner}
       `;
     }
 
     function renderCultureModule() {
-      const cards = (state.course.lessons || []).map(l => `
-        <div class="vocab-card" style="flex-direction:column;">
-          <div style="font-size:11px; font-weight:800; color:var(--teal);">Topic ${l.topicNumber} · ${l.id} (${l.topicJa})</div>
-          <div style="font-weight:800; font-size:15px;">${l.culture.titleJa} <span style="font-size:12px; color:var(--muted);">(${l.culture.titleEn})</span></div>
-          <p style="margin:4px 0; font-size:13px;">${l.culture.summaryJa}</p>
-          ${(l.culture.tips || []).map(t => `<div style="font-size:12px; color:var(--teal); background:var(--teal-soft); padding:4px 8px; border-radius:6px; width:100%;">💡 ${t}</div>`).join("")}
-        </div>
-      `).join("");
-      return `<h2>🏮 せいかつとぶんか (Life &amp; Culture)</h2><div class="vocab-grid" style="margin-top:12px;">${cards}</div>`;
+      const cards = (state.course.lessons || []).map(l => {
+        const meta = getTopicMeta(l.topicNumber);
+        return `
+          <div class="vocab-card" style="flex-direction:column; border-top:4px solid ${meta.color};">
+            <div style="font-size:11.5px; font-weight:800; color:${meta.color};">Topic ${l.topicNumber} · ${l.id} (${l.topicJa})</div>
+            <div style="font-weight:800; font-size:16px;">${l.culture.titleJa} <span style="font-size:12.5px; color:var(--muted); font-weight:600;">(${l.culture.titleEn})</span></div>
+            <p style="margin:4px 0; font-size:13.5px;">${l.culture.summaryJa}</p>
+            ${(l.culture.tips || []).map(t => `<div style="font-size:12.5px; color:var(--teal); background:var(--teal-soft); padding:6px 10px; border-radius:8px; width:100%;">💡 ${t}</div>`).join("")}
+          </div>
+        `;
+      }).join("");
+      return `
+        ${renderSubpageHeader("Life and Culture")}
+        <div class="section-title-bar"><div class="section-title-left"><h1>🏮 せいかつとぶんか (Life &amp; Culture)</h1></div></div>
+        <div class="vocab-grid">${cards}</div>
+      `;
     }
 
     function renderGrammarModule() {
       const rows = (state.course.lessons || []).flatMap(l => (l.grammar || []).map(g => `
-        <div class="vocab-card" style="flex-direction:column;">
-          <div style="font-size:11px; font-weight:800; color:var(--indigo);">${l.id} · ${l.titleJa}</div>
-          <div style="font-weight:800; font-size:15px; color:var(--accent);">${g.pattern}</div>
+        <div class="vocab-card" style="flex-direction:column; border-top:4px solid var(--cyan);">
+          <div style="font-size:11.5px; font-weight:800; color:var(--cyan);">${l.id} · ${l.titleJa}</div>
+          <div style="font-weight:800; font-size:16px; color:var(--pink);">${g.pattern}</div>
           <div style="font-size:12.5px; color:var(--muted);">${g.meaningEn}</div>
-          <p style="margin:4px 0; font-size:13px;">${g.explanationJa}</p>
+          <p style="margin:4px 0; font-size:13.5px;">${g.explanationJa}</p>
           ${(g.examples || []).map(e => `
-            <div style="background:var(--surface-2); padding:7px 9px; border-radius:8px; width:100%; font-size:13px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div style="background:var(--surface-soft); padding:8px 10px; border-radius:8px; width:100%; font-size:13px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div><strong>${e.kanji}</strong><div style="font-size:11.5px; color:var(--muted);">${e.romaji} — ${e.en}</div></div>
               <button class="btn sm" onclick="speakJa('${e.kana.replace(/'/g,"\\'")}')">🔊</button>
             </div>
           `).join("")}
         </div>
       `)).join("");
-      return `<h2>📐 ぶんぽう (A1 Grammar Index)</h2><div class="vocab-grid" style="margin-top:12px;">${rows}</div>`;
+      return `
+        ${renderSubpageHeader("Grammar")}
+        <div class="section-title-bar"><div class="section-title-left"><h1>📐 ぶんぽう (A1 Grammar Index)</h1></div></div>
+        <div class="vocab-grid">${rows}</div>
+      `;
     }
 
     function renderKanjiModule() {
       const cards = (state.course.lessons || []).flatMap(l => (l.kanji || []).map(k => `
         <div class="vocab-card" style="align-items:center;">
-          <div style="width:54px; height:54px; border-radius:12px; background:var(--amber-soft); color:var(--amber); display:grid; place-items:center; font-size:28px; font-weight:900; flex-shrink:0;">${k.char}</div>
-          <div style="flex:1;">
-            <div style="font-size:11px; color:var(--muted); font-weight:700;">${l.id} · ${k.meaningEn}</div>
-            <div style="font-weight:800; font-size:14px;">${k.reading}</div>
-            <div style="font-size:12px; color:var(--muted);">${(k.words || []).join(" / ")}</div>
+          <div style="width:56px; height:56px; border-radius:12px; background:var(--amber-soft); color:var(--amber); display:grid; place-items:center; font-size:30px; font-weight:900; flex-shrink:0;">${k.char}</div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:11.5px; color:var(--muted); font-weight:700;">${l.id} · ${k.meaningEn}</div>
+            <div style="font-weight:800; font-size:15px;">${k.reading}</div>
+            <div style="font-size:12.5px; color:var(--muted);">${(k.words || []).join(" / ")}</div>
           </div>
           <button class="btn sm" onclick="speakJa('${(k.words && k.words[0] ? k.words[0].split(' ')[0] : k.char).replace(/'/g,"\\'")}')">🔊</button>
         </div>
       `)).join("");
-      return `<h2>漢 かんじ (Starter A1 Kanji)</h2><div class="vocab-grid" style="margin-top:12px;">${cards}</div>`;
+      return `
+        ${renderSubpageHeader("Kanji")}
+        <div class="section-title-bar"><div class="section-title-left"><h1>漢 かんじ (Starter A1 Kanji)</h1></div></div>
+        <div class="vocab-grid">${cards}</div>
+      `;
     }
 
     function renderKanaModule(kind) {
       const rows = state.course[kind] || [];
       const title = kind === "hiragana" ? "あ ひらがな (Hiragana)" : "ア カタカナ (Katakana)";
       return `
-        <h2>${title}</h2>
-        <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">文字をタップすると日本語音声で発音します</div>
-        <table class="kana-table">
-          <tbody>
-            ${rows.map(r => `
-              <tr>
-                <th style="background:var(--surface-2); width:92px; font-size:12px;">${r.row}</th>
-                ${r.chars.map(([ch, rom]) => ch ? `
-                  <td class="kana-cell" onclick="speakJa('${ch}')">
-                    <span class="kana-big">${ch}</span>
-                    <span class="kana-romaji">${rom}</span>
-                  </td>` : `<td style="background:#fafaf9;"></td>`).join("")}
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
+        ${renderSubpageHeader(kind === "hiragana" ? "Hiragana" : "Katakana")}
+        <div class="section-title-bar">
+          <div class="section-title-left"><h1>${title}</h1></div>
+          <span class="section-sub">文字をタップすると日本語音声で発音します</span>
+        </div>
+        <div class="step-section">
+          <div class="kana-table-wrap">
+            <table class="kana-table">
+              <tbody>
+                ${rows.map(r => `
+                  <tr>
+                    <th style="background:var(--surface-soft); width:88px; font-size:12.5px; border-radius:8px; padding:6px;">${r.row}</th>
+                    ${r.chars.map(([ch, rom]) => ch ? `
+                      <td class="kana-cell" onclick="speakJa('${ch}')">
+                        <span class="kana-big">${ch}</span>
+                        <span class="kana-romaji">${rom}</span>
+                      </td>` : `<td style="background:transparent;"></td>`).join("")}
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
       `;
     }
 
@@ -902,32 +2195,32 @@
       let body = "";
       if (state.introTab === "sov" && intro.sov) {
         body = `
-          <p>${intro.sov.summaryJa}</p>
+          <p style="margin-top:0; font-size:14.5px;">${intro.sov.summaryJa}</p>
           ${intro.sov.examples.map(ex => `
-            <div class="vocab-card" style="flex-direction:column; margin-bottom:10px;">
-              <div style="font-size:12.5px; color:var(--muted);">English (SVO): <strong>${ex.en}</strong></div>
+            <div class="vocab-card" style="flex-direction:column; margin-bottom:12px;">
+              <div style="font-size:13px; color:var(--muted);">English (SVO): <strong>${ex.en}</strong></div>
               <div class="sov-row">
                 ${ex.jaParts.map((p, i) => `<span class="sov-chip ${i === ex.jaParts.length - 1 ? 'v' : ''}">${p}</span>`).join("<span>→</span>")}
-                <button class="btn sm" onclick="speakJa('${ex.jaParts.map(x=>x.replace(/\(.\)/g,'')).join('').replace(/\s+/g,'')}')">🔊</button>
+                <button class="btn sm" onclick="speakJa('${ex.jaParts.map(x=>x.replace(/\(.\)/g,'')).join('').replace(/\s+/g,'')}')">🔊 聞く</button>
               </div>
-              <div style="font-size:12px; color:var(--indigo);">${ex.romaji}</div>
+              <div style="font-size:12.5px; color:var(--step-blue); font-weight:600;">${ex.romaji}</div>
             </div>
           `).join("")}
         `;
       } else if (state.introTab === "homophones" && intro.homophones) {
         body = `
-          <p>${intro.homophones.summaryJa}</p>
+          <p style="margin-top:0; font-size:14.5px;">${intro.homophones.summaryJa}</p>
           ${intro.homophones.groups.map(g => `
-            <h3 style="margin:14px 0 8px;">🔊 ${g.reading}</h3>
+            <h3 style="margin:14px 0 10px; color:var(--step-blue);">🔊 ${g.reading}</h3>
             <div class="vocab-grid">
               ${g.items.map(it => `
                 <div class="vocab-card" style="flex-direction:column;">
                   <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
-                    <span style="font-size:26px; font-weight:900;">${it.kanji}</span>
-                    <span class="pill-status">${it.pitch}</span>
+                    <span style="font-size:28px; font-weight:900;">${it.kanji}</span>
+                    <span class="a1-pill" style="background:var(--step-blue);">${it.pitch}</span>
                   </div>
-                  <div style="font-weight:700;">${it.en}</div>
-                  <div style="font-size:12.5px; color:var(--muted);">${it.example}</div>
+                  <div style="font-weight:800;">${it.en}</div>
+                  <div style="font-size:13px; color:var(--muted);">${it.example}</div>
                   <button class="btn sm" onclick="speakJa('${it.example.replace(/（.*）/g,'')}')">🔊 発音を聞く</button>
                 </div>
               `).join("")}
@@ -936,29 +2229,35 @@
         `;
       } else if (state.introTab === "mora" && intro.mora) {
         body = `
-          <p>${intro.mora.summaryJa}</p>
-          <div class="vocab-grid">
+          <p style="margin-top:0; font-size:14.5px;">${intro.mora.summaryJa}</p>
+          <div class="pitch-grid">
             ${intro.mora.pairs.map(p => `
-              <div class="vocab-card" style="flex-direction:column;">
-                <div><strong>${p.a.word}</strong> <span style="font-size:12px; color:var(--muted);">${p.a.en}</span> <button class="btn sm" onclick="speakJa('${p.a.word}')">🔊</button></div>
+              <div class="pitch-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <div><strong style="font-size:17px;">${p.a.word}</strong> <span style="font-size:12.5px; color:var(--muted);">${p.a.en}</span></div>
+                  <button class="btn sm" onclick="speakJa('${p.a.word}')">🔊</button>
+                </div>
                 <div class="mora-boxes">${p.a.moras.map(m => `<span class="mora-box">${m}</span>`).join("")}</div>
-                <div style="margin-top:6px;"><strong>${p.b.word}</strong> <span style="font-size:12px; color:var(--muted);">${p.b.en}</span> <button class="btn sm" onclick="speakJa('${p.b.word}')">🔊</button></div>
-                <div class="mora-boxes">${p.b.moras.map(m => `<span class="mora-box" style="background:var(--accent-soft); color:var(--accent); border-color:#fecaca;">${m}</span>`).join("")}</div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
+                  <div><strong style="font-size:17px;">${p.b.word}</strong> <span style="font-size:12.5px; color:var(--muted);">${p.b.en}</span></div>
+                  <button class="btn sm" onclick="speakJa('${p.b.word}')">🔊</button>
+                </div>
+                <div class="mora-boxes">${p.b.moras.map(m => `<span class="mora-box" style="background:var(--pink-soft); color:var(--pink); border-color:#f9a8d4;">${m}</span>`).join("")}</div>
               </div>
             `).join("")}
           </div>
         `;
       } else if (state.introTab === "pitch" && intro.pitch) {
         body = `
-          <p>${intro.pitch.summaryJa}</p>
-          <div class="vocab-grid">
+          <p style="margin-top:0; font-size:14.5px;">${intro.pitch.summaryJa}</p>
+          <div class="pitch-grid">
             ${intro.pitch.patterns.map(pt => `
-              <div class="vocab-card" style="flex-direction:column;">
-                <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
-                  <strong>${pt.type}</strong>
-                  <button class="btn sm" onclick="speakJa('${pt.word}${pt.particle||''}')">🔊 ${pt.word}</button>
+              <div class="pitch-card">
+                <div class="pitch-card-head">
+                  <div class="pitch-card-title">${pt.type}</div>
+                  <button class="btn sm pink-outline" onclick="speakJa('${pt.word}${pt.particle||''}')">🔊 ${pt.word}</button>
                 </div>
-                <div style="font-size:12px; color:var(--muted);">${pt.desc} (${pt.en})</div>
+                <div style="font-size:13px; color:var(--muted);">${pt.desc} (${pt.en})</div>
                 ${renderPitchSvg(pt.moras, pt.levels)}
               </div>
             `).join("")}
@@ -966,13 +2265,13 @@
         `;
       } else if (state.introTab === "scripts" && intro.scripts) {
         body = `
-          <p>${intro.scripts.summaryJa}</p>
+          <p style="margin-top:0; font-size:14.5px;">${intro.scripts.summaryJa}</p>
           <div class="vocab-grid">
             ${intro.scripts.cards.map(c => `
               <div class="vocab-card" style="flex-direction:column; border-top:4px solid ${c.color};">
-                <strong style="font-size:16px;">${c.name}</strong>
-                <div style="font-size:12.5px; color:var(--muted);">${c.role}</div>
-                <div style="background:var(--surface-2); padding:10px; border-radius:8px; width:100%; font-weight:700;">${c.sample}</div>
+                <strong style="font-size:17px;">${c.name}</strong>
+                <div style="font-size:13px; color:var(--muted);">${c.role}</div>
+                <div style="background:var(--surface-soft); padding:10px 12px; border-radius:8px; width:100%; font-weight:700; font-size:14px;">${c.sample}</div>
               </div>
             `).join("")}
           </div>
@@ -980,11 +2279,14 @@
       }
 
       return `
-        <h2>🧭 イントロダクション（5タブ）</h2>
-        <div class="subtabs" style="margin-top:12px;">
-          ${tabs.map(([k, label]) => `<button class="subtab ${state.introTab===k?'active':''}" onclick="state.introTab='${k}';render()">${label}</button>`).join("")}
+        ${renderSubpageHeader("Introduction")}
+        <div class="section-title-bar"><div class="section-title-left"><h1>🧭 イントロダクション (Introduction)</h1></div></div>
+        <div class="step-section">
+          <div class="subtabs">
+            ${tabs.map(([k, label]) => `<button class="subtab ${state.introTab===k?'active':''}" onclick="state.introTab='${k}';render()">${label}</button>`).join("")}
+          </div>
+          ${body}
         </div>
-        ${body}
       `;
     }
 
@@ -1031,14 +2333,14 @@
         return `
           <div class="vocab-card">
             <div>
-              <div style="font-size:11px; color:var(--indigo); font-weight:700;">${v.lessonId} · ${v.topicJa}</div>
-              <div style="font-weight:800;">${v.kanji} <span style="font-size:12px; color:var(--muted);">(${v.kana})</span></div>
+              <div style="font-size:11px; color:var(--step-blue); font-weight:800;">${v.lessonId} · ${v.topicJa}</div>
+              <div style="font-weight:800; font-size:15px;">${v.kanji} <span style="font-size:12px; color:var(--muted);">(${v.kana})</span></div>
               <div style="font-size:12px; color:var(--muted);">${v.romaji}</div>
               <div class="${state.flashHideEn ? 'blurred' : ''}" style="font-size:13px;">${v.en}</div>
             </div>
             <div style="display:flex; flex-direction:column; gap:5px;">
               <button class="btn sm" onclick="speakJa('${v.kana.replace(/'/g,"\\'")}')">🔊</button>
-              <button class="btn sm ${saved ? 'accent' : ''}" onclick="toggleMyList('${v.id}')">${saved ? '★' : '☆'}</button>
+              <button class="btn sm ${saved ? 'pink' : ''}" onclick="toggleMyList('${v.id}')">${saved ? '★' : '☆'}</button>
             </div>
           </div>
         `;
@@ -1047,12 +2349,10 @@
 
     function render() {
       if (!state.course) return;
-      document.querySelectorAll(".mod-card").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.mod === state.activeMod);
-      });
       $("myListCount").textContent = state.myList.length;
       const view = $("appView");
-      if (state.activeMod === "topic") view.innerHTML = renderTopicModule();
+      if (state.activeMod === "home") view.innerHTML = renderHomeView();
+      else if (state.activeMod === "topic") view.innerHTML = renderTopicModule();
       else if (state.activeMod === "culture") view.innerHTML = renderCultureModule();
       else if (state.activeMod === "grammar") view.innerHTML = renderGrammarModule();
       else if (state.activeMod === "kanji") view.innerHTML = renderKanjiModule();
@@ -1061,7 +2361,35 @@
       else if (state.activeMod === "intro") view.innerHTML = renderIntroModule();
     }
 
-    window.selectLesson = (id) => { stopAudio(); state.activeLessonId = id; state.chTurnIdx = 0; render(); };
+    window.openModule = (mod) => {
+      stopAudio();
+      state.activeMod = mod;
+      state.drawerOpen = false;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    window.openLesson = (id) => {
+      stopAudio();
+      state.activeLessonId = id;
+      state.activeMod = "topic";
+      state.drawerOpen = false;
+      state.chTurnIdx = 0;
+      state.chShowHint = false;
+      state.chShowModel = false;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    window.openIntroTab = (tab) => {
+      stopAudio();
+      state.activeMod = "intro";
+      state.introTab = tab;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    window.openMyList = () => {
+      $("myListModal").classList.add("open");
+      renderMyListModal();
+    };
     window.speakJa = speakJa;
     window.playDialogueFrom = playDialogueFrom;
     window.stopAudio = stopAudio;
@@ -1072,7 +2400,8 @@
       const turns = (getLesson().challenge && getLesson().challenge.turns) || [];
       state.chTurnIdx = (state.chTurnIdx + 1) % Math.max(1, turns.length);
       state.chCountdown = (getLesson().challenge && getLesson().challenge.countdownSec) || 5;
-      state.chShowHint = false; state.chShowModel = false;
+      state.chShowHint = false;
+      state.chShowModel = false;
       render();
     };
     window.jumpCue = jumpCue;
@@ -1091,24 +2420,13 @@
       catch { showToast("コピーに失敗しました"); }
     };
 
-    document.querySelectorAll(".mod-card").forEach(btn => {
-      btn.addEventListener("click", () => {
-        stopAudio();
-        state.activeMod = btn.dataset.mod;
-        render();
-      });
-    });
-
+    $("homeLogoBtn").addEventListener("click", () => openModule("home"));
     $("toggleTeacherBtn").addEventListener("click", () => {
       const open = $("teacherDock").classList.toggle("open");
       $("toggleTeacherBtn").classList.toggle("active", open);
       render();
     });
-
-    $("openMyListBtn").addEventListener("click", () => {
-      $("myListModal").classList.add("open");
-      renderMyListModal();
-    });
+    $("openMyListBtn").addEventListener("click", openMyList);
     $("closeMyListBtn").addEventListener("click", () => $("myListModal").classList.remove("open"));
     $("myListModal").addEventListener("click", (e) => { if (e.target === $("myListModal")) $("myListModal").classList.remove("open"); });
     $("vocabSearchInput").addEventListener("input", renderMyListModal);
@@ -1158,15 +2476,13 @@
         state.course = await res.json();
         $("dataStatus").textContent = "✓ data/a1-course.json 読込済";
         $("dataStatus").classList.remove("fallback");
+        $("footerDataInfo").textContent = "data/a1-course.json 読込済";
       } catch (err) {
         console.warn("Using built-in fallback course data:", err);
         state.course = FALLBACK_COURSE;
         $("dataStatus").textContent = "⚡ 内蔵フォールバック稼働中";
         $("dataStatus").classList.add("fallback");
-      }
-      if (state.course.meta) {
-        $("siteTitle").textContent = state.course.meta.title || "MARUGOTO+ A1 — Rio Edition";
-        $("siteSubtitle").textContent = state.course.meta.subtitle || "";
+        $("footerDataInfo").textContent = "内蔵フォールバック稼働中";
       }
       renderTeacherDock();
       render();
