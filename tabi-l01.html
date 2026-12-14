@@ -1194,8 +1194,7 @@
       const STAFF_AUDIO = "assets/audio/tabi_l01/c1_staff.mp3";
       const MODEL_AUDIO = "assets/audio/tabi_l01/c1_model.mp3";
       const POSTER_URL = "assets/img/tabi_l01_pov_poster.jpg";
-      // Switch to "assets/video/tabi_l01_pov.mp4" once the POV video is uploaded
-      const VIDEO_URL = "";
+      const VIDEO_URL = "assets/video/tabi_l01_pov.mp4";
 
       const povStage = document.getElementById("povStage");
       const povPoster = document.getElementById("povPoster");
@@ -1208,9 +1207,11 @@
         povVideo.className = "pov-video";
         povVideo.src = VIDEO_URL;
         povVideo.poster = POSTER_URL;
+        povVideo.preload = "metadata";
         povVideo.playsInline = true;
         povVideo.muted = true;
         povVideo.loop = true;
+        povVideo.setAttribute("preload", "metadata");
         povVideo.setAttribute("playsinline", "");
         povVideo.setAttribute("muted", "");
         povVideo.setAttribute("loop", "");
@@ -1232,10 +1233,16 @@
         povStatusText.textContent = POV_STATUS_LABELS[state] || POV_STATUS_LABELS.idle;
         if (povVideo) {
           if (state === "staff" || state === "countdown" || state === "model") {
+            if (state === "staff") {
+              try { povVideo.currentTime = 0; } catch (_) {}
+            }
             const vp = povVideo.play();
             if (vp && typeof vp.catch === "function") vp.catch(() => {});
           } else {
             povVideo.pause();
+            if (state === "idle") {
+              try { povVideo.currentTime = 0; } catch (_) {}
+            }
           }
         }
       }
