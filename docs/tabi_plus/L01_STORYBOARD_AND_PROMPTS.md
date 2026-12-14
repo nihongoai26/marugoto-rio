@@ -38,7 +38,7 @@ All L01 slides (both Variant R and Variant J) and video clips must lock to this 
 ## 3. Video 2-Cut Timecode Storyboard (L01 POV Challenge — 20s Seamless Sequence)
 
 > **Critical Continuity Rules**:
-> - **Cut 1 MUST start from `L01_keyframe_clean` (`KEYFRAME_CLEAN`)** — NEVER from `L01_slide1_cover`.
+> - **Cut 1 MUST start from ④ 1m Bust-Up POV Poster + ② 6-Frame 20s Storyboard (`["tabi_l01_pov_poster.jpg", "TABI_Plus_L01_Storyboard_20s.jpg"]` / `[POV_POSTER_1M, STORYBOARD_6FRAME_20S]`)** — NEVER feed the 35mm wide `L01_keyframe_clean` (`KEYFRAME_CLEAN`) or `L01_slide1_cover` into Veo 3.1.
 > - **Cut 2 MUST continue from Cut 1's exact last frame** (`ffmpeg -sseof -0.1 -i L01_cut1_raw.mp4 -frames:v 1 L01_cut1_lastframe.png`, or `video_references`).
 > - **Audio Strategy (Rule #3 & Rule #16 — NEVER `-an`!)**: **「動画の音声剥がし（`-an`）＋別TTS音声の後当て」を完全禁止**。実写POV動画は必ず **動画モデル（Veo 3.1等）が生成した本人のリップシンク音声＋羽田空港の自然な環境音（room tone・AAC音声トラック保持）** をそのまま鳴らす（口の動きと別音声がズレる後当ては一切しない。TTS MP3 を使うのは画面外の生徒側模範解答 `c1_model.mp3` や静止テキスト行のみ）。生成直後に必ず音声トラックを文字起こし・波形検査し、台本外の発話や英語が混入した場合は再生成する。
 > - **True A1 Audio Lock (Rule #15)**: Every spoken line uses ONLY the exact ultra-short A1 lines from `L1_SCRIPTS_L01_L08.md` (zero N4 grammar).
@@ -48,7 +48,7 @@ All L01 slides (both Variant R and Variant J) and video clips must lock to this 
 
 | Timecode | Visual Blocking (Camera & Actor) | Native Lip-Synced Video Audio & Room Tone (AAC Preserved) |
 | :--- | :--- | :--- |
-| **`00:00–00:05.15`** | Starting cleanly from `L01_keyframe_clean` / `tabi_l01_pov_poster.jpg` at 1m chest-up eye-level POV behind the Haneda Terminal 3 information counter, the Japanese staff member makes warm direct eye contact, greets warmly (`"こんにちは！"` at `0.80–1.50s`), holds welcoming eye contact across the counter, and asks `"バスですか？"` (`4.30–5.15s`). | `00:00.0–00:05.15`: **Native Veo 3.1 lip-synced Japanese speech** (`"こんにちは！"` + `"バスですか？"`) + subtle airport arrival lobby room tone (zero separate TTS dubbing). |
+| **`00:00–00:05.15`** | Starting cleanly from `tabi_l01_pov_poster.jpg` + `TABI_Plus_L01_Storyboard_20s.jpg` at 1m chest-up eye-level POV behind the Haneda Terminal 3 information counter, the Japanese staff member makes warm direct eye contact, greets warmly (`"こんにちは！"` at `0.80–1.50s`), holds welcoming eye contact across the counter, and asks `"バスですか？"` (`4.30–5.15s`). | `00:00.0–00:05.15`: **Native Veo 3.1 lip-synced Japanese speech** (`"こんにちは！"` + `"バスですか？"`) + subtle airport arrival lobby room tone (zero separate TTS dubbing). |
 | **`00:05.15–00:10.38`** | **5-Second Silent Listening Beat (Student Turn 1)**: Immediately after finishing `"バスですか？"` at `5.15s`, she gently closes her lips and remains completely silent, holding warm, attentive eye contact with natural blinking and calm breathing as the learner speaks. | `00:05.15–00:10.38`: **Vocal silence + continuous subtle airport room tone** — Web HUD transitions at `5.15s` to the 5.0s `YOUR TURN` countdown while learner speaks (`すみません。しんじゅくの バスは どこですか？`). Off-camera `c1_model.mp3` TTS is revealed after the 5.0s countdown finishes. |
 | **`00:08–00:10`** *(2-cut 20s mode)* | Staff nods naturally in recognition with a warm smile and smoothly begins raising an open right palm toward the right side of the concourse, holding the poised transition gesture cleanly at `00:10.0`. | `00:08.2–00:09.8`: Quiet airport room tone + natural visual transition into Cut 2. |
 
@@ -63,19 +63,13 @@ All L01 slides (both Variant R and Variant J) and video clips must lock to this 
 ### FFmpeg Web Optimization & Assembly Reference (Rule #3, Rule #4 & Rule #16 — NEVER `-an`!)
 
 ```bash
-# Single-clip 8s Web POV optimization (KEEPING native Veo 3.1 lip-synced AAC audio + airport room tone, normalized to -16 LUFS)
-ffmpeg -y -i raw_with_audio.mp4 \
-  -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2" \
-  -c:v libx264 -pix_fmt yuv420p -crf 26 \
-  -c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11" \
-  -movflags +faststart assets/video/tabi_l01_pov.mp4
-
-# Optional 2-cut 20s extension (extract Cut 1 last frame, normalize BOTH video + native AAC audio streams, and concat WITHOUT -an)
+# MANDATORY 2-cut (~16-22s) 2-turn seamless assembly (10s 1-turn shortcuts forbidden!)
+# Extract Cut 1 last frame, normalize BOTH video (1280x720) + native AAC audio (-16 LUFS), and concat WITHOUT -an:
 ffmpeg -sseof -0.1 -i L01_cut1_raw.mp4 -frames:v 1 L01_cut1_lastframe.png
-ffmpeg -y -i L01_cut1_raw.mp4 -c:v libx264 -pix_fmt yuv420p -crf 26 -c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11" L01_cut1_norm.mp4
-ffmpeg -y -i L01_cut2_raw.mp4 -c:v libx264 -pix_fmt yuv420p -crf 26 -c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11" L01_cut2_norm.mp4
+ffmpeg -y -i L01_cut1_raw.mp4 -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2" -c:v libx264 -pix_fmt yuv420p -crf 26 -c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11" L01_cut1_norm.mp4
+ffmpeg -y -i L01_cut2_raw.mp4 -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2" -c:v libx264 -pix_fmt yuv420p -crf 26 -c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11" L01_cut2_norm.mp4
 printf "file 'L01_cut1_norm.mp4'\nfile 'L01_cut2_norm.mp4'\n" > concat_L01.txt
-ffmpeg -y -f concat -safe 0 -i concat_L01.txt -c copy -movflags +faststart L01_pov_20s.mp4
+ffmpeg -y -f concat -safe 0 -i concat_L01.txt -c copy -movflags +faststart assets/video/tabi_l01_pov.mp4
 ```
 
 ---
@@ -203,12 +197,12 @@ Strict constraints: Photorealistic live-action photography. Do NOT write any ful
 
 ### 4.6 Video Cut 1 — `VIDEO_CUT_1` (`L01_cut1_raw.mp4`, 0–10s)
 - **Aspect Ratio**: `16:9`
-- **Image References**: `["L01_keyframe_clean.png"]` *(NEVER use `L01_slide1_cover`)*
+- **Image References**: `["tabi_l01_pov_poster.jpg", "TABI_Plus_L01_Storyboard_20s.jpg"]` (`[POV_POSTER_1M, STORYBOARD_6FRAME_20S]`) *(NEVER feed 35mm wide `L01_keyframe_clean.png` or `L01_slide1_cover` into Veo 3.1)*
 
 ```text
-First-person POV live-action video continuing from the referenced KEYFRAME_CLEAN subject/setting (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
+First-person POV live-action video continuing from the referenced 1m bust-up POV poster (tabi_l01_pov_poster.jpg) and 6-frame 20s storyboard (TABI_Plus_L01_Storyboard_20s.jpg) (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
 Setting & lighting: Haneda Airport Terminal 3 Arrivals Concourse bathed in soft morning natural Japanese daylight through glass walls, warm wood-and-stone information counter with a folded airport bus route leaflet in the foreground, softly blurred concourse signage and distant travelers in the background.
-Subject: The exact same real Japanese airport information staff member from KEYFRAME_CLEAN (late 20s to early 30s, neat navy airport uniform jacket, white collared shirt, understated neckerchief, blank lanyard), photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire shot.
+Subject: The exact same real Japanese airport information staff member from tabi_l01_pov_poster.jpg (late 20s to early 30s, neat navy airport uniform jacket, white collared shirt, understated neckerchief, blank lanyard), photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire shot.
 Second-by-second blocking:
 - 0.0–2.5s: Keeping unbroken direct eye contact straight into the camera lens, the staff member offers a polite slight nod and clearly speaks ONLY this exact short Japanese greeting: "こんにちは！バスですか？" ("Konnichiwa! Basu desu ka?") with a gentle welcoming smile and accurate lip-sync.
 - 2.5–8.0s: Silent listening beat — immediately after finishing "バスですか？", she gently closes her lips and says NOTHING else for the rest of the clip, maintaining unbroken direct eye contact straight into the camera lens with natural blinking, calm breathing, and a slight encouraging nod while waiting for the viewer to ask where the bus is, accompanied only by subtle quiet airport arrival lobby ambient room tone.

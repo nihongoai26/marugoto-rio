@@ -12,7 +12,7 @@
 
 All templates (A–F) inherit these global standards across L01–L08:
 
-1. **Single Master Keyframe (`KEYFRAME_CLEAN`)**: Every lesson generates **one** clean, textless, photorealistic master keyframe first. Both editions (Variant R & Variant J) of all 4 editorial slides (Templates B–E) and the live-action POV video Cut 1 (Template F) **must** reference `KEYFRAME_CLEAN`. Never pass a titled cover slide (`SLIDE_COVER`) or any image containing overlaid text/UI into video generation.
+1. **Slide Master (`KEYFRAME_CLEAN`, ③ 35mm Wide) vs. Video Master (`POV_POSTER_1M`, ④ 50mm 1m Bust-Up)**: Every lesson generates ③ `KEYFRAME_CLEAN` (35mm wide, textless) for both editions (Variant R & Variant J) of all 4 editorial slides (Templates B–E), and generates ④ `POV_POSTER_1M` (`assets/img/tabi_l0x_pov_poster.jpg`, 50mm 1m bust-up) for live-action POV video Cut 1 (Template F), which **must** reference `[POV_POSTER_1M, STORYBOARD_6FRAME_20S]` (`["tabi_l0x_pov_poster.jpg", "TABI_Plus_L0X_Storyboard_20s.jpg"]`). Never feed a 35mm wide `KEYFRAME_CLEAN` cover shot, `SLIDE_COVER`, or any UI-overlaid image into Veo 3.1.
 2. **True Zero-Beginner A1 Discipline (Rule #15)**: For L01–L04, every rendered phrase must be an ultra-short 3–5 word A1 utterance with zero verb conjugations (no te-form, no `〜たいんですが`, no `〜てもいいですか`).
 3. **Dual-Edition Slide Parity (Variant R + Variant J)**: Always generate **Variant R (Romaji primary + small hiragana)** and **Variant J (Kana/Kanji)** as a matched pair referencing the identical `KEYFRAME_CLEAN`, preserving identical visual composition, lighting, and character continuity.
 4. **Editorial Aesthetic**: Casa BRUTUS / Kinfolk magazine photography sensibility — natural Japanese daylight, understated architectural composition, authentic textures, 35mm cinema optics, warm neutral color grading. Zero flat 2D PowerPoint boxes, zero neon SaaS badges, zero AI-template clutter.
@@ -35,22 +35,24 @@ Layer 1 SSOT (L1_SCRIPTS_L01_L08.md — True A1)
 Layer 1.5 Spec (Lxx_STORYBOARD_AND_PROMPTS.md)
         │
         ▼
-[Template A] KEYFRAME_CLEAN (16:9, ZERO text / ZERO UI)
-   ├──► [Template B] SLIDE_COVER      ─► Variant R (Romaji+hiragana) & Variant J (Kana/Kanji)
-   ├──► [Template C] SLIDE_PHRASES    ─► Variant R (Romaji+hiragana) & Variant J (Kana/Kanji)
-   ├──► [Template D] SLIDE_ROLEPLAY   ─► Variant R (Romaji+hiragana) & Variant J (Kana/Kanji)
-   ├──► [Template E] SLIDE_CHALLENGE  ─► Variant R (ABC cue)         & Variant J (Kana/Kanji cue)
-   └──► [Template F-1] VIDEO_CUT_1    (image_references: [KEYFRAME_CLEAN], 0–10s)
-              │
-              ▼ (ffmpeg -sseof -0.1 last-frame extract / video_references)
-        [Template F-2] VIDEO_CUT_2    (10–20s seamless extension)
+[② STORYBOARD_6FRAME_20S] (TABI_Plus_L0X_Storyboard_20s.jpg)
+   ├──► [③ Template A] KEYFRAME_CLEAN (16:9 35mm wide, ZERO text / ZERO UI — slide master only)
+   │       ├──► [Template B] SLIDE_COVER      ─► Variant R (Romaji+hiragana) & Variant J (Kana/Kanji)
+   │       ├──► [Template C] SLIDE_PHRASES    ─► Variant R (Romaji+hiragana) & Variant J (Kana/Kanji)
+   │       ├──► [Template D] SLIDE_ROLEPLAY   ─► Variant R (Romaji+hiragana) & Variant J (Kana/Kanji)
+   │       └──► [Template E] SLIDE_CHALLENGE  ─► Variant R (ABC cue)         & Variant J (Kana/Kanji cue)
+   └──► [④ POV_POSTER_1M] (assets/img/tabi_l0x_pov_poster.jpg — 16:9 50mm 1m bust-up POV poster)
+           └──► [Template F-1] VIDEO_CUT_1    (image_references: [POV_POSTER_1M, STORYBOARD_6FRAME_20S], 0–10s)
+                      │
+                      ▼ (ffmpeg -sseof -0.1 last-frame extract / video_references)
+                [Template F-2] VIDEO_CUT_2    (10–20s — # MANDATORY 2-cut (~16-22s) 2-turn seamless assembly (10s 1-turn shortcuts forbidden!))
 ```
 
 ---
 
 ## Template A: Clean Textless Master Keyframe (`KEYFRAME_CLEAN`)
 
-- **Purpose**: The SINGLE canonical reference image for BOTH slide editions (B–E, Variant R & Variant J) AND video generation (F).
+- **Purpose**: The canonical 35mm wide textless reference image for BOTH slide editions (B–E, Variant R & Variant J) and character/venue continuity into ④ `POV_POSTER_1M` (never fed directly into Veo 3.1 video generation F).
 - **Aspect Ratio**: `16:9`
 - **Image References**: None (first generation in the lesson pipeline).
 - **Hard Constraints**:
@@ -266,7 +268,7 @@ Verify **all 6 gates** before generating ANY POV video or challenge reference cu
 6. **「動画の音声剥がし（`-an`）＋別TTS音声の後当て」完全禁止（Native Lip-Synced Audio + Room Tone Mandatory）**: 実写POV動画は必ず **動画モデル（Veo 3.1等）が生成した本人のリップシンク音声＋現場環境音（AAC音声トラック保持）** をそのまま鳴らす。口の動きと別音声がズレ、現場の空気感も消える `-an` 無音化＋別TTS MP3の後当ては一切しない（TTS MP3 を使うのは画面外の生徒側模範解答や静止テキスト行のみ）。
 
 ### Technical Hard Constraints
-1. **Cut 1 MUST start from `KEYFRAME_CLEAN`** (`image_references: [KEYFRAME_CLEAN]`). **NEVER** start from `SLIDE_COVER` or any image with text/UI.
+1. **Cut 1 MUST start from ④ 1m Bust-Up POV Poster + ② 6-Frame 20s Storyboard** (`image_references: [POV_POSTER_1M, STORYBOARD_6FRAME_20S]`, i.e., `["tabi_l0x_pov_poster.jpg", "TABI_Plus_L0X_Storyboard_20s.jpg"]`). **NEVER** feed the 35mm wide `KEYFRAME_CLEAN` cover shot, `SLIDE_COVER`, or any image with text/UI into Veo 3.1, and **`# MANDATORY 2-cut (~16-22s) 2-turn seamless assembly (10s 1-turn shortcuts forbidden!)`** applies to every lesson.
 2. **Cut 2 MUST continue directly from Cut 1's last frame** (extracted via `ffmpeg -sseof -0.1 -i cut1.mp4 -frames:v 1 cut1_lastframe.png` or via `video_references: [cut1.mp4]`), locking identical actor, uniform, lighting, camera position, and background.
 3. **Real Japanese human** (photoreal live-action only).
 4. **Exact Scripted Japanese Speech + Quiet Ambient Room Tone** — specify exact verbatim Japanese dialogue in the speaking window (`0–2.5s`) and strict vocal silence (`lips gently closed, zero speech`) with subtle venue ambient room tone during the learner's response window (`2.5–8s`). Zero English, zero gibberish.
@@ -275,16 +277,17 @@ Verify **all 6 gates** before generating ANY POV video or challenge reference cu
 7. **Audio Verification & Web Optimization (Rule #3 & Rule #16 — NEVER `-an`!)**: Always verify the generated audio stream (`ffprobe` + speech transcription/waveform check; regenerate if wrong line/gibberish appears) and encode for Web **preserving the native AAC audio track** (`-c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11" -movflags +faststart`). **NEVER strip audio with `ffmpeg -an` and NEVER dub a separate TTS MP3 over the POV video.**
 
 ### Fixed Variable Slots — Cut 1 (0–10s)
-- `{{LOCATION_LIGHTING}}`: Venue, authentic real-world Japanese props/fixtures, and natural lighting matching `KEYFRAME_CLEAN`.
-- `{{ACTOR_CONTINUITY}}`: Exact actor and wardrobe continuity from `KEYFRAME_CLEAN`.
+- **Image Refs**: `["tabi_l0x_pov_poster.jpg", "TABI_Plus_L0X_Storyboard_20s.jpg"]` (`[POV_POSTER_1M, STORYBOARD_6FRAME_20S]`)
+- `{{LOCATION_LIGHTING}}`: Venue, authentic real-world Japanese props/fixtures, and natural lighting matching `POV_POSTER_1M` (`tabi_l0x_pov_poster.jpg`).
+- `{{ACTOR_CONTINUITY}}`: Exact actor and wardrobe continuity from `POV_POSTER_1M` and `STORYBOARD_6FRAME_20S`.
 - `{{CUT1_0_3S_ACTION}}`: Opening greeting / visual cue (`0–3s`).
 - `{{CUT1_3_8S_ACTION}}`: Living silent listening beat for the learner's 5-second response (`3–8s`).
 - `{{CUT1_8_10S_ACTION}}`: Recognition nod and physical gesture/transition pose held cleanly at `10s` (`8–10s`).
 
-### Prompt Template (`VIDEO_CUT_1` — 0–10s)
+### Prompt Template (`VIDEO_CUT_1` — 0–10s | Image Refs: `[POV_POSTER_1M, STORYBOARD_6FRAME_20S]`)
 
 ```text
-First-person POV live-action video continuing from the referenced KEYFRAME_CLEAN subject/setting (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
+First-person POV live-action video continuing from the referenced 1m bust-up POV_POSTER_1M (tabi_l0x_pov_poster.jpg) and 6-frame 20s storyboard (STORYBOARD_6FRAME_20S / TABI_Plus_L0X_Storyboard_20s.jpg) (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
 Setting & lighting: {{LOCATION_LIGHTING}}, with authentic real-world Japanese venue details (realistic counter fixtures, registers, menus, and natural lighting — never a sterile artificial set) and lived-in background life softly blurred in shallow depth-of-field bokeh (natural movement of distant passersby, other customers, travelers rolling suitcases, or subtle background staff — never an empty ghost town) plus subtle natural room tone.
 Subject: {{ACTOR_CONTINUITY}} — a real Japanese person, photorealistic live-action footage, maintaining natural, unbroken direct eye contact straight into the camera lens for the entire 10-second shot (with natural blinking, calm breathing, and micro-expressions — never stiff or frozen).
 Second-by-second blocking:
