@@ -13,17 +13,25 @@
 - **Non-Negotiable Video & Audio Rules**:
   1. `VIDEO_CUT_1` (`00:00–00:10`) **MUST** start from `Lxx_keyframe_clean.png` (`KEYFRAME_CLEAN`) — NEVER from `SLIDE_COVER` or any image with text/UI.
   2. `VIDEO_CUT_2` (`00:10–00:20`) **MUST** continue directly from Cut 1's exact last frame (`Lxx_cut1_lastframe.png` or `video_references`).
-  3. Zero English speech, zero on-screen text/subtitles/UI, zero personal names anywhere. Strip raw audio (`ffmpeg -an`) and sync native Japanese MP3 tracks.
+  3. **Native Lip-Synced Video Audio + Venue Room Tone Mandatory (`ffmpeg -an` + Separate TTS Dubbing STRICTLY FORBIDDEN — Rule #3 & Rule #16)**: Video prompts must enforce exact scripted Japanese speech during speaking beats and strict vocal silence + natural venue ambient room tone during listening beats (zero English speech, zero gibberish, zero on-screen text/subtitles/UI, zero personal names anywhere). **NEVER strip video audio (`ffmpeg -an`) or dub separate TTS MP3s over on-camera POV speakers** — verify the generated audio stream and preserve the native AAC audio track (`-c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11"`). Use TTS MP3 strictly for off-camera learner model answers and static text rows.
   4. **True Zero-Beginner A1 & Dual-Edition Slides (Rule #15)**: All L02–L08 phrases and dialogues strictly follow the ultra-short True-A1 lines in `docs/tabi_plus/L1_SCRIPTS_L01_L08.md` (zero N4/A2 verb conjugations in L02–L04), and every static slide (Slides 1–4) is generated in both **Variant R (Romaji primary + small hiragana)** and **Variant J (Kana/Kanji)** from `KEYFRAME_CLEAN`.
-  5. **Unbroken Direct Camera Eye Contact & 1m Bust-Up Distance (Rule #16 — TOP PRIORITY)**: In `KEYFRAME_CLEAN` and all POV videos (`VIDEO_CUT_1` / `VIDEO_CUT_2`), the Japanese interlocutor **MUST** maintain unbroken direct eye contact straight into the camera lens for the entire shot (during greeting, during the 3–8s silent listening beat, and during the nod/response/gesture) — never looking sideways, away from the camera, or at other staff. Wide `KEYFRAME_CLEAN` is reserved for cover slides; POV videos and challenge cuts **MUST** be framed close at **chest-up bust-up (`medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level`)** — never a distant wide shot.
+  5. **Unbroken Direct Camera Eye Contact & 1m Bust-Up Distance (Rule #16 — TOP PRIORITY)**: In `KEYFRAME_CLEAN` and all POV videos (`VIDEO_CUT_1` / `VIDEO_CUT_2`), the Japanese interlocutor **MUST** maintain unbroken direct eye contact straight into the camera lens for the entire shot (during greeting, during the silent listening beat, and during the nod/response/gesture) — never looking sideways, away from the camera, or at other staff. Wide `KEYFRAME_CLEAN` is reserved for cover slides; POV videos and challenge cuts **MUST** be framed close at **chest-up bust-up (`medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level`)** — never a distant wide shot.
 
 ```bash
-# Reusable FFmpeg Assembly Pattern (replace Lxx with L02..L08)
+# Reusable FFmpeg Web Optimization & Assembly Pattern (replace Lxx with L02..L08 — NEVER use -an!)
+# Single 8s POV clip (preserving native Veo 3.1 lip-synced AAC audio + venue room tone)
+ffmpeg -y -i Lxx_raw_with_audio.mp4 \
+  -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2" \
+  -c:v libx264 -pix_fmt yuv420p -crf 26 \
+  -c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11" \
+  -movflags +faststart assets/video/tabi_lxx_pov.mp4
+
+# Optional 2-cut 20s extension (extract last frame, normalize both video + native AAC audio, concat WITHOUT -an)
 ffmpeg -sseof -0.1 -i Lxx_cut1_raw.mp4 -frames:v 1 Lxx_cut1_lastframe.png
-ffmpeg -i Lxx_cut1_raw.mp4 -an -c:v copy Lxx_cut1_mute.mp4
-ffmpeg -i Lxx_cut2_raw.mp4 -an -c:v copy Lxx_cut2_mute.mp4
-printf "file 'Lxx_cut1_mute.mp4'\nfile 'Lxx_cut2_mute.mp4'\n" > concat_Lxx.txt
-ffmpeg -f concat -safe 0 -i concat_Lxx.txt -c copy Lxx_pov_20s_mute.mp4
+ffmpeg -y -i Lxx_cut1_raw.mp4 -c:v libx264 -pix_fmt yuv420p -crf 26 -c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11" Lxx_cut1_norm.mp4
+ffmpeg -y -i Lxx_cut2_raw.mp4 -c:v libx264 -pix_fmt yuv420p -crf 26 -c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11" Lxx_cut2_norm.mp4
+printf "file 'Lxx_cut1_norm.mp4'\nfile 'Lxx_cut2_norm.mp4'\n" > concat_Lxx.txt
+ffmpeg -y -f concat -safe 0 -i concat_Lxx.txt -c copy -movflags +faststart Lxx_pov_20s.mp4
 ```
 
 ---
@@ -53,12 +61,12 @@ ffmpeg -f concat -safe 0 -i concat_Lxx.txt -c copy Lxx_pov_20s_mute.mp4
 
 ### 3. 20-Second 2-Cut POV Video Timecode (L02)
 
-| Cut & Timecode | Visual Blocking (Camera & Actor) | Native Audio Sync Note (`-an` + MP3) |
+| Cut & Timecode | Visual Blocking (Camera & Actor) | Native Lip-Synced Video Audio & Room Tone (AAC Preserved) |
 | :--- | :--- | :--- |
-| **Cut 1** `00:00–00:03` | Starting from `L02_keyframe_clean` at eye-level POV across the pale-oak counter, the Japanese hotel staff member smiles warmly, offers a polite slight bow, and greets the viewer. | `00:00.5–00:02.4`: Staff greeting MP3 (`いらっしゃいませ。こんにちは。`). |
+| **Cut 1** `00:00–00:03` | Starting from `L02_keyframe_clean` at eye-level POV across the pale-oak counter, the Japanese hotel staff member smiles warmly, offers a polite slight bow, and greets the viewer. | `00:00.5–00:02.4`: Native lip-synced staff greeting (`いらっしゃいませ。こんにちは。`). |
 | **Cut 1** `00:03–00:08` | **5s Silent Student Beat**: Staff remains silent with warm, attentive eye contact, natural blinking, and a poised posture waiting for the learner to speak. | `00:03.0–00:08.0`: **Silent window (5.0s)** — learner speaks Mission 1 (`チェックイン、おねがいします。`) or (`すみません。チェックイン、おねがいします。`). |
 | **Cut 1** `00:08–00:10` | Staff nods warmly in recognition and smoothly opens both hands toward the leather check-in tray on the counter, holding the poised transition gesture at `00:10.0`. | `00:08.2–00:09.8`: Brief acknowledgement (`はい。`). |
-| **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: staff gently gestures toward the leather tray to receive the passport/key card while speaking calmly in Japanese. | `00:10.2–00:12.8`: Staff follow-up MP3 (`はい。パスポート、おねがいします。` or `ありがとうございます。502です。`). |
+| **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: staff gently gestures toward the leather tray to receive the passport/key card while speaking calmly in Japanese. | `00:10.2–00:12.8`: Native lip-synced staff follow-up (`はい。パスポート、おねがいします。` or `ありがとうございます。502です。`). |
 | **Cut 2** `00:13–00:18` *(3–8s)* | Staff smoothly presents a clean key card/tray gesture while keeping unbroken direct camera-lens eye contact, then holds a warm, attentive listening beat for the learner's luggage request (`にもつ、いいですか？`). | `00:13.2–00:17.8`: Student luggage turn (`にもつ、いいですか？`) + staff response (`はい、だいじょうぶです！`). |
 | **Cut 2** `00:18–00:20` *(8–10s)* | Staff gives a reassuring smile and a polite Japanese bow to close the interaction naturally. | `00:18.0–00:19.8`: Polite closing beat (`ありがとうございます。` / ambient fade). |
 
@@ -124,14 +132,14 @@ Strict constraints: Maintain 100% visual continuity with Cut 1's last frame. Rea
 
 ### 3. 20-Second 2-Cut POV Video Timecode (L03)
 
-| Cut & Timecode | Visual Blocking (Camera & Actor) | Native Audio Sync Note (`-an` + MP3) |
+| Cut & Timecode | Visual Blocking (Camera & Actor) | Native Lip-Synced Video Audio & Room Tone (AAC Preserved) |
 | :--- | :--- | :--- |
-| **Cut 1** `00:00–00:03` | Starting from `L03_keyframe_clean` framed tight at 1m bust-up eye-level POV across the checkout counter, the Japanese clerk maintains unbroken direct eye contact straight into the camera lens, gestures lightly toward the bento box without looking away, and asks in short True-A1 Japanese. | `00:00.4–00:02.8`: Clerk MP3 (`いらっしゃいませ。あたためますか？` or `ふくろは いりますか？`). |
+| **Cut 1** `00:00–00:03` | Starting from `L03_keyframe_clean` framed tight at 1m bust-up eye-level POV across the checkout counter, the Japanese clerk maintains unbroken direct eye contact straight into the camera lens, gestures lightly toward the bento box without looking away, and asks in short True-A1 Japanese. | `00:00.4–00:02.8`: Native lip-synced clerk speech (`いらっしゃいませ。あたためますか？` or `ふくろは いりますか？`). |
 | **Cut 1** `00:03–00:08` | **5s Silent Student Beat**: Clerk remains silent, holding friendly eye contact with natural blinking and a subtle attentive tilt of the head while waiting for the learner to reply. | `00:03.0–00:08.0`: **Silent window (5.0s)** — learner speaks (`はい、あたため、おねがいします。` or Mission 1 `ふくろは だいじょうぶです。`). |
 | **Cut 1** `00:08–00:10` | Clerk nods briskly and cheerfully in confirmation and gently touches the edge of the contactless IC card reader pad on the counter, holding the clean gesture through `00:10.0`. | `00:08.2–00:09.6`: Brief confirmation (`はい！`). |
-| **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: clerk looks back up warmly and states the total while gesturing lightly toward the IC card reader pad. | `00:10.2–00:12.8`: Clerk total MP3 (`780えんです。`). |
+| **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: clerk looks back up warmly and states the total while gesturing lightly toward the IC card reader pad. | `00:10.2–00:12.8`: Native lip-synced clerk total (`780えんです。`). |
 | **Cut 2** `00:13–00:18` *(3–8s)* | Clerk holds unbroken direct camera-lens eye contact during an attentive listening beat for the learner's payment method (`カードで おねがいします。` / `Suicaで おねがいします。`), then nods warmly. | `00:13.0–00:17.8`: Student payment turn (Mission 2 `カードで おねがいします。` / `Suicaで おねがいします。`). |
-| **Cut 2** `00:18–00:20` *(8–10s)* | Clerk offers a cheerful smile and a neat polite Japanese bow to close the transaction. | `00:18.0–00:19.8`: Closing MP3 (`ありがとうございました！`). |
+| **Cut 2** `00:18–00:20` *(8–10s)* | Clerk offers a cheerful smile and a neat polite Japanese bow to close the transaction. | `00:18.0–00:19.8`: Native lip-synced closing (`ありがとうございました！`). |
 
 ### 4. Ready-to-Run Prompts (L03)
 
@@ -195,12 +203,12 @@ Strict constraints: Maintain 100% visual continuity with Cut 1's last frame. Rea
 
 ### 3. 20-Second 2-Cut POV Video Timecode (L04)
 
-| Cut & Timecode | Visual Blocking (Camera & Actor) | Native Audio Sync Note (`-an` + MP3) |
+| Cut & Timecode | Visual Blocking (Camera & Actor) | Native Lip-Synced Video Audio & Room Tone (AAC Preserved) |
 | :--- | :--- | :--- |
-| **Cut 1** `00:00–00:03` | Starting from `L04_keyframe_clean` at eye-level POV across the sunlit Kyoto coffee bar, the barista looks up warmly with a relaxed smile and invites the viewer's order. | `00:00.5–00:02.4`: Barista greeting MP3 (`こんにちは。どうぞ！`). |
+| **Cut 1** `00:00–00:03` | Starting from `L04_keyframe_clean` at eye-level POV across the sunlit Kyoto coffee bar, the barista looks up warmly with a relaxed smile and invites the viewer's order. | `00:00.5–00:02.4`: Native lip-synced barista greeting (`こんにちは。どうぞ！`). |
 | **Cut 1** `00:03–00:08` | **5s Silent Student Beat**: Barista remains silent, holding warm, attentive eye contact with natural blinking and a slight receptive nod while waiting for the learner to order. | `00:03.0–00:08.0`: **Silent window (5.0s)** — learner speaks Mission 1 (`アイスコーヒー、ひとつ おねがいします。`). |
 | **Cut 1** `00:08–00:10` | Barista nods warmly in understanding and smoothly begins an open-palm gesture toward the sunlit cafe seating area, holding the transition pose cleanly at `00:10.0`. | `00:08.2–00:09.6`: Natural reaction beat (`はい！`). |
-| **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: barista completes the polite gesture toward the seating area and asks whether the drink is for here. | `00:10.2–00:12.6`: Barista MP3 (`ここですか？ もちかえりですか？`). |
+| **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: barista completes the polite gesture toward the seating area and asks whether the drink is for here. | `00:10.2–00:12.6`: Native lip-synced barista speech (`ここですか？ もちかえりですか？`). |
 | **Cut 2** `00:13–00:18` *(3–8s)* | Barista keeps unbroken direct camera-lens eye contact while listening attentively for the learner's response (`ここで。` / Mission 2 `もちかえりで。`), then nods warmly. | `00:13.0–00:17.8`: Student for-here/to-go turn (`ここで。` / Mission 2 `もちかえりで。`) + barista nod (`はい、ありがとうございます！`). |
 | **Cut 2** `00:18–00:20` *(8–10s)* | Barista smiles warmly and offers a gentle nod as they turn slightly toward the ceramic cups to begin preparing the drink. | `00:18.0–00:19.8`: Warm closing beat (`ありがとうございます！`). |
 
@@ -266,12 +274,12 @@ Strict constraints: Maintain 100% visual continuity with Cut 1's last frame. Rea
 
 ### 3. 20-Second 2-Cut POV Video Timecode (L05)
 
-| Cut & Timecode | Visual Blocking (Camera & Actor) | Native Audio Sync Note (`-an` + MP3) |
+| Cut & Timecode | Visual Blocking (Camera & Actor) | Native Lip-Synced Video Audio & Room Tone (AAC Preserved) |
 | :--- | :--- | :--- |
-| **Cut 1** `00:00–00:03` | Starting from `L05_keyframe_clean` at eye-level POV across the warm cedar counter, the Japanese staff member greets the viewer energetically with a bright smile and polite nod. | `00:00.4–00:02.8`: Staff greeting MP3 (`いらっしゃいませ！ なんにんですか？`). |
+| **Cut 1** `00:00–00:03` | Starting from `L05_keyframe_clean` at eye-level POV across the warm cedar counter, the Japanese staff member greets the viewer energetically with a bright smile and polite nod. | `00:00.4–00:02.8`: Native lip-synced staff greeting (`いらっしゃいませ！ なんにんですか？`). |
 | **Cut 1** `00:03–00:08` | **5s Silent Student Beat**: Staff remains silent, holding warm, cheerful eye contact with natural blinking and an attentive nod while waiting for the learner to answer. | `00:03.0–00:08.0`: **Silent window (5.0s)** — learner speaks (`ひとりです。` or Mission 1 `ふたりです。`). |
 | **Cut 1** `00:08–00:10` | Staff smiles widely, nods briskly in understanding, and smoothly sweeps an open right palm toward the cedar counter seating, holding the transition pose cleanly at `00:10.0`. | `00:08.2–00:09.8`: Staff seating cue (`こちらへ どうぞ！`). |
-| **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: staff gently places/indicates the folded paper menu on the cedar counter with a welcoming gesture while speaking briefly in Japanese. | `00:10.2–00:12.8`: Staff prompt MP3 (`こちらへ どうぞ！ ごちゅうもんは？`). |
+| **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: staff gently places/indicates the folded paper menu on the cedar counter with a welcoming gesture while speaking briefly in Japanese. | `00:10.2–00:12.8`: Native lip-synced staff prompt (`こちらへ どうぞ！ ごちゅうもんは？`). |
 | **Cut 2** `00:13–00:18` *(3–8s)* | Staff maintains unbroken direct camera-lens eye contact during a friendly silent listening beat for the learner's order (`これと これ、おねがいします。`) or Mission 2 check request (`おかいけい、おねがいします。`). | `00:13.0–00:17.8`: Student order/check turn (`これと これ、おねがいします。` / `おかいけい、おねがいします。`) + staff confirmation (`はい、ありがとうございます！`). |
 | **Cut 2** `00:18–00:20` *(8–10s)* | Staff gives an energetic, reassuring nod and warm smile to close the interaction naturally. | `00:18.0–00:19.8`: Warm closing beat (`少々お待ちください！`). |
 
@@ -337,12 +345,12 @@ Strict constraints: Maintain 100% visual continuity with Cut 1's last frame. Rea
 
 ### 3. 20-Second 2-Cut POV Video Timecode (L06)
 
-| Cut & Timecode | Visual Blocking (Camera & Actor) | Native Audio Sync Note (`-an` + MP3) |
+| Cut & Timecode | Visual Blocking (Camera & Actor) | Native Lip-Synced Video Audio & Room Tone (AAC Preserved) |
 | :--- | :--- | :--- |
-| **Cut 1** `00:00–00:03` | Starting from `L06_keyframe_clean` at eye-level POV by the Kyoto station attendant booth, the attendant makes warm direct eye contact, gives a polite slight nod, and invites the viewer's question. | `00:00.5–00:02.4`: Attendant greeting MP3 (`こんにちは。`). |
+| **Cut 1** `00:00–00:03` | Starting from `L06_keyframe_clean` at eye-level POV by the Kyoto station attendant booth, the attendant makes warm direct eye contact, gives a polite slight nod, and invites the viewer's question. | `00:00.5–00:02.4`: Native lip-synced attendant greeting (`こんにちは。`). |
 | **Cut 1** `00:03–00:08` | **5s Silent Student Beat**: Attendant remains silent, holding calm, attentive eye contact with natural blinking and a subtle encouraging lean forward while waiting for the learner to speak. | `00:03.0–00:08.0`: **Silent window (5.0s)** — learner speaks Mission 1 (`すみません。しぶやえきは どこですか？`). |
 | **Cut 1** `00:08–00:10` | Attendant nods warmly in recognition and smoothly raises an open polite hand toward the sunlit station exit corridor, holding this transition gesture steadily through `00:10.0`. | `00:08.2–00:09.6`: Attendant acknowledgement (`はい！`). |
-| **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: attendant extends the open-palm gesture clearly toward the exit stairwell while speaking calmly in Japanese. | `00:10.2–00:12.6`: Attendant direction MP3 (`まっすぐです。`). |
+| **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: attendant extends the open-palm gesture clearly toward the exit stairwell while speaking calmly in Japanese. | `00:10.2–00:12.6`: Native lip-synced attendant direction (`まっすぐです。`). |
 | **Cut 2** `00:13–00:18` *(3–8s)* | Attendant maintains unbroken direct camera-lens eye contact during a calm listening beat for the learner's follow-up (`ちかいですか？` / Mission 2 `ちかいですか？ ここですか？`), then nods with a reassuring smile. | `00:13.2–00:17.8`: Student follow-up (Mission 2 `ちかいですか？ ここですか？`) + attendant answer (`はい、あるいて 5ふんです。`). |
 | **Cut 2** `00:18–00:20` *(8–10s)* | Attendant gives a warm smile and a polite slight Japanese bow to send the traveler on their way. | `00:18.0–00:19.8`: Polite closing beat (`はい、そうです！`). |
 
@@ -408,12 +416,12 @@ Strict constraints: Maintain 100% visual continuity with Cut 1's last frame. Rea
 
 ### 3. 20-Second 2-Cut POV Video Timecode (L07)
 
-| Cut & Timecode | Visual Blocking (Camera & Actor) | Native Audio Sync Note (`-an` + MP3) |
+| Cut & Timecode | Visual Blocking (Camera & Actor) | Native Lip-Synced Video Audio & Room Tone (AAC Preserved) |
 | :--- | :--- | :--- |
-| **Cut 1** `00:00–00:03` | Starting from `L07_keyframe_clean` at eye-level POV in the Kyoto/Omotesando select shop, the Japanese staff member smiles warmly, offers a polite slight nod, and greets the viewer. | `00:00.5–00:02.4`: Staff greeting MP3 (`いらっしゃいませ。`). |
+| **Cut 1** `00:00–00:03` | Starting from `L07_keyframe_clean` at eye-level POV in the Kyoto/Omotesando select shop, the Japanese staff member smiles warmly, offers a polite slight nod, and greets the viewer. | `00:00.5–00:02.4`: Native lip-synced staff greeting (`いらっしゃいませ。`). |
 | **Cut 1** `00:03–00:08` | **5s Silent Student Beat**: Staff remains silent, holding warm, approachable eye contact with natural blinking and calm posture while waiting for the learner to speak. | `00:03.0–00:08.0`: **Silent window (5.0s)** — learner speaks Mission 1 (`すみません。これは いくらですか？`) or (`Mサイズは ありますか？`). |
 | **Cut 1** `00:08–00:10` | Staff nods warmly in recognition and smoothly reaches toward the neatly hung indigo jacket on the rack, holding this poised transition gesture steadily at `00:10.0`. | `00:08.2–00:09.8`: Staff reply (`はい、5,000えんです。`). |
-| **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: staff lifts/presents the indigo jacket on its wooden hanger politely toward the camera while speaking warmly in Japanese. | `00:10.2–00:12.6`: Staff presentation MP3 (`はい、あります！ どうぞ。`). |
+| **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: staff lifts/presents the indigo jacket on its wooden hanger politely toward the camera while speaking warmly in Japanese. | `00:10.2–00:12.6`: Native lip-synced staff presentation (`はい、あります！ どうぞ。`). |
 | **Cut 2** `00:13–00:18` *(3–8s)* | Staff maintains unbroken direct camera-lens eye contact during an attentive listening beat for the learner's tax-free/purchase request (Mission 2 `めんぜい、いいですか？ これ、ください。`), then nods warmly. | `00:13.0–00:17.8`: Student turn (Mission 2 `めんぜい、いいですか？ これ、ください。`) + staff response (`はい、だいじょうぶです。`). |
 | **Cut 2** `00:18–00:20` *(8–10s)* | Staff offers a warm, unhurried smile and polite slight Japanese bow to close the interaction naturally. | `00:18.0–00:19.8`: Polite closing beat (`ありがとうございます！`). |
 
@@ -479,12 +487,12 @@ Strict constraints: Maintain 100% visual continuity with Cut 1's last frame. Rea
 
 ### 3. 20-Second 2-Cut POV Video Timecode (L08)
 
-| Cut & Timecode | Visual Blocking (Camera & Actor) | Native Audio Sync Note (`-an` + MP3) |
+| Cut & Timecode | Visual Blocking (Camera & Actor) | Native Lip-Synced Video Audio & Room Tone (AAC Preserved) |
 | :--- | :--- | :--- |
-| **Cut 1** `00:00–00:03` | Starting from `L08_keyframe_clean` at eye-level seated POV beside the sunlit Kyoto window table, the Japanese staff member gestures gently toward the closed menu and speaks a natural-paced explanation in Japanese. | `00:00.4–00:02.8`: Staff explanation MP3 (`こちらは えびの スープです。`). |
+| **Cut 1** `00:00–00:03` | Starting from `L08_keyframe_clean` at eye-level seated POV beside the sunlit Kyoto window table, the Japanese staff member gestures gently toward the closed menu and speaks a natural-paced explanation in Japanese. | `00:00.4–00:02.8`: Native lip-synced staff explanation (`こちらは えびの スープです。`). |
 | **Cut 1** `00:03–00:08` | **5s Silent Student Beat**: Staff remains completely silent, holding calm, patient, reassuring eye contact with natural blinking and a gentle attentive nod while waiting for the learner to ask them to slow down or state an allergy. | `00:03.0–00:08.0`: **Silent window (5.0s)** — learner speaks Mission 1 (`もういちど おねがいします。ゆっくり おねがいします。`) or Mission 2 (`えびは だめです。`). |
 | **Cut 1** `00:08–00:10` | Staff nods warmly and reassuringly, slightly softening their posture and leaning in gently to speak more slowly, holding this calm transition pose steadily at `00:10.0`. | `00:08.2–00:09.6`: Reassuring nod beat (`はい！`). |
-| **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: staff speaks slowly and clearly in gentle natural Japanese with a calm, reassuring expression. | `00:10.2–00:12.8`: Slow, clear staff clarification MP3 (`えびの スープです。`). |
+| **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: staff speaks slowly and clearly in gentle natural Japanese with a calm, reassuring expression. | `00:10.2–00:12.8`: Native lip-synced slow, clear staff clarification (`えびの スープです。`). |
 | **Cut 2** `00:13–00:18` *(3–8s)* | Staff maintains unbroken direct camera-lens eye contact during a warm, patient silent listening beat for the learner's allergy request (`あ、えびは だめです。`), then nods decisively in reassurance. | `00:13.0–00:17.8`: Student allergy turn (Mission 2 `えびは だめです。`) + staff reassurance (`わかりました！ だいじょうぶです。`). |
 | **Cut 2** `00:18–00:20` *(8–10s)* | Staff gives a kind, reassuring smile and a gentle polite Japanese bow to close the interaction naturally. | `00:18.0–00:19.8`: Warm closing beat (`だいじょうぶです！`). |
 

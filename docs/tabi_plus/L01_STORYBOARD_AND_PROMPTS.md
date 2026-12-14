@@ -40,39 +40,42 @@ All L01 slides (both Variant R and Variant J) and video clips must lock to this 
 > **Critical Continuity Rules**:
 > - **Cut 1 MUST start from `L01_keyframe_clean` (`KEYFRAME_CLEAN`)** — NEVER from `L01_slide1_cover`.
 > - **Cut 2 MUST continue from Cut 1's exact last frame** (`ffmpeg -sseof -0.1 -i L01_cut1_raw.mp4 -frames:v 1 L01_cut1_lastframe.png`, or `video_references`).
-> - **Audio Strategy (Rule #3)**: Generate with Japanese-only / silent listening beats, then strip the raw video audio track (`ffmpeg -an`) and synchronize native Japanese MP3 audio generated via Chrome AI Studio / TTS.
+> - **Audio Strategy (Rule #3 & Rule #16 — NEVER `-an`!)**: **「動画の音声剥がし（`-an`）＋別TTS音声の後当て」を完全禁止**。実写POV動画は必ず **動画モデル（Veo 3.1等）が生成した本人のリップシンク音声＋羽田空港の自然な環境音（room tone・AAC音声トラック保持）** をそのまま鳴らす（口の動きと別音声がズレる後当ては一切しない。TTS MP3 を使うのは画面外の生徒側模範解答 `c1_model.mp3` や静止テキスト行のみ）。生成直後に必ず音声トラックを文字起こし・波形検査し、台本外の発話や英語が混入した場合は再生成する。
 > - **True A1 Audio Lock (Rule #15)**: Every spoken line uses ONLY the exact ultra-short A1 lines from `L1_SCRIPTS_L01_L08.md` (zero N4 grammar).
 > - **Unbroken Direct Camera Eye Contact & 1m Bust-Up Distance (Rule #16)**: The staff member MUST maintain unbroken direct eye contact straight into the camera lens throughout `KEYFRAME_CLEAN`, `VIDEO_CUT_1`, and `VIDEO_CUT_2` (greeting, silent listening beats, and gestures/nods) — zero sideways glances, zero looking off-camera, zero looking at other staff. Wide `KEYFRAME_CLEAN` is for the cover slide; POV videos and challenge cuts MUST be framed tight at **medium close-up (chest-up bust-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level)** — never a distant wide shot.
 
-### Cut 1 (`L01_cut1.mp4` — `00:00` to `00:10`)
+### Cut 1 (`L01_cut1.mp4` — `00:00` to `00:08` / `00:10`)
 
-| Timecode | Visual Blocking (Camera & Actor) | Native Audio Sync Note (`-an` + MP3) |
+| Timecode | Visual Blocking (Camera & Actor) | Native Lip-Synced Video Audio & Room Tone (AAC Preserved) |
 | :--- | :--- | :--- |
-| **`00:00–00:03`** | Starting cleanly from `L01_keyframe_clean` at eye-level POV behind the Haneda Terminal 3 information counter, the Japanese staff member makes warm direct eye contact, gives a polite slight nod, and offers a brief welcoming smile. | `00:00.5–00:02.2`: Play native Japanese staff greeting MP3 (`こんにちは。`). |
-| **`00:03–00:08`** | **5-Second Silent Listening Beat (Student Turn 1)**: Staff remains completely silent, holding warm, attentive eye contact with natural blinking, calm breathing, and a gentle encouraging head tilt as the learner speaks. | `00:03.0–00:08.0`: **Silent window (5.0s)** — Web/Slide countdown active while learner speaks (`すみません。バスは どこですか？`). |
-| **`00:08–00:10`** | Staff nods naturally in recognition with a warm smile and smoothly begins raising an open right palm toward the right side of the concourse, holding the poised transition gesture cleanly at `00:10.0`. | `00:08.2–00:09.8`: Natural visual transition into Cut 2 (`あそこです。` lead-in beat). |
+| **`00:00–00:05.15`** | Starting cleanly from `L01_keyframe_clean` / `tabi_l01_pov_poster.jpg` at 1m chest-up eye-level POV behind the Haneda Terminal 3 information counter, the Japanese staff member makes warm direct eye contact, greets warmly (`"こんにちは！"` at `0.80–1.50s`), holds welcoming eye contact across the counter, and asks `"バスですか？"` (`4.30–5.15s`). | `00:00.0–00:05.15`: **Native Veo 3.1 lip-synced Japanese speech** (`"こんにちは！"` + `"バスですか？"`) + subtle airport arrival lobby room tone (zero separate TTS dubbing). |
+| **`00:05.15–00:10.38`** | **5-Second Silent Listening Beat (Student Turn 1)**: Immediately after finishing `"バスですか？"` at `5.15s`, she gently closes her lips and remains completely silent, holding warm, attentive eye contact with natural blinking and calm breathing as the learner speaks. | `00:05.15–00:10.38`: **Vocal silence + continuous subtle airport room tone** — Web HUD transitions at `5.15s` to the 5.0s `YOUR TURN` countdown while learner speaks (`すみません。しんじゅくの バスは どこですか？`). Off-camera `c1_model.mp3` TTS is revealed after the 5.0s countdown finishes. |
+| **`00:08–00:10`** *(2-cut 20s mode)* | Staff nods naturally in recognition with a warm smile and smoothly begins raising an open right palm toward the right side of the concourse, holding the poised transition gesture cleanly at `00:10.0`. | `00:08.2–00:09.8`: Quiet airport room tone + natural visual transition into Cut 2. |
 
 ### Cut 2 (`L01_cut2.mp4` — `00:10` to `00:20`, Last-Frame Extension)
 
-| Timecode | Visual Blocking (Camera & Actor) | Native Audio Sync Note (`-an` + MP3) |
+| Timecode | Visual Blocking (Camera & Actor) | Native Lip-Synced Video Audio & Room Tone (AAC Preserved) |
 | :--- | :--- | :--- |
-| **`00:10–00:13`** *(Cut 2 `0–3s`)* | Continuing seamlessly from Cut 1's exact final frame with zero jump cut, the staff member gestures smoothly toward the right with an open polite hand while speaking clearly in ultra-short A1 Japanese. | `00:10.2–00:12.8`: Play native Japanese staff direction MP3 (`あそこです。みぎです。`). |
-| **`00:13–00:17`** *(Cut 2 `3–7s`)* | **Student Turn 2 Listening Beat**: Staff looks warmly back into the camera with an attentive expression, listening silently while the learner confirms the destination (`しんじゅく ですか？`). | `00:13.0–00:17.0`: **Silent window (4.0s)** for learner confirmation (`しんじゅく ですか？`). |
-| **`00:17–00:20`** *(Cut 2 `7–10s`)* | Staff nods brightly in warm confirmation, smiles genuinely, and gives a polite slight Japanese bow as the learner says thank you (`ありがとうございます。`). | `00:17.2–00:19.0`: Play native Japanese confirmation MP3 (`はい、そうです！`). |
+| **`00:10–00:13`** *(Cut 2 `0–3s`)* | Continuing seamlessly from Cut 1's exact final frame with zero jump cut, the staff member gestures smoothly toward the right with an open polite hand while speaking clearly in ultra-short A1 Japanese. | `00:10.2–00:12.8`: **Native lip-synced staff speech** (`"あそこです。みぎです。"`) + airport room tone. |
+| **`00:13–00:17`** *(Cut 2 `3–7s`)* | **Student Turn 2 Listening Beat**: Staff looks warmly back into the camera with an attentive expression, listening silently while the learner confirms the destination (`しんじゅく ですか？`). | `00:13.0–00:17.0`: **Vocal silence + subtle airport room tone (4.0s)** for learner confirmation (`しんじゅく ですか？`). |
+| **`00:17–00:20`** *(Cut 2 `7–10s`)* | Staff nods brightly in warm confirmation, smiles genuinely, and gives a polite slight Japanese bow as the learner says thank you (`ありがとうございます。`). | `00:17.2–00:19.0`: **Native lip-synced confirmation** (`"はい、そうです！"`) + airport room tone. |
 
-### FFmpeg Assembly Reference (Rule #3 & Rule #4)
+### FFmpeg Web Optimization & Assembly Reference (Rule #3, Rule #4 & Rule #16 — NEVER `-an`!)
 
 ```bash
-# 1. Extract Cut 1 last frame for Cut 2 generation
+# Single-clip 8s Web POV optimization (KEEPING native Veo 3.1 lip-synced AAC audio + airport room tone, normalized to -16 LUFS)
+ffmpeg -y -i raw_with_audio.mp4 \
+  -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2" \
+  -c:v libx264 -pix_fmt yuv420p -crf 26 \
+  -c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11" \
+  -movflags +faststart assets/video/tabi_l01_pov.mp4
+
+# Optional 2-cut 20s extension (extract Cut 1 last frame, normalize BOTH video + native AAC audio streams, and concat WITHOUT -an)
 ffmpeg -sseof -0.1 -i L01_cut1_raw.mp4 -frames:v 1 L01_cut1_lastframe.png
-
-# 2. Strip raw audio from both clips (zero risk of foreign-language artifacts)
-ffmpeg -i L01_cut1_raw.mp4 -an -c:v copy L01_cut1_mute.mp4
-ffmpeg -i L01_cut2_raw.mp4 -an -c:v copy L01_cut2_mute.mp4
-
-# 3. Concatenate into one seamless 20s silent master video
-printf "file 'L01_cut1_mute.mp4'\nfile 'L01_cut2_mute.mp4'\n" > concat_L01.txt
-ffmpeg -f concat -safe 0 -i concat_L01.txt -c copy L01_pov_20s_mute.mp4
+ffmpeg -y -i L01_cut1_raw.mp4 -c:v libx264 -pix_fmt yuv420p -crf 26 -c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11" L01_cut1_norm.mp4
+ffmpeg -y -i L01_cut2_raw.mp4 -c:v libx264 -pix_fmt yuv420p -crf 26 -c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11" L01_cut2_norm.mp4
+printf "file 'L01_cut1_norm.mp4'\nfile 'L01_cut2_norm.mp4'\n" > concat_L01.txt
+ffmpeg -y -f concat -safe 0 -i concat_L01.txt -c copy -movflags +faststart L01_pov_20s.mp4
 ```
 
 ---
@@ -207,10 +210,9 @@ First-person POV live-action video continuing from the referenced KEYFRAME_CLEAN
 Setting & lighting: Haneda Airport Terminal 3 Arrivals Concourse bathed in soft morning natural Japanese daylight through glass walls, warm wood-and-stone information counter with a folded airport bus route leaflet in the foreground, softly blurred concourse signage and distant travelers in the background.
 Subject: The exact same real Japanese airport information staff member from KEYFRAME_CLEAN (late 20s to early 30s, neat navy airport uniform jacket, white collared shirt, understated neckerchief, blank lanyard), photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire shot.
 Second-by-second blocking:
-- 0–3s: Keeping unbroken direct eye contact straight into the camera lens, the staff member offers a polite slight nod and gives a brief natural Japanese greeting ("Konnichiwa") with a gentle welcoming smile.
-- 3–8s: Silent listening beat — the staff member remains completely silent, maintaining unbroken direct eye contact straight into the camera lens with natural blinking, calm breathing, and a slight encouraging head tilt while waiting for the viewer to ask where the bus is.
-- 8–10s: Keeping eyes locked straight into the camera lens, the staff member nods naturally in recognition with a warm expression and smoothly begins raising an open right palm toward the right side of the concourse (without turning eyes away from the lens), holding this clean transition posture steadily through second 10 for seamless continuation.
-Strict constraints: Real Japanese human, photorealistic live-action only. MANDATORY Rule #16 eye contact: maintain unbroken direct eye contact straight into the camera lens for the ENTIRE shot (during greeting, during the 3–8s silent listening beat, and during the nod/gesture) — NEVER look sideways, NEVER look away from the camera, NEVER look at off-screen staff. Speak ONLY natural Japanese during the opening greeting — ZERO English speech, ZERO foreign words. ZERO on-screen text, ZERO subtitles, ZERO logos, ZERO UI overlays.
+- 0.0–2.5s: Keeping unbroken direct eye contact straight into the camera lens, the staff member offers a polite slight nod and clearly speaks ONLY this exact short Japanese greeting: "こんにちは！バスですか？" ("Konnichiwa! Basu desu ka?") with a gentle welcoming smile and accurate lip-sync.
+- 2.5–8.0s: Silent listening beat — immediately after finishing "バスですか？", she gently closes her lips and says NOTHING else for the rest of the clip, maintaining unbroken direct eye contact straight into the camera lens with natural blinking, calm breathing, and a slight encouraging nod while waiting for the viewer to ask where the bus is, accompanied only by subtle quiet airport arrival lobby ambient room tone.
+Strict constraints: Real Japanese human, photorealistic live-action only. MANDATORY Rule #16 eye contact & native audio: maintain unbroken direct eye contact straight into the camera lens for the ENTIRE shot (during greeting and during the 2.5–8.0s silent listening beat) — NEVER look sideways, NEVER look away from the camera, NEVER look at off-screen staff. Speak ONLY the exact Japanese greeting "こんにちは！バスですか？" in 0.0–2.5s, followed by strict vocal silence + subtle airport room tone in 2.5–8.0s — ZERO second sentence, ZERO English speech, ZERO foreign words, ZERO gibberish. Preserve native AAC audio (NEVER strip with ffmpeg -an or dub separate TTS). ZERO on-screen text, ZERO subtitles, ZERO logos, ZERO UI overlays.
 ```
 
 ---

@@ -1169,9 +1169,12 @@
       let playAllTimer = null;
 
       let challengeState = "idle"; // idle | staff | countdown | model | done
+      let staffSpeechRaf = null;
+      let staffSpeechTimer = null;
       let countdownRaf = null;
       let countdownStart = 0;
       const COUNTDOWN_MS = 5000;
+      const STAFF_SPEECH_END_SEC = 5.15;
 
       const dialogueRows = Array.from(document.querySelectorAll("#dialogueList .dialogue-row"));
       const allAudioRows = Array.from(document.querySelectorAll(".audio-row"));
@@ -1191,10 +1194,10 @@
       const replayStaffBtn = document.getElementById("replayStaffBtn");
       const replayModelBtn = document.getElementById("replayModelBtn");
 
-      const STAFF_AUDIO = "assets/audio/tabi_l01/c1_staff.mp3";
       const MODEL_AUDIO = "assets/audio/tabi_l01/c1_model.mp3";
       const POSTER_URL = "assets/img/tabi_l01_pov_poster.jpg";
       const VIDEO_URL = "assets/video/tabi_l01_pov.mp4";
+      const STAFF_AUDIO = VIDEO_URL ? "" : "assets/audio/tabi_l01/c1_staff.mp3";
 
       const povStage = document.getElementById("povStage");
       const povPoster = document.getElementById("povPoster");
@@ -1207,14 +1210,13 @@
         povVideo.className = "pov-video";
         povVideo.src = VIDEO_URL;
         povVideo.poster = POSTER_URL;
-        povVideo.preload = "metadata";
+        povVideo.preload = "auto";
         povVideo.playsInline = true;
         povVideo.muted = true;
-        povVideo.loop = true;
-        povVideo.setAttribute("preload", "metadata");
+        povVideo.loop = false;
+        povVideo.setAttribute("preload", "auto");
         povVideo.setAttribute("playsinline", "");
         povVideo.setAttribute("muted", "");
-        povVideo.setAttribute("loop", "");
         povVideo.setAttribute("aria-label", "Haneda Airport information staff POV");
         povStage.insertBefore(povVideo, povPoster);
         povPoster.style.display = "none";
@@ -1228,23 +1230,72 @@
         done: "Challenge Complete",
       };
 
-      function setPovState(state) {
+      function stopStaffSpeechWatch() {
+        if (staffSpeechRaf !== null) {
+          cancelAnimationFrame(staffSpeechRaf);
+          staffSpeechRaf = null;
+        }
+        if (staffSpeechTimer !== null) {
+          clearInterval(staffSpeechTimer);
+          staffSpeechTimer = null;
+        }
+        if (povVideo) {
+          povVideo.ontimeupdate = null;
+          povVideo.onended = null;
+        }
+      }
+
+      function setPovState(state, { keepVideoPlaying = false } = {}) {
         povStage.setAttribute("data-state", state);
         povStatusText.textContent = POV_STATUS_LABELS[state] || POV_STATUS_LABELS.idle;
-        if (povVideo) {
-          if (state === "staff" || state === "countdown" || state === "model") {
-            if (state === "staff") {
-              try { povVideo.currentTime = 0; } catch (_) {}
-            }
-            const vp = povVideo.play();
-            if (vp && typeof vp.catch === "function") vp.catch(() => {});
-          } else {
+        if (povVideo && !keepVideoPlaying) {
+          if (state === "idle" || state === "done" || state === "model") {
             povVideo.pause();
             if (state === "idle") {
+              povVideo.muted = true;
               try { povVideo.currentTime = 0; } catch (_) {}
             }
           }
         }
+      }
+
+      function playNativePovVideo({ onSpeechEnd = null, pauseAtSpeechEnd = false } = {}) {
+        if (!povVideo) return;
+        stopStaffSpeechWatch();
+        povVideo.loop = false;
+        povVideo.removeAttribute("loop");
+        povVideo.removeAttribute("muted");
+        povVideo.muted = false;
+        povVideo.volume = 1.0;
+        povVideo.playbackRate = playbackRate;
+        try { povVideo.currentTime = 0; } catch (_) {}
+        const vp = povVideo.play();
+        if (vp && typeof vp.catch === "function") vp.catch(() => {});
+
+        let fired = false;
+        function checkSpeechBoundary() {
+          if (fired || !povVideo) return;
+          if (povVideo.currentTime >= STAFF_SPEECH_END_SEC || povVideo.ended) {
+            fired = true;
+            stopStaffSpeechWatch();
+            if (pauseAtSpeechEnd) {
+              povVideo.pause();
+            }
+            if (onSpeechEnd) onSpeechEnd();
+            return;
+          }
+        }
+        function rafLoop() {
+          if (fired || !povVideo) return;
+          checkSpeechBoundary();
+          if (!fired) {
+            staffSpeechRaf = requestAnimationFrame(rafLoop);
+          }
+        }
+        povVideo.ontimeupdate = checkSpeechBoundary;
+        povVideo.onended = checkSpeechBoundary;
+        staffSpeechTimer = setInterval(checkSpeechBoundary, 40);
+        staffSpeechRaf = requestAnimationFrame(rafLoop);
       }
 
       // Script toggle
@@ -1270,6 +1321,7 @@
         btn.addEventListener("click", () => {
           playbackRate = parseFloat(btn.getAttribute("data-speed-btn"));
           player.playbackRate = playbackRate;
+          if (povVideo) povVideo.playbackRate = playbackRate;
           document.querySelectorAll("[data-speed-btn]").forEach((b) => {
             b.setAttribute("aria-pressed", String(b === btn));
           });
@@ -1295,11 +1347,15 @@
       function stopAllAudio() {
         clearTimeout(playAllTimer);
         playAllTimer = null;
+        stopStaffSpeechWatch();
         stopCountdown();
         player.pause();
         player.currentTime = 0;
         player.muted = false;
         player.onended = null;
+        if (povVideo) {
+          povVideo.pause();
+        }
         isPlayingAll = false;
         playAllIndex = -1;
         playAllLabel.textContent = "Play All";
@@ -1450,25 +1506,20 @@
       });
 
       // POV Speaking Challenge
-      function revealAndPlayModel() {
+      function revealModelAnswer() {
+        stopStaffSpeechWatch();
         stopCountdown();
-        challengeState = "model";
-        setPovState("model");
-        modelAnswerBlock.classList.add("is-revealed", "is-active");
+        staffPromptBlock.classList.remove("is-active");
+        challengeState = "done";
+        setPovState("done");
+        modelAnswerBlock.classList.add("is-revealed");
+        modelAnswerBlock.classList.remove("is-active");
         challengeBtnLabel.textContent = "Replay Challenge";
-        playFile(MODEL_AUDIO, {
-          muted: false,
-          onEnded: () => {
-            modelAnswerBlock.classList.remove("is-active");
-            challengeState = "done";
-            setPovState("done");
-          },
-        });
       }
 
       function startCountdown() {
         challengeState = "countdown";
-        setPovState("countdown");
+        setPovState("countdown", { keepVideoPlaying: true });
         turnPanel.classList.add("is-visible");
         skipCountdownBtn.hidden = false;
         countdownStart = performance.now();
@@ -1482,7 +1533,7 @@
           turnFill.style.transform = `scaleX(${remaining / COUNTDOWN_MS})`;
 
           if (remaining <= 0) {
-            revealAndPlayModel();
+            revealModelAnswer();
             return;
           }
           countdownRaf = requestAnimationFrame(tick);
@@ -1496,41 +1547,65 @@
         stopAllAudio();
         modelAnswerBlock.classList.remove("is-revealed", "is-active");
         challengeState = "staff";
-        setPovState("staff");
+        setPovState("staff", { keepVideoPlaying: true });
         challengeBtnLabel.textContent = "Restart Challenge";
         staffPromptBlock.classList.add("is-active");
 
-        playFile(STAFF_AUDIO, {
-          muted: false,
-          onEnded: () => {
-            staffPromptBlock.classList.remove("is-active");
-            if (challengeState === "staff") {
-              startCountdown();
-            }
-          },
-        });
+        if (povVideo) {
+          playNativePovVideo({
+            pauseAtSpeechEnd: false,
+            onSpeechEnd: () => {
+              staffPromptBlock.classList.remove("is-active");
+              if (challengeState === "staff") {
+                startCountdown();
+              }
+            },
+          });
+        } else if (STAFF_AUDIO) {
+          playFile(STAFF_AUDIO, {
+            muted: false,
+            onEnded: () => {
+              staffPromptBlock.classList.remove("is-active");
+              if (challengeState === "staff") {
+                startCountdown();
+              }
+            },
+          });
+        }
       });
 
       skipCountdownBtn.addEventListener("click", () => {
         if (challengeState === "countdown") {
-          revealAndPlayModel();
+          revealModelAnswer();
         }
       });
 
       replayStaffBtn.addEventListener("click", () => {
+        const wasDone = challengeState === "done";
         stopAllAudio();
-        setPovState("staff");
+        setPovState("staff", { keepVideoPlaying: true });
         staffPromptBlock.classList.add("is-active");
-        playFile(STAFF_AUDIO, {
-          muted: false,
-          onEnded: () => {
-            staffPromptBlock.classList.remove("is-active");
-            setPovState(challengeState === "done" ? "done" : "idle");
-          },
-        });
+        if (povVideo) {
+          playNativePovVideo({
+            pauseAtSpeechEnd: true,
+            onSpeechEnd: () => {
+              staffPromptBlock.classList.remove("is-active");
+              setPovState(wasDone ? "done" : "idle");
+            },
+          });
+        } else if (STAFF_AUDIO) {
+          playFile(STAFF_AUDIO, {
+            muted: false,
+            onEnded: () => {
+              staffPromptBlock.classList.remove("is-active");
+              setPovState(wasDone ? "done" : "idle");
+            },
+          });
+        }
       });
 
       replayModelBtn.addEventListener("click", () => {
+        const wasDone = challengeState === "done";
         stopAllAudio();
         setPovState("model");
         modelAnswerBlock.classList.add("is-revealed", "is-active");
@@ -1538,7 +1613,8 @@
           muted: false,
           onEnded: () => {
             modelAnswerBlock.classList.remove("is-active");
-            setPovState(challengeState === "done" ? "done" : "idle");
+            challengeState = wasDone ? "done" : challengeState;
+            setPovState(wasDone ? "done" : "idle");
           },
         });
       });
