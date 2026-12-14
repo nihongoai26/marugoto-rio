@@ -59,7 +59,7 @@ SPEECH_SYNTHESIS_RE = re.compile(
     r"\b(?:speechSynthesis|SpeechSynthesisUtterance)\b"
 )
 SEPARATE_STAFF_TTS_RE = re.compile(
-    r"(?:c[12]_staff\.mp3|staff_(?:prompt|tts)[A-Za-z0-9_-]*\.mp3|STAFF_AUDIO\s*=\s*[^;\n]*\.mp3)"
+    r"(?:c[12]_staff\.mp3|staff_(?:prompt|tts)[A-Za-z0-9_-]*\.mp3|\bSTAFF_AUDIO\b)"
 )
 STALE_WIDE_REF_ASSIGN_RE = re.compile(
     r"(?:image_references\s*:\s*\[KEYFRAME_CLEAN\]|"
@@ -371,6 +371,26 @@ def check_gate_8(
             f"Gate ⑧ ({lesson}): {rel} duration is {duration:.2f}s < {min_duration:.2f}s "
             f"(1-turn 8-10s shortcuts are forbidden)"
         )
+    elif duration > 22.5:
+        violations.append(
+            f"Gate ⑧ ({lesson}): {rel} duration is {duration:.2f}s > 22.50s "
+            f"(expected 16.0-22.5s seamless 2-turn window)"
+        )
+
+    # Gate ⑧-QC: Mandatory 2fps visual audit contact sheet (>= 30,000 bytes)
+    qc_sheet_path = repo_root / "assets" / "qc" / f"tabi_{l0x}_contact_sheet.jpg"
+    qc_rel = f"assets/qc/tabi_{l0x}_contact_sheet.jpg"
+    if not qc_sheet_path.is_file():
+        violations.append(
+            f"Gate ⑧-QC ({lesson}): Missing mandatory 2fps contact sheet {qc_rel}"
+        )
+    else:
+        qc_size = qc_sheet_path.stat().st_size
+        if qc_size < 30000:
+            violations.append(
+                f"Gate ⑧-QC ({lesson}): 2fps contact sheet {qc_rel} is too small "
+                f"({qc_size} bytes < 30000 bytes)"
+            )
 
 
 def check_gate_9(repo_root: Path, lesson: str, violations: List[str]) -> None:
@@ -461,6 +481,34 @@ def check_gate_9(repo_root: Path, lesson: str, violations: List[str]) -> None:
         violations.append(
             f"Gate ⑨ ({lesson}): {html_name} missing adaptive response timing(s) (8/5/3s): "
             f"{', '.join(missing_durations)}"
+        )
+
+    # 6. Gate ⑨-SUB: Subtitle ON / OFF (実践) toggle + live #povCaptionBar overlay
+    has_sub_mode_on = bool(
+        re.search(r"data-sub-mode\s*=\s*['\"]on['\"]", html_text)
+    )
+    has_sub_mode_off = bool(
+        re.search(r"data-sub-mode\s*=\s*['\"]off['\"]", html_text)
+    )
+    if not (has_sub_mode_on and has_sub_mode_off):
+        violations.append(
+            f"Gate ⑨-SUB ({lesson}): {html_name} missing data-sub-mode=\"on\" / data-sub-mode=\"off\" buttons"
+        )
+    for required_sub_label in ("字幕 ON", "字幕 OFF"):
+        if required_sub_label not in html_text:
+            violations.append(
+                f"Gate ⑨-SUB ({lesson}): {html_name} missing '{required_sub_label}' toggle label"
+            )
+    if (
+        not re.search(r"id\s*=\s*['\"]povCaptionBar['\"]", html_text)
+        or "#povCaptionBar" not in html_text
+    ):
+        violations.append(
+            f"Gate ⑨-SUB ({lesson}): {html_name} missing live caption overlay #povCaptionBar"
+        )
+    if not re.search(r"<body\b[^>]*\bdata-subtitles\s*=\s*['\"]on['\"]", html_text):
+        violations.append(
+            f"Gate ⑨-SUB ({lesson}): {html_name} <body> missing data-subtitles=\"on\" default attribute"
         )
 
 
