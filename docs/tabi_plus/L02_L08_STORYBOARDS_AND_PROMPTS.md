@@ -11,27 +11,20 @@
 - **Recurring Traveler (Character B, Slides 2–3)**: Late-20s solo traveler wearing a clean white T-shirt under an olive-green overshirt and carrying a compact charcoal-gray daypack.
 - **Camera & Aesthetic Lock**: Casa BRUTUS / Kinfolk editorial live-action photography, photorealistic real Japanese humans, `16:9` widescreen, 35mm cinema lens (`f/2.0` shallow depth of field, eye-level natural framing, subtle film grain).
 - **Non-Negotiable Video & Audio Rules**:
-  1. `VIDEO_CUT_1` (`00:00–00:10`) **MUST** start from `Lxx_keyframe_clean.png` (`KEYFRAME_CLEAN`) — NEVER from `SLIDE_COVER` or any image with text/UI.
+  1. `VIDEO_CUT_1` (`00:00–00:10`) **MUST** start from ④ 1m Bust-Up POV Poster + ② 6-Frame 20s Storyboard (`["tabi_l0x_pov_poster.jpg", "TABI_Plus_L0X_Storyboard_20s.jpg"]` / `[POV_POSTER_1M, STORYBOARD_6FRAME_20S]`) — NEVER feed 35mm wide `Lxx_keyframe_clean.png` (`KEYFRAME_CLEAN`), `SLIDE_COVER`, or any image with text/UI into Veo 3.1.
   2. `VIDEO_CUT_2` (`00:10–00:20`) **MUST** continue directly from Cut 1's exact last frame (`Lxx_cut1_lastframe.png` or `video_references`).
   3. **Native Lip-Synced Video Audio + Venue Room Tone Mandatory (`ffmpeg -an` + Separate TTS Dubbing STRICTLY FORBIDDEN — Rule #3 & Rule #16)**: Video prompts must enforce exact scripted Japanese speech during speaking beats and strict vocal silence + natural venue ambient room tone during listening beats (zero English speech, zero gibberish, zero on-screen text/subtitles/UI, zero personal names anywhere). **NEVER strip video audio (`ffmpeg -an`) or dub separate TTS MP3s over on-camera POV speakers** — verify the generated audio stream and preserve the native AAC audio track (`-c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11"`). Use TTS MP3 strictly for off-camera learner model answers and static text rows.
   4. **True Zero-Beginner A1 & Dual-Edition Slides (Rule #15)**: All L02–L08 phrases and dialogues strictly follow the ultra-short True-A1 lines in `docs/tabi_plus/L1_SCRIPTS_L01_L08.md` (zero N4/A2 verb conjugations in L02–L04), and every static slide (Slides 1–4) is generated in both **Variant R (Romaji primary + small hiragana)** and **Variant J (Kana/Kanji)** from `KEYFRAME_CLEAN`.
   5. **Unbroken Direct Camera Eye Contact & 1m Bust-Up Distance (Rule #16 — TOP PRIORITY)**: In `KEYFRAME_CLEAN` and all POV videos (`VIDEO_CUT_1` / `VIDEO_CUT_2`), the Japanese interlocutor **MUST** maintain unbroken direct eye contact straight into the camera lens for the entire shot (during greeting, during the silent listening beat, and during the nod/response/gesture) — never looking sideways, away from the camera, or at other staff. Wide `KEYFRAME_CLEAN` is reserved for cover slides; POV videos and challenge cuts **MUST** be framed close at **chest-up bust-up (`medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level`)** — never a distant wide shot.
 
 ```bash
-# Reusable FFmpeg Web Optimization & Assembly Pattern (replace Lxx with L02..L08 — NEVER use -an!)
-# Single 8s POV clip (preserving native Veo 3.1 lip-synced AAC audio + venue room tone)
-ffmpeg -y -i Lxx_raw_with_audio.mp4 \
-  -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2" \
-  -c:v libx264 -pix_fmt yuv420p -crf 26 \
-  -c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11" \
-  -movflags +faststart assets/video/tabi_lxx_pov.mp4
-
-# Optional 2-cut 20s extension (extract last frame, normalize both video + native AAC audio, concat WITHOUT -an)
-ffmpeg -sseof -0.1 -i Lxx_cut1_raw.mp4 -frames:v 1 Lxx_cut1_lastframe.png
-ffmpeg -y -i Lxx_cut1_raw.mp4 -c:v libx264 -pix_fmt yuv420p -crf 26 -c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11" Lxx_cut1_norm.mp4
-ffmpeg -y -i Lxx_cut2_raw.mp4 -c:v libx264 -pix_fmt yuv420p -crf 26 -c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11" Lxx_cut2_norm.mp4
-printf "file 'Lxx_cut1_norm.mp4'\nfile 'Lxx_cut2_norm.mp4'\n" > concat_Lxx.txt
-ffmpeg -y -f concat -safe 0 -i concat_Lxx.txt -c copy -movflags +faststart Lxx_pov_20s.mp4
+# Reusable FFmpeg Web Optimization & Assembly Pattern (replace L0X / l0x with L02..L08 / l02..l08 — NEVER use -an!)
+# MANDATORY 2-cut (~16-22s) 2-turn seamless assembly (10s 1-turn shortcuts forbidden!)
+ffmpeg -sseof -0.1 -i L0X_cut1_raw.mp4 -frames:v 1 L0X_cut1_lastframe.png
+ffmpeg -y -i L0X_cut1_raw.mp4 -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2" -c:v libx264 -pix_fmt yuv420p -crf 26 -c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11" L0X_cut1_norm.mp4
+ffmpeg -y -i L0X_cut2_raw.mp4 -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2" -c:v libx264 -pix_fmt yuv420p -crf 26 -c:a aac -b:a 96k -ac 1 -af "loudnorm=I=-16:TP=-1.5:LRA=11" L0X_cut2_norm.mp4
+printf "file 'L0X_cut1_norm.mp4'\nfile 'L0X_cut2_norm.mp4'\n" > concat_L0X.txt
+ffmpeg -y -f concat -safe 0 -i concat_L0X.txt -c copy -movflags +faststart assets/video/tabi_l0x_pov.mp4
 ```
 
 ---
@@ -63,7 +56,7 @@ ffmpeg -y -f concat -safe 0 -i concat_Lxx.txt -c copy -movflags +faststart Lxx_p
 
 | Cut & Timecode | Visual Blocking (Camera & Actor) | Native Lip-Synced Video Audio & Room Tone (AAC Preserved) |
 | :--- | :--- | :--- |
-| **Cut 1** `00:00–00:03` | Starting from `L02_keyframe_clean` at eye-level POV across the pale-oak counter, the Japanese hotel staff member smiles warmly, offers a polite slight bow, and greets the viewer. | `00:00.5–00:02.4`: Native lip-synced staff greeting (`いらっしゃいませ。こんにちは。`). |
+| **Cut 1** `00:00–00:03` | Starting from `tabi_l02_pov_poster.jpg` + `TABI_Plus_L02_Storyboard_20s.jpg` at eye-level POV across the pale-oak counter, the Japanese hotel staff member smiles warmly, offers a polite slight bow, and greets the viewer. | `00:00.5–00:02.4`: Native lip-synced staff greeting (`いらっしゃいませ。こんにちは。`). |
 | **Cut 1** `00:03–00:08` | **5s Silent Student Beat**: Staff remains silent with warm, attentive eye contact, natural blinking, and a poised posture waiting for the learner to speak. | `00:03.0–00:08.0`: **Silent window (5.0s)** — learner speaks Mission 1 (`チェックイン、おねがいします。`) or (`すみません。チェックイン、おねがいします。`). |
 | **Cut 1** `00:08–00:10` | Staff nods warmly in recognition and smoothly opens both hands toward the leather check-in tray on the counter, holding the poised transition gesture at `00:10.0`. | `00:08.2–00:09.8`: Brief acknowledgement (`はい。`). |
 | **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: staff gently gestures toward the leather tray to receive the passport/key card while speaking calmly in Japanese. | `00:10.2–00:12.8`: Native lip-synced staff follow-up (`はい。パスポート、おねがいします。` or `ありがとうございます。502です。`). |
@@ -83,11 +76,11 @@ Camera: 35mm cinema lens, f/2.0 shallow depth of field, eye-level natural framin
 Strict constraints: Photorealistic live-action photography only, real human appearance, no anime or illustration style. Mandatory Rule #16 eye contact: subject MUST maintain unbroken direct eye contact straight into the camera lens (NO sideways glance, NO looking away from the camera, NO looking at off-screen staff). ZERO text, ZERO logos, ZERO typography, ZERO UI overlays, ZERO watermarks, ZERO readable numbers or name tags anywhere in the image.
 ```
 
-#### `VIDEO_CUT_1` (`L02_cut1_raw.mp4` | `0–10s` | Image Refs: `["L02_keyframe_clean.png"]`)
+#### `VIDEO_CUT_1` (`L02_cut1_raw.mp4` | `0–10s` | Image Refs: `["tabi_l02_pov_poster.jpg", "TABI_Plus_L02_Storyboard_20s.jpg"]` — `[POV_POSTER_1M, STORYBOARD_6FRAME_20S]`)
 ```text
-First-person POV live-action video continuing from the referenced KEYFRAME_CLEAN subject/setting (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
+First-person POV live-action video continuing from the referenced 1m bust-up POV poster (tabi_l02_pov_poster.jpg) and 6-frame 20s storyboard (TABI_Plus_L02_Storyboard_20s.jpg) (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
 Setting & lighting: Minimalist Japanese boutique hotel reception lobby with warm pale-wood louver backdrop, solid oak front desk with dark leather check-in tray and blank wooden key card, soft natural daylight and warm architectural cove lighting.
-Subject: The exact same real Japanese hotel front desk staff member from KEYFRAME_CLEAN (late 20s to early 30s, tailored charcoal blazer, white stand-collar shirt, no name tag), photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire shot.
+Subject: The exact same real Japanese hotel front desk staff member from tabi_l02_pov_poster.jpg (late 20s to early 30s, tailored charcoal blazer, white stand-collar shirt, no name tag), photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire shot.
 Second-by-second blocking:
 - 0–3s: The staff member makes warm direct eye contact with the camera, gives a polite slight bow, and speaks a brief welcoming Japanese hotel greeting with a gentle smile.
 - 3–8s: Silent listening beat — the staff member remains completely silent, holding warm, attentive eye contact with natural blinking, calm breathing, and a slight encouraging nod while waiting for the viewer to speak.
@@ -134,7 +127,7 @@ Strict constraints: Maintain 100% visual continuity with Cut 1's last frame. Rea
 
 | Cut & Timecode | Visual Blocking (Camera & Actor) | Native Lip-Synced Video Audio & Room Tone (AAC Preserved) |
 | :--- | :--- | :--- |
-| **Cut 1** `00:00–00:03` | Starting from `L03_keyframe_clean` framed tight at 1m bust-up eye-level POV across the checkout counter, the Japanese clerk maintains unbroken direct eye contact straight into the camera lens, gestures lightly toward the bento box without looking away, and asks in short True-A1 Japanese. | `00:00.4–00:02.8`: Native lip-synced clerk speech (`いらっしゃいませ。あたためますか？` or `ふくろは いりますか？`). |
+| **Cut 1** `00:00–00:03` | Starting from `tabi_l03_pov_poster.jpg` + `TABI_Plus_L03_Storyboard_20s.jpg` framed tight at 1m bust-up eye-level POV across the checkout counter, the Japanese clerk maintains unbroken direct eye contact straight into the camera lens, gestures lightly toward the bento box without looking away, and asks in short True-A1 Japanese. | `00:00.4–00:02.8`: Native lip-synced clerk speech (`いらっしゃいませ。あたためますか？` or `ふくろは いりますか？`). |
 | **Cut 1** `00:03–00:08` | **5s Silent Student Beat**: Clerk remains silent, holding friendly eye contact with natural blinking and a subtle attentive tilt of the head while waiting for the learner to reply. | `00:03.0–00:08.0`: **Silent window (5.0s)** — learner speaks (`はい、あたため、おねがいします。` or Mission 1 `ふくろは だいじょうぶです。`). |
 | **Cut 1** `00:08–00:10` | Clerk nods briskly and cheerfully in confirmation and gently touches the edge of the contactless IC card reader pad on the counter, holding the clean gesture through `00:10.0`. | `00:08.2–00:09.6`: Brief confirmation (`はい！`). |
 | **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: clerk looks back up warmly and states the total while gesturing lightly toward the IC card reader pad. | `00:10.2–00:12.8`: Native lip-synced clerk total (`780えんです。`). |
@@ -154,11 +147,11 @@ Camera: 35mm cinema lens, f/2.0 shallow depth of field, eye-level natural framin
 Strict constraints: Photorealistic live-action photography only, real human appearance, no anime or illustration style. Mandatory Rule #16 eye contact: subject MUST maintain unbroken direct eye contact straight into the camera lens (NO sideways glance, NO looking away from the camera, NO looking at off-screen staff). ZERO text, ZERO brand logos, ZERO price tags, ZERO typography, ZERO UI overlays, ZERO watermarks, ZERO readable labels anywhere in the image.
 ```
 
-#### `VIDEO_CUT_1` (`L03_cut1_raw.mp4` | `0–10s` | Image Refs: `["L03_keyframe_clean.png"]`)
+#### `VIDEO_CUT_1` (`L03_cut1_raw.mp4` | `0–10s` | Image Refs: `["tabi_l03_pov_poster.jpg", "TABI_Plus_L03_Storyboard_20s.jpg"]` — `[POV_POSTER_1M, STORYBOARD_6FRAME_20S]`)
 ```text
-First-person POV live-action video continuing from the referenced KEYFRAME_CLEAN subject/setting (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
+First-person POV live-action video continuing from the referenced 1m bust-up POV poster (tabi_l03_pov_poster.jpg) and 6-frame 20s storyboard (TABI_Plus_L03_Storyboard_20s.jpg) (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
 Setting & lighting: Clean Tokyo convenience store checkout counter at early evening, wrapped bento box, onigiri, and blank matte-black IC card reader pad on the counter, soft warm-neutral lighting with blurred shelves behind.
-Subject: The exact same real Japanese convenience store clerk from KEYFRAME_CLEAN (early to mid 20s, plain navy apron over crisp white collared shirt, zero logos, zero name badge), photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire shot.
+Subject: The exact same real Japanese convenience store clerk from tabi_l03_pov_poster.jpg (early to mid 20s, plain navy apron over crisp white collared shirt, zero logos, zero name badge), photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire shot.
 Second-by-second blocking:
 - 0–3s: The clerk smiles warmly at the camera, maintains unbroken direct eye contact straight into the camera lens while gesturing lightly toward the wrapped bento box on the counter without looking away, and asks a brief polite question in natural Japanese.
 - 3–8s: Silent listening beat — the clerk remains completely silent, holding friendly, attentive eye contact with natural blinking and a gentle encouraging posture while waiting for the viewer to respond.
@@ -205,7 +198,7 @@ Strict constraints: Maintain 100% visual continuity with Cut 1's last frame. Rea
 
 | Cut & Timecode | Visual Blocking (Camera & Actor) | Native Lip-Synced Video Audio & Room Tone (AAC Preserved) |
 | :--- | :--- | :--- |
-| **Cut 1** `00:00–00:03` | Starting from `L04_keyframe_clean` at eye-level POV across the sunlit Kyoto coffee bar, the barista looks up warmly with a relaxed smile and invites the viewer's order. | `00:00.5–00:02.4`: Native lip-synced barista greeting (`こんにちは。どうぞ！`). |
+| **Cut 1** `00:00–00:03` | Starting from `tabi_l04_pov_poster.jpg` + `TABI_Plus_L04_Storyboard_20s.jpg` at eye-level POV across the sunlit Kyoto coffee bar, the barista looks up warmly with a relaxed smile and invites the viewer's order. | `00:00.5–00:02.4`: Native lip-synced barista greeting (`こんにちは。どうぞ！`). |
 | **Cut 1** `00:03–00:08` | **5s Silent Student Beat**: Barista remains silent, holding warm, attentive eye contact with natural blinking and a slight receptive nod while waiting for the learner to order. | `00:03.0–00:08.0`: **Silent window (5.0s)** — learner speaks Mission 1 (`アイスコーヒー、ひとつ おねがいします。`). |
 | **Cut 1** `00:08–00:10` | Barista nods warmly in understanding and smoothly begins an open-palm gesture toward the sunlit cafe seating area, holding the transition pose cleanly at `00:10.0`. | `00:08.2–00:09.6`: Natural reaction beat (`はい！`). |
 | **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: barista completes the polite gesture toward the seating area and asks whether the drink is for here. | `00:10.2–00:12.6`: Native lip-synced barista speech (`ここですか？ もちかえりですか？`). |
@@ -225,11 +218,11 @@ Camera: 35mm cinema lens, f/2.0 shallow depth of field, eye-level natural framin
 Strict constraints: Photorealistic live-action photography only, real human appearance, no anime or illustration style. Mandatory Rule #16 eye contact: subject MUST maintain unbroken direct eye contact straight into the camera lens (NO sideways glance, NO looking away from the camera, NO looking at off-screen staff). ZERO text, ZERO café logos, ZERO menu boards with readable writing, ZERO typography, ZERO UI overlays, ZERO watermarks anywhere in the image.
 ```
 
-#### `VIDEO_CUT_1` (`L04_cut1_raw.mp4` | `0–10s` | Image Refs: `["L04_keyframe_clean.png"]`)
+#### `VIDEO_CUT_1` (`L04_cut1_raw.mp4` | `0–10s` | Image Refs: `["tabi_l04_pov_poster.jpg", "TABI_Plus_L04_Storyboard_20s.jpg"]` — `[POV_POSTER_1M, STORYBOARD_6FRAME_20S]`)
 ```text
-First-person POV live-action video continuing from the referenced KEYFRAME_CLEAN subject/setting (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
+First-person POV live-action video continuing from the referenced 1m bust-up POV poster (tabi_l04_pov_poster.jpg) and 6-frame 20s storyboard (TABI_Plus_L04_Storyboard_20s.jpg) (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
 Setting & lighting: Sunlit Kyoto specialty coffee shop wooden bar counter with pour-over coffee gear, matte ceramic cups, wooden pastry case, and blank card terminal in soft morning natural Japanese daylight.
-Subject: The exact same real Japanese barista from KEYFRAME_CLEAN (late 20s, dark charcoal canvas apron over rolled-sleeve off-white shirt, zero logos), photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire shot.
+Subject: The exact same real Japanese barista from tabi_l04_pov_poster.jpg (late 20s, dark charcoal canvas apron over rolled-sleeve off-white shirt, zero logos), photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire shot.
 Second-by-second blocking:
 - 0–3s: The barista looks warmly into the camera lens with a welcoming smile, gives a polite slight nod, and speaks a brief natural Japanese cafe greeting inviting the viewer's order.
 - 3–8s: Silent listening beat — the barista remains completely silent, holding warm, attentive eye contact with natural blinking and relaxed posture while waiting for the viewer to speak.
@@ -276,7 +269,7 @@ Strict constraints: Maintain 100% visual continuity with Cut 1's last frame. Rea
 
 | Cut & Timecode | Visual Blocking (Camera & Actor) | Native Lip-Synced Video Audio & Room Tone (AAC Preserved) |
 | :--- | :--- | :--- |
-| **Cut 1** `00:00–00:03` | Starting from `L05_keyframe_clean` at eye-level POV across the warm cedar counter, the Japanese staff member greets the viewer energetically with a bright smile and polite nod. | `00:00.4–00:02.8`: Native lip-synced staff greeting (`いらっしゃいませ！ なんにんですか？`). |
+| **Cut 1** `00:00–00:03` | Starting from `tabi_l05_pov_poster.jpg` + `TABI_Plus_L05_Storyboard_20s.jpg` at eye-level POV across the warm cedar counter, the Japanese staff member greets the viewer energetically with a bright smile and polite nod. | `00:00.4–00:02.8`: Native lip-synced staff greeting (`いらっしゃいませ！ なんにんですか？`). |
 | **Cut 1** `00:03–00:08` | **5s Silent Student Beat**: Staff remains silent, holding warm, cheerful eye contact with natural blinking and an attentive nod while waiting for the learner to answer. | `00:03.0–00:08.0`: **Silent window (5.0s)** — learner speaks (`ひとりです。` or Mission 1 `ふたりです。`). |
 | **Cut 1** `00:08–00:10` | Staff smiles widely, nods briskly in understanding, and smoothly sweeps an open right palm toward the cedar counter seating, holding the transition pose cleanly at `00:10.0`. | `00:08.2–00:09.8`: Staff seating cue (`こちらへ どうぞ！`). |
 | **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: staff gently places/indicates the folded paper menu on the cedar counter with a welcoming gesture while speaking briefly in Japanese. | `00:10.2–00:12.8`: Native lip-synced staff prompt (`こちらへ どうぞ！ ごちゅうもんは？`). |
@@ -296,11 +289,11 @@ Camera: 35mm cinema lens, f/2.0 shallow depth of field, eye-level natural framin
 Strict constraints: Photorealistic live-action photography only, real human appearance, no anime or illustration style. Mandatory Rule #16 eye contact: subject MUST maintain unbroken direct eye contact straight into the camera lens (NO sideways glance, NO looking away from the camera, NO looking at off-screen staff). ZERO text, ZERO menu writing, ZERO wall posters with characters, ZERO logos, ZERO typography, ZERO UI overlays, ZERO watermarks anywhere in the image.
 ```
 
-#### `VIDEO_CUT_1` (`L05_cut1_raw.mp4` | `0–10s` | Image Refs: `["L05_keyframe_clean.png"]`)
+#### `VIDEO_CUT_1` (`L05_cut1_raw.mp4` | `0–10s` | Image Refs: `["tabi_l05_pov_poster.jpg", "TABI_Plus_L05_Storyboard_20s.jpg"]` — `[POV_POSTER_1M, STORYBOARD_6FRAME_20S]`)
 ```text
-First-person POV live-action video continuing from the referenced KEYFRAME_CLEAN subject/setting (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
+First-person POV live-action video continuing from the referenced 1m bust-up POV poster (tabi_l05_pov_poster.jpg) and 6-frame 20s storyboard (TABI_Plus_L05_Storyboard_20s.jpg) (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
 Setting & lighting: Intimate Tokyo cedar-counter ramen and izakaya restaurant at night bathed in warm amber pendant and paper lantern light, stoneware water cup, chopstick rest, and closed textured paper menu on the counter.
-Subject: The exact same real Japanese restaurant staff member from KEYFRAME_CLEAN (early 30s, dark indigo cotton work shirt, dark waist apron, zero logos), photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire shot.
+Subject: The exact same real Japanese restaurant staff member from tabi_l05_pov_poster.jpg (early 30s, dark indigo cotton work shirt, dark waist apron, zero logos), photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire shot.
 Second-by-second blocking:
 - 0–3s: The staff member looks brightly into the camera lens, gives an energetic polite nod, and speaks a cheerful welcoming Japanese restaurant greeting.
 - 3–8s: Silent listening beat — the staff member remains completely silent, holding warm, friendly eye contact with natural blinking and an attentive expression while waiting for the viewer to speak.
@@ -347,7 +340,7 @@ Strict constraints: Maintain 100% visual continuity with Cut 1's last frame. Rea
 
 | Cut & Timecode | Visual Blocking (Camera & Actor) | Native Lip-Synced Video Audio & Room Tone (AAC Preserved) |
 | :--- | :--- | :--- |
-| **Cut 1** `00:00–00:03` | Starting from `L06_keyframe_clean` at eye-level POV by the Kyoto station attendant booth, the attendant makes warm direct eye contact, gives a polite slight nod, and invites the viewer's question. | `00:00.5–00:02.4`: Native lip-synced attendant greeting (`こんにちは。`). |
+| **Cut 1** `00:00–00:03` | Starting from `tabi_l06_pov_poster.jpg` + `TABI_Plus_L06_Storyboard_20s.jpg` at eye-level POV by the Kyoto station attendant booth, the attendant makes warm direct eye contact, gives a polite slight nod, and invites the viewer's question. | `00:00.5–00:02.4`: Native lip-synced attendant greeting (`こんにちは。`). |
 | **Cut 1** `00:03–00:08` | **5s Silent Student Beat**: Attendant remains silent, holding calm, attentive eye contact with natural blinking and a subtle encouraging lean forward while waiting for the learner to speak. | `00:03.0–00:08.0`: **Silent window (5.0s)** — learner speaks Mission 1 (`すみません。しぶやえきは どこですか？`). |
 | **Cut 1** `00:08–00:10` | Attendant nods warmly in recognition and smoothly raises an open polite hand toward the sunlit station exit corridor, holding this transition gesture steadily through `00:10.0`. | `00:08.2–00:09.6`: Attendant acknowledgement (`はい！`). |
 | **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: attendant extends the open-palm gesture clearly toward the exit stairwell while speaking calmly in Japanese. | `00:10.2–00:12.6`: Native lip-synced attendant direction (`まっすぐです。`). |
@@ -367,11 +360,11 @@ Camera: 35mm cinema lens, f/2.0 shallow depth of field, eye-level natural framin
 Strict constraints: Photorealistic live-action photography only, real human appearance, no anime or illustration style. Mandatory Rule #16 eye contact: subject MUST maintain unbroken direct eye contact straight into the camera lens (NO sideways glance, NO looking away from the camera, NO looking at off-screen staff). ZERO text, ZERO readable station signage, ZERO exit numbers, ZERO logos, ZERO typography, ZERO UI overlays, ZERO watermarks anywhere in the image. Keep distant environmental signage softly blurred in bokeh.
 ```
 
-#### `VIDEO_CUT_1` (`L06_cut1_raw.mp4` | `0–10s` | Image Refs: `["L06_keyframe_clean.png"]`)
+#### `VIDEO_CUT_1` (`L06_cut1_raw.mp4` | `0–10s` | Image Refs: `["tabi_l06_pov_poster.jpg", "TABI_Plus_L06_Storyboard_20s.jpg"]` — `[POV_POSTER_1M, STORYBOARD_6FRAME_20S]`)
 ```text
-First-person POV live-action video continuing from the referenced KEYFRAME_CLEAN subject/setting (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
+First-person POV live-action video continuing from the referenced 1m bust-up POV poster (tabi_l06_pov_poster.jpg) and 6-frame 20s storyboard (TABI_Plus_L06_Storyboard_20s.jpg) (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
 Setting & lighting: Bright Kyoto subway station ticket-gate concourse in crisp afternoon natural Japanese daylight, brushed steel station booth ledge with a folded plain transit map, softly blurred exit stairwell and distant commuters behind.
-Subject: The exact same real Japanese station attendant from KEYFRAME_CLEAN (mid 30s, crisp dark-navy uniform jacket, white collared shirt, navy tie, zero name badge), photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire shot.
+Subject: The exact same real Japanese station attendant from tabi_l06_pov_poster.jpg (mid 30s, crisp dark-navy uniform jacket, white collared shirt, navy tie, zero name badge), photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire shot.
 Second-by-second blocking:
 - 0–3s: The station attendant looks warmly into the camera lens, offers a polite slight nod, and speaks a brief helpful Japanese greeting.
 - 3–8s: Silent listening beat — the station attendant remains completely silent, holding attentive, reassuring eye contact with natural blinking and calm posture while waiting for the viewer to speak.
@@ -418,7 +411,7 @@ Strict constraints: Maintain 100% visual continuity with Cut 1's last frame. Rea
 
 | Cut & Timecode | Visual Blocking (Camera & Actor) | Native Lip-Synced Video Audio & Room Tone (AAC Preserved) |
 | :--- | :--- | :--- |
-| **Cut 1** `00:00–00:03` | Starting from `L07_keyframe_clean` at eye-level POV in the Kyoto/Omotesando select shop, the Japanese staff member smiles warmly, offers a polite slight nod, and greets the viewer. | `00:00.5–00:02.4`: Native lip-synced staff greeting (`いらっしゃいませ。`). |
+| **Cut 1** `00:00–00:03` | Starting from `tabi_l07_pov_poster.jpg` + `TABI_Plus_L07_Storyboard_20s.jpg` at eye-level POV in the Kyoto/Omotesando select shop, the Japanese staff member smiles warmly, offers a polite slight nod, and greets the viewer. | `00:00.5–00:02.4`: Native lip-synced staff greeting (`いらっしゃいませ。`). |
 | **Cut 1** `00:03–00:08` | **5s Silent Student Beat**: Staff remains silent, holding warm, approachable eye contact with natural blinking and calm posture while waiting for the learner to speak. | `00:03.0–00:08.0`: **Silent window (5.0s)** — learner speaks Mission 1 (`すみません。これは いくらですか？`) or (`Mサイズは ありますか？`). |
 | **Cut 1** `00:08–00:10` | Staff nods warmly in recognition and smoothly reaches toward the neatly hung indigo jacket on the rack, holding this poised transition gesture steadily at `00:10.0`. | `00:08.2–00:09.8`: Staff reply (`はい、5,000えんです。`). |
 | **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: staff lifts/presents the indigo jacket on its wooden hanger politely toward the camera while speaking warmly in Japanese. | `00:10.2–00:12.6`: Native lip-synced staff presentation (`はい、あります！ どうぞ。`). |
@@ -438,11 +431,11 @@ Camera: 35mm cinema lens, f/2.0 shallow depth of field, eye-level natural framin
 Strict constraints: Photorealistic live-action photography only, real human appearance, no anime or illustration style. Mandatory Rule #16 eye contact: subject MUST maintain unbroken direct eye contact straight into the camera lens (NO sideways glance, NO looking away from the camera, NO looking at off-screen staff). ZERO text, ZERO brand tags, ZERO price labels, ZERO tax-free stickers, ZERO typography, ZERO UI overlays, ZERO watermarks anywhere in the image.
 ```
 
-#### `VIDEO_CUT_1` (`L07_cut1_raw.mp4` | `0–10s` | Image Refs: `["L07_keyframe_clean.png"]`)
+#### `VIDEO_CUT_1` (`L07_cut1_raw.mp4` | `0–10s` | Image Refs: `["tabi_l07_pov_poster.jpg", "TABI_Plus_L07_Storyboard_20s.jpg"]` — `[POV_POSTER_1M, STORYBOARD_6FRAME_20S]`)
 ```text
-First-person POV live-action video continuing from the referenced KEYFRAME_CLEAN subject/setting (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
+First-person POV live-action video continuing from the referenced 1m bust-up POV poster (tabi_l07_pov_poster.jpg) and 6-frame 20s storyboard (TABI_Plus_L07_Storyboard_20s.jpg) (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
 Setting & lighting: Curated Japanese select shop in soft diffused afternoon natural daylight, pale cedar shelves, indigo-dyed cotton jackets on a matte-black rack, and a softly blurred linen fitting-room curtain in the back.
-Subject: The exact same real Japanese select shop staff member from KEYFRAME_CLEAN (late 20s, relaxed ecru linen shirt, dark tailored trousers, zero logos, zero name badge), photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire shot.
+Subject: The exact same real Japanese select shop staff member from tabi_l07_pov_poster.jpg (late 20s, relaxed ecru linen shirt, dark tailored trousers, zero logos, zero name badge), photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire shot.
 Second-by-second blocking:
 - 0–3s: The shop staff member smiles warmly into the camera lens, offers a gentle polite bow, and speaks a brief welcoming Japanese greeting.
 - 3–8s: Silent listening beat — the shop staff member remains completely silent, holding warm, attentive eye contact with natural blinking and calm posture while waiting for the viewer to speak.
@@ -489,7 +482,7 @@ Strict constraints: Maintain 100% visual continuity with Cut 1's last frame. Rea
 
 | Cut & Timecode | Visual Blocking (Camera & Actor) | Native Lip-Synced Video Audio & Room Tone (AAC Preserved) |
 | :--- | :--- | :--- |
-| **Cut 1** `00:00–00:03` | Starting from `L08_keyframe_clean` at eye-level seated POV beside the sunlit Kyoto window table, the Japanese staff member gestures gently toward the closed menu and speaks a natural-paced explanation in Japanese. | `00:00.4–00:02.8`: Native lip-synced staff explanation (`こちらは えびの スープです。`). |
+| **Cut 1** `00:00–00:03` | Starting from `tabi_l08_pov_poster.jpg` + `TABI_Plus_L08_Storyboard_20s.jpg` at eye-level seated POV beside the sunlit Kyoto window table, the Japanese staff member gestures gently toward the closed menu and speaks a natural-paced explanation in Japanese. | `00:00.4–00:02.8`: Native lip-synced staff explanation (`こちらは えびの スープです。`). |
 | **Cut 1** `00:03–00:08` | **5s Silent Student Beat**: Staff remains completely silent, holding calm, patient, reassuring eye contact with natural blinking and a gentle attentive nod while waiting for the learner to ask them to slow down or state an allergy. | `00:03.0–00:08.0`: **Silent window (5.0s)** — learner speaks Mission 1 (`もういちど おねがいします。ゆっくり おねがいします。`) or Mission 2 (`えびは だめです。`). |
 | **Cut 1** `00:08–00:10` | Staff nods warmly and reassuringly, slightly softening their posture and leaning in gently to speak more slowly, holding this calm transition pose steadily at `00:10.0`. | `00:08.2–00:09.6`: Reassuring nod beat (`はい！`). |
 | **Cut 2** `00:10–00:13` *(0–3s)* | Seamless last-frame continuation with zero jump cut: staff speaks slowly and clearly in gentle natural Japanese with a calm, reassuring expression. | `00:10.2–00:12.8`: Native lip-synced slow, clear staff clarification (`えびの スープです。`). |
@@ -509,11 +502,11 @@ Camera: 35mm cinema lens, f/2.0 shallow depth of field, seated eye-level natural
 Strict constraints: Photorealistic live-action photography only, real human appearance, no anime or illustration style. Mandatory Rule #16 eye contact: subject MUST maintain unbroken direct eye contact straight into the camera lens (NO sideways glance, NO looking away from the camera, NO looking at off-screen staff). ZERO text, ZERO menu writing, ZERO wall signs, ZERO logos, ZERO typography, ZERO UI overlays, ZERO watermarks anywhere in the image.
 ```
 
-#### `VIDEO_CUT_1` (`L08_cut1_raw.mp4` | `0–10s` | Image Refs: `["L08_keyframe_clean.png"]`)
+#### `VIDEO_CUT_1` (`L08_cut1_raw.mp4` | `0–10s` | Image Refs: `["tabi_l08_pov_poster.jpg", "TABI_Plus_L08_Storyboard_20s.jpg"]` — `[POV_POSTER_1M, STORYBOARD_6FRAME_20S]`)
 ```text
-First-person POV live-action video continuing from the referenced KEYFRAME_CLEAN subject/setting (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered seated eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
+First-person POV live-action video continuing from the referenced 1m bust-up POV poster (tabi_l08_pov_poster.jpg) and 6-frame 20s storyboard (TABI_Plus_L08_Storyboard_20s.jpg) (framed tight at chest-up bust-up: medium close-up, 50mm lens, 1m face-to-face conversational distance, centered seated eye-level — never a distant wide shot), 16:9 widescreen, subtle natural handheld micro-movement.
 Setting & lighting: Tranquil Kyoto neighborhood dining cafe by a sunlit timber window in soft early-afternoon natural daylight, pale oak table with ceramic teacup and closed textured linen menu in the foreground.
-Subject: The exact same real Japanese dining cafe staff member from KEYFRAME_CLEAN (early 30s, warm-beige linen apron over crisp white cotton shirt, zero logos, zero name badge), photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire shot.
+Subject: The exact same real Japanese dining cafe staff member from tabi_l08_pov_poster.jpg (early 30s, warm-beige linen apron over crisp white cotton shirt, zero logos, zero name badge), photorealistic live-action footage, maintaining unbroken direct eye contact straight into the camera lens for the entire shot.
 Second-by-second blocking:
 - 0–3s: The staff member looks kindly into the camera lens, gestures gently toward the closed menu on the oak table, and speaks a brief, polite explanation in natural Japanese.
 - 3–8s: Silent listening beat — the staff member remains completely silent, holding patient, reassuring eye contact with natural blinking and a gentle attentive expression while waiting for the viewer to respond.

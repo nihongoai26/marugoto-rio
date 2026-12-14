@@ -595,17 +595,104 @@
     .pov-turn-hud {
       position: absolute;
       right: 14px;
-      bottom: 14px;
+      top: 12px;
       display: none;
       align-items: baseline;
       gap: 8px;
-      padding: 7px 12px;
+      padding: 6px 12px;
       border-radius: 6px;
       background: rgba(166, 75, 42, 0.92);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       color: #FAF9F6;
       pointer-events: none;
+      z-index: 4;
+    }
+
+    .pov-caption-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: min(90%, 600px);
+      padding: 8px 16px;
+      border-radius: 6px;
+      background: rgba(22, 22, 22, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FAF9F6;
+      text-align: center;
+      pointer-events: none;
+      z-index: 3;
+      transition: opacity 0.16s ease, background-color 0.16s ease;
+    }
+
+    .pov-caption-bar[hidden],
+    body[data-subtitles="off"] #povCaptionBar {
+      display: none !important;
+    }
+
+    .pov-caption-bar[data-cue-kind="turn"] {
+      background: rgba(166, 75, 42, 0.88);
+    }
+
+    .pov-caption-main {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.38;
+      letter-spacing: 0.01em;
+      color: #FAF9F6;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .pov-caption-sub {
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: rgba(250, 249, 246, 0.84);
+      margin-top: 2px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .pov-caption-sub:empty {
+      display: none;
+    }
+
+    .challenge-settings {
+      display: flex;
+      align-items: center;
+      gap: 10px 16px;
+      flex-wrap: wrap;
+    }
+
+    .sub-off-placeholder,
+    .sub-mask-note {
+      display: none;
+      margin: 2px 0 0;
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    body[data-subtitles="off"][data-challenge-revealed="false"] #staffPromptBlock .txt-romaji,
+    body[data-subtitles="off"][data-challenge-revealed="false"] #staffPromptBlock .txt-kana,
+    body[data-subtitles="off"][data-challenge-revealed="false"] #staffPromptBlock .txt-en,
+    body[data-subtitles="off"][data-challenge-revealed="false"] #staffReplyBlock .txt-romaji,
+    body[data-subtitles="off"][data-challenge-revealed="false"] #staffReplyBlock .txt-kana,
+    body[data-subtitles="off"][data-challenge-revealed="false"] #staffReplyBlock .txt-en,
+    body[data-subtitles="off"][data-challenge-revealed="false"] #staffClosingBlock .txt-romaji,
+    body[data-subtitles="off"][data-challenge-revealed="false"] #staffClosingBlock .txt-kana,
+    body[data-subtitles="off"][data-challenge-revealed="false"] #staffClosingBlock .txt-en {
+      display: none !important;
+    }
+
+    body[data-subtitles="off"][data-challenge-revealed="false"] #staffPromptBlock .sub-off-placeholder,
+    body[data-subtitles="off"][data-challenge-revealed="false"] #staffPromptBlock .sub-mask-note,
+    body[data-subtitles="off"][data-challenge-revealed="false"] #staffReplyBlock .sub-off-placeholder,
+    body[data-subtitles="off"][data-challenge-revealed="false"] #staffReplyBlock .sub-mask-note,
+    body[data-subtitles="off"][data-challenge-revealed="false"] #staffClosingBlock .sub-off-placeholder,
+    body[data-subtitles="off"][data-challenge-revealed="false"] #staffClosingBlock .sub-mask-note {
+      display: block;
     }
 
     .pov-stage[data-state="countdown"] .pov-turn-hud {
@@ -922,13 +1009,27 @@
 
       .pov-turn-hud {
         right: 8px;
+        top: 8px;
+        padding: 4px 8px;
+      }
+
+      .pov-caption-bar {
         bottom: 8px;
-        padding: 5px 9px;
+        max-width: 92%;
+        padding: 6px 11px;
+      }
+
+      .pov-caption-main {
+        font-size: 13px;
+      }
+
+      .pov-caption-sub {
+        font-size: 11px;
       }
     }
   </style>
 </head>
-<body data-script="both" data-en="on">
+<body data-script="romaji" data-en="on" data-subtitles="on" data-challenge-revealed="false">
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -938,8 +1039,8 @@
       </div>
       <div class="controls" role="toolbar" aria-label="Display and audio controls">
         <div class="seg-group" role="group" aria-label="Script display">
-          <button type="button" class="seg-btn" data-script-btn="both" aria-pressed="true">ABC + かな</button>
-          <button type="button" class="seg-btn" data-script-btn="romaji" aria-pressed="false">ABC</button>
+          <button type="button" class="seg-btn" data-script-btn="both" aria-pressed="false">ABC + かな</button>
+          <button type="button" class="seg-btn" data-script-btn="romaji" aria-pressed="true">ABC</button>
           <button type="button" class="seg-btn" data-script-btn="kana" aria-pressed="false">かな</button>
         </div>
         <button type="button" class="toggle-btn" id="enToggle" aria-pressed="true" title="Toggle English hint">EN</button>
@@ -1168,6 +1269,10 @@
             <span class="pov-turn-hud-label" id="povTurnLabel">Your Turn 1 / 2</span>
             <span class="pov-turn-hud-time" id="povTurnTime">5.0s</span>
           </div>
+          <div class="pov-caption-bar" id="povCaptionBar" hidden aria-live="polite">
+            <div class="pov-caption-main" id="povCaptionMain"></div>
+            <div class="pov-caption-sub" id="povCaptionSub"></div>
+          </div>
         </div>
 
         <div class="challenge-controls">
@@ -1180,12 +1285,21 @@
               Next Turn
             </button>
           </div>
-          <div class="level-selector-wrap">
-            <span class="level-selector-label">Response Time</span>
-            <div class="seg-group" role="group" aria-label="Response time level">
-              <button type="button" class="seg-btn" data-turn-sec="8" aria-pressed="false">入門 &middot; 8s</button>
-              <button type="button" class="seg-btn" data-turn-sec="5" aria-pressed="true">初級 &middot; 5s</button>
-              <button type="button" class="seg-btn" data-turn-sec="3" aria-pressed="false">実践 &middot; 3s</button>
+          <div class="challenge-settings">
+            <div class="level-selector-wrap">
+              <span class="level-selector-label">Response Time</span>
+              <div class="seg-group" role="group" aria-label="Response time level">
+                <button type="button" class="seg-btn" data-turn-sec="8" aria-pressed="false">入門 &middot; 8s</button>
+                <button type="button" class="seg-btn" data-turn-sec="5" aria-pressed="true">初級 &middot; 5s</button>
+                <button type="button" class="seg-btn" data-turn-sec="3" aria-pressed="false">実践 &middot; 3s</button>
+              </div>
+            </div>
+            <div class="level-selector-wrap">
+              <span class="level-selector-label">字幕 &middot; Subtitles</span>
+              <div class="seg-group" role="group" aria-label="Subtitle mode">
+                <button type="button" class="seg-btn" data-sub-mode="on" aria-pressed="true">字幕 ON</button>
+                <button type="button" class="seg-btn" data-sub-mode="off" aria-pressed="false">字幕 OFF（実践）</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1202,6 +1316,7 @@
             <div class="txt-romaji">Konnichiwa, basu desu ka?</div>
             <div class="txt-kana">こんにちは、バスですか？</div>
             <div class="txt-en">Hello, looking for the bus?</div>
+            <p class="sub-off-placeholder sub-mask-note">字幕 OFF（実践リスニング中）— 終了後に自動で表示されます</p>
           </div>
 
           <div class="stage-block progressive-step" id="staffReplyBlock">
@@ -1215,6 +1330,7 @@
             <div class="txt-romaji">Asoko desu. Migi desu.</div>
             <div class="txt-kana">あそこです。みぎです。</div>
             <div class="txt-en">Over there. On the right.</div>
+            <p class="sub-off-placeholder sub-mask-note">字幕 OFF（実践リスニング中）— 終了後に自動で表示されます</p>
           </div>
 
           <div class="turn-panel" id="turnPanel" role="status" aria-live="polite">
@@ -1240,6 +1356,7 @@
             <div class="txt-romaji">Hai, sō desu!</div>
             <div class="txt-kana">はい、そうです！</div>
             <div class="txt-en">Yes, that's right!</div>
+            <p class="sub-off-placeholder sub-mask-note">字幕 OFF（実践リスニング中）— 終了後に自動で表示されます</p>
           </div>
 
           <div class="stage-block model-block" id="modelAnswerBlock">
@@ -1309,8 +1426,9 @@
         {
           turnNumber: 1,
           staffStart: 0.0,
-          speechEnd: 2.08,
-          listenEnd: 7.99,
+          speechEnd: 3.32,
+          listenEnd: 7.96,
+          cueRomaji: "Shinjuku no basu wa doko desu ka?",
           cueEn: "Ask where the Shinjuku bus is.",
           cueKana: "しんじゅくの バスが どこか きこう",
           modelRomaji: "Sumimasen. Shinjuku no basu wa doko desu ka?",
@@ -1320,8 +1438,9 @@
         {
           turnNumber: 2,
           staffStart: 8.05,
-          speechEnd: 10.57,
-          listenEnd: 15.99,
+          speechEnd: 10.55,
+          listenEnd: 15.96,
+          cueRomaji: "Shinjuku desu ka?",
           cueEn: "Confirm: For Shinjuku?",
           cueKana: "しんじゅくか かくにんしよう",
           modelRomaji: "Shinjuku desu ka?",
@@ -1331,7 +1450,7 @@
       ];
       const CLOSING_TURN = {
         staffStart: 16.05,
-        speechEnd: 18.88,
+        speechEnd: 18.85,
       };
       const STAFF_SPEECH_END_SEC = TURNS[0].speechEnd;
       const LISTEN_WINDOW_END_SEC = TURNS[0].listenEnd;
@@ -1360,17 +1479,20 @@
 
       const POSTER_URL = "assets/img/tabi_l01_pov_poster.jpg";
       const VIDEO_URL = "assets/video/tabi_l01_pov.mp4";
-      const STAFF_AUDIO = VIDEO_URL ? "" : "assets/audio/tabi_l01/c1_staff.mp3";
 
       const povStage = document.getElementById("povStage");
       const povPoster = document.getElementById("povPoster");
       const povStatusText = document.getElementById("povStatusText");
       const povTurnLabel = document.getElementById("povTurnLabel");
       const povTurnTime = document.getElementById("povTurnTime");
+      const povCaptionBar = document.getElementById("povCaptionBar");
+      const povCaptionMain = document.getElementById("povCaptionMain");
+      const povCaptionSub = document.getElementById("povCaptionSub");
 
       let povVideo = null;
       if (VIDEO_URL) {
         povVideo = document.createElement("video");
+        povVideo.id = "povVideo";
         povVideo.className = "pov-video";
         povVideo.src = VIDEO_URL;
         povVideo.poster = POSTER_URL;
@@ -1384,6 +1506,83 @@
         povVideo.setAttribute("aria-label", "Haneda Airport information staff POV");
         povStage.insertBefore(povVideo, povPoster);
         povPoster.style.display = "none";
+        povVideo.addEventListener("timeupdate", updatePovCaption);
+        povVideo.addEventListener("play", updatePovCaption);
+        povVideo.addEventListener("pause", updatePovCaption);
+        povVideo.addEventListener("seeked", updatePovCaption);
+      }
+
+      function getActivePovCue() {
+        if (!povVideo) return null;
+        if (document.body.getAttribute("data-subtitles") === "off") return null;
+        if (challengeState === "idle" && povVideo.paused && povVideo.currentTime < 0.05) {
+          return null;
+        }
+        if (challengeState === "countdown") {
+          const turnObj = TURNS[currentTurnIdx] || TURNS[0];
+          return {
+            kind: "turn",
+            romaji: `YOUR TURN ${turnObj.turnNumber} / ${TURNS.length} — ${turnObj.cueRomaji || turnObj.cueEn}`,
+            kana: `あなたの番 ${turnObj.turnNumber}/${TURNS.length} — ${turnObj.cueKana}`,
+            en: turnObj.cueEn,
+          };
+        }
+        const t = povVideo.currentTime;
+        if (povVideo.paused && challengeState === "done") return null;
+        if (t >= TURNS[0].staffStart && t <= TURNS[0].speechEnd + 0.18) {
+          return {
+            kind: "staff",
+            romaji: "Konnichiwa, basu desu ka?",
+            kana: "こんにちは、バスですか？",
+            en: "Hello, looking for the bus?",
+          };
+        }
+        if (t >= TURNS[1].staffStart - 0.08 && t <= TURNS[1].speechEnd + 0.18) {
+          return {
+            kind: "staff",
+            romaji: "Asoko desu. Migi desu.",
+            kana: "あそこです。みぎです。",
+            en: "Over there. On the right.",
+          };
+        }
+        if (t >= CLOSING_TURN.staffStart - 0.08 && t <= CLOSING_TURN.speechEnd + 0.35) {
+          return {
+            kind: "staff",
+            romaji: "Hai, s\u014d desu!",
+            kana: "はい、そうです！",
+            en: "Yes, that's right!",
+          };
+        }
+        return null;
+      }
+
+      function updatePovCaption() {
+        if (!povCaptionBar || !povCaptionMain || !povCaptionSub) return;
+        const cue = getActivePovCue();
+        if (!cue) {
+          povCaptionBar.hidden = true;
+          povCaptionMain.textContent = "";
+          povCaptionSub.textContent = "";
+          return;
+        }
+        const scriptMode = document.body.getAttribute("data-script") || "romaji";
+        const enOn = document.body.getAttribute("data-en") !== "off";
+        let mainTxt = "";
+        let subTxt = "";
+        if (scriptMode === "romaji") {
+          mainTxt = cue.romaji;
+          subTxt = enOn && cue.en !== cue.romaji ? cue.en : "";
+        } else if (scriptMode === "kana") {
+          mainTxt = cue.kana;
+          subTxt = enOn ? cue.en : "";
+        } else {
+          mainTxt = cue.romaji;
+          subTxt = enOn ? `${cue.kana}  ·  ${cue.en}` : cue.kana;
+        }
+        povCaptionBar.setAttribute("data-cue-kind", cue.kind);
+        povCaptionMain.textContent = mainTxt;
+        povCaptionSub.textContent = subTxt;
+        povCaptionBar.hidden = false;
       }
 
       const POV_STATUS_LABELS = {
@@ -1440,6 +1639,10 @@
             }
           }
         }
+        if (state === "done" || state === "model") {
+          document.body.setAttribute("data-challenge-revealed", "true");
+        }
+        updatePovCaption();
       }
 
       function playPovSegment({ startSec = null, endSec, onReachedEnd = null, pauseAtEnd = false } = {}) {
@@ -1477,6 +1680,7 @@
         }
         function rafLoop() {
           if (fired || !povVideo) return;
+          updatePovCaption();
           checkSpeechBoundary();
           if (!fired) {
             staffSpeechRaf = requestAnimationFrame(rafLoop);
@@ -1496,6 +1700,7 @@
           document.querySelectorAll("[data-script-btn]").forEach((b) => {
             b.setAttribute("aria-pressed", String(b === btn));
           });
+          updatePovCaption();
         });
       });
 
@@ -1504,6 +1709,19 @@
         const next = document.body.getAttribute("data-en") === "on" ? "off" : "on";
         document.body.setAttribute("data-en", next);
         enToggle.setAttribute("aria-pressed", String(next === "on"));
+        updatePovCaption();
+      });
+
+      // Subtitle ON / OFF (実践) toggle
+      document.querySelectorAll("[data-sub-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const subMode = btn.getAttribute("data-sub-mode") === "off" ? "off" : "on";
+          document.body.setAttribute("data-subtitles", subMode);
+          document.querySelectorAll("[data-sub-mode]").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          updatePovCaption();
+        });
       });
 
       // Speed toggle
@@ -1756,9 +1974,11 @@
             povVideo.onended = null;
           };
         }
+        document.body.setAttribute("data-challenge-revealed", "true");
         modelAnswerBlock.classList.add("is-revealed");
         modelAnswerBlock.classList.remove("is-active");
         challengeBtnLabel.textContent = "Replay Challenge";
+        updatePovCaption();
       }
 
       function runStaffClosingAndFinish() {
@@ -1880,16 +2100,6 @@
               }
             },
           });
-        } else if (STAFF_AUDIO) {
-          playFile(STAFF_AUDIO, {
-            muted: false,
-            onEnded: () => {
-              clearStaffHighlights();
-              if (challengeState === "staff") {
-                startTurnCountdown(turnIdx);
-              }
-            },
-          });
         }
       }
 
@@ -1897,6 +2107,7 @@
         loopingId = null;
         document.querySelectorAll(".loop-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));
         stopAllAudio();
+        document.body.setAttribute("data-challenge-revealed", "false");
         modelAnswerBlock.classList.remove("is-revealed", "is-active");
         if (staffReplyBlock) staffReplyBlock.classList.remove("is-shown", "is-active");
         if (staffClosingBlock) staffClosingBlock.classList.remove("is-shown", "is-active");
