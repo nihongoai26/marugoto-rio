@@ -629,9 +629,33 @@
     .challenge-controls {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 24px;
+    }
+
+    .challenge-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .level-selector-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .level-selector-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
     }
 
     .challenge-stage {
@@ -738,6 +762,54 @@
 
     .model-block.is-revealed {
       display: block;
+    }
+
+    .progressive-step {
+      display: none;
+    }
+
+    .progressive-step.is-shown {
+      display: block;
+    }
+
+    .turn-cue-kana {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0 0 2px;
+    }
+
+    .model-turn-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .model-turn-item {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .model-turn-item:first-child {
+      padding-top: 4px;
+      border-top: none;
+    }
+
+    .model-turn-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .model-turn-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--turn);
     }
 
     .inline-replay {
@@ -1072,7 +1144,7 @@
 
       <div class="challenge-panel">
         <p class="challenge-scenario">
-          You are in the arrival lobby at Haneda Airport. An information staff member greets you and asks if you are looking for the bus. Respond aloud during the 5-second pause and ask where the Shinjuku bus is.
+          You are in the arrival lobby at Haneda Airport. Complete a 2-turn conversation with the information staff: first ask where the Shinjuku bus is, then confirm it goes to Shinjuku during each <span id="scenarioTurnSec">5</span>-second pause.
         </p>
 
         <div class="pov-stage" id="povStage" data-state="idle">
@@ -1093,57 +1165,113 @@
             </span>
           </div>
           <div class="pov-turn-hud" id="povTurnHud" aria-hidden="true">
-            <span class="pov-turn-hud-label">Your Turn</span>
+            <span class="pov-turn-hud-label" id="povTurnLabel">Your Turn 1 / 2</span>
             <span class="pov-turn-hud-time" id="povTurnTime">5.0s</span>
           </div>
         </div>
 
         <div class="challenge-controls">
-          <button type="button" class="action-btn" id="startChallengeBtn">
-            <svg width="11" height="13" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
-            <span id="challengeBtnLabel">Start Challenge</span>
-          </button>
-          <button type="button" class="action-btn secondary" id="skipCountdownBtn" hidden>
-            Reveal Answer Now
-          </button>
+          <div class="challenge-actions">
+            <button type="button" class="action-btn" id="startChallengeBtn">
+              <svg width="11" height="13" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
+              <span id="challengeBtnLabel">Start Challenge</span>
+            </button>
+            <button type="button" class="action-btn secondary" id="skipCountdownBtn" hidden>
+              Next Turn
+            </button>
+          </div>
+          <div class="level-selector-wrap">
+            <span class="level-selector-label">Response Time</span>
+            <div class="seg-group" role="group" aria-label="Response time level">
+              <button type="button" class="seg-btn" data-turn-sec="8" aria-pressed="false">入門 &middot; 8s</button>
+              <button type="button" class="seg-btn" data-turn-sec="5" aria-pressed="true">初級 &middot; 5s</button>
+              <button type="button" class="seg-btn" data-turn-sec="3" aria-pressed="false">実践 &middot; 3s</button>
+            </div>
+          </div>
         </div>
 
         <div class="challenge-stage">
           <div class="stage-block" id="staffPromptBlock">
             <div class="stage-block-head">
-              <span class="stage-label">Staff Prompt</span>
-              <button type="button" class="inline-replay" id="replayStaffBtn">
+              <span class="stage-label">Staff &middot; Turn 1</span>
+              <button type="button" class="inline-replay" id="replayStaffBtn" data-staff-segment="0">
                 <svg width="10" height="12" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
                 Play
               </button>
             </div>
-            <div class="txt-romaji">Konnichiwa! Basu desu ka?</div>
-            <div class="txt-kana">こんにちは！バスですか？</div>
-            <div class="txt-en">Hello! Looking for the bus?</div>
+            <div class="txt-romaji">Konnichiwa, basu desu ka?</div>
+            <div class="txt-kana">こんにちは、バスですか？</div>
+            <div class="txt-en">Hello, looking for the bus?</div>
+          </div>
+
+          <div class="stage-block progressive-step" id="staffReplyBlock">
+            <div class="stage-block-head">
+              <span class="stage-label">Staff &middot; Turn 2</span>
+              <button type="button" class="inline-replay" id="replayStaffTurn2Btn" data-staff-segment="1">
+                <svg width="10" height="12" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
+                Play
+              </button>
+            </div>
+            <div class="txt-romaji">Asoko desu. Migi desu.</div>
+            <div class="txt-kana">あそこです。みぎです。</div>
+            <div class="txt-en">Over there. On the right.</div>
           </div>
 
           <div class="turn-panel" id="turnPanel" role="status" aria-live="polite">
             <div class="turn-top">
-              <span class="turn-title">Your Turn</span>
+              <span class="turn-title" id="turnTitle">Your Turn 1 / 2</span>
               <span class="turn-timer" id="turnTimer">5.0</span>
             </div>
             <div class="turn-track">
               <div class="turn-fill" id="turnFill"></div>
             </div>
-            <p class="turn-prompt">Ask where the Shinjuku bus is.</p>
+            <p class="turn-cue-kana" id="turnCueKana">しんじゅくの バスが どこか きこう</p>
+            <p class="turn-prompt" id="turnCueEn">Ask where the Shinjuku bus is.</p>
           </div>
 
-          <div class="stage-block model-block" id="modelAnswerBlock">
+          <div class="stage-block progressive-step" id="staffClosingBlock">
             <div class="stage-block-head">
-              <span class="stage-label">Model Answer</span>
-              <button type="button" class="inline-replay" id="replayModelBtn">
+              <span class="stage-label">Staff &middot; Confirmation</span>
+              <button type="button" class="inline-replay" id="replayStaffCloseBtn" data-staff-segment="2">
                 <svg width="10" height="12" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
                 Play
               </button>
             </div>
-            <div class="txt-romaji">Sumimasen. Shinjuku no basu wa doko desu ka?</div>
-            <div class="txt-kana">すみません。しんじゅくの バスは どこですか？</div>
-            <div class="txt-en">Excuse me. Where is the Shinjuku bus?</div>
+            <div class="txt-romaji">Hai, sō desu!</div>
+            <div class="txt-kana">はい、そうです！</div>
+            <div class="txt-en">Yes, that's right!</div>
+          </div>
+
+          <div class="stage-block model-block" id="modelAnswerBlock">
+            <div class="stage-block-head">
+              <span class="stage-label">Model Answers (2 Turns)</span>
+            </div>
+            <div class="model-turn-list">
+              <div class="model-turn-item" id="modelTurn1Item">
+                <div class="model-turn-head">
+                  <span class="model-turn-tag">Turn 1 &middot; Ask Destination Bus</span>
+                  <button type="button" class="inline-replay" id="replayModelBtn" data-model-audio="assets/audio/tabi_l01/c1_model.mp3">
+                    <svg width="10" height="12" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
+                    Play
+                  </button>
+                </div>
+                <div class="txt-romaji">Sumimasen. Shinjuku no basu wa doko desu ka?</div>
+                <div class="txt-kana">すみません。しんじゅくの バスは どこですか？</div>
+                <div class="txt-en">Excuse me. Where is the Shinjuku bus?</div>
+              </div>
+              <div class="model-turn-item" id="modelTurn2Item">
+                <div class="model-turn-head">
+                  <span class="model-turn-tag">Turn 2 &middot; Confirm Shinjuku</span>
+                  <button type="button" class="inline-replay" id="replayModelTurn2Btn" data-model-audio="assets/audio/tabi_l01/d3.mp3">
+                    <svg width="10" height="12" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7 1 1.2z"/></svg>
+                    Play
+                  </button>
+                </div>
+                <div class="txt-romaji">Shinjuku desu ka?</div>
+                <div class="txt-kana">しんじゅく ですか？</div>
+                <div class="txt-en">For Shinjuku?</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1168,13 +1296,45 @@
       let playAllIndex = -1;
       let playAllTimer = null;
 
-      let challengeState = "idle"; // idle | staff | countdown | model | done
+      let challengeState = "idle"; // idle | staff | countdown | closing | model | done
+      let currentTurnIdx = 0;
       let staffSpeechRaf = null;
       let staffSpeechTimer = null;
       let countdownRaf = null;
       let countdownStart = 0;
-      const COUNTDOWN_MS = 5000;
-      const STAFF_SPEECH_END_SEC = 5.15;
+      let targetTurnSec = 5;
+      let activeTurnMs = 5000;
+
+      const TURNS = [
+        {
+          turnNumber: 1,
+          staffStart: 0.0,
+          speechEnd: 2.08,
+          listenEnd: 7.99,
+          cueEn: "Ask where the Shinjuku bus is.",
+          cueKana: "しんじゅくの バスが どこか きこう",
+          modelRomaji: "Sumimasen. Shinjuku no basu wa doko desu ka?",
+          modelKana: "すみません。しんじゅくの バスは どこですか？",
+          modelAudio: "assets/audio/tabi_l01/c1_model.mp3",
+        },
+        {
+          turnNumber: 2,
+          staffStart: 8.05,
+          speechEnd: 10.57,
+          listenEnd: 15.99,
+          cueEn: "Confirm: For Shinjuku?",
+          cueKana: "しんじゅくか かくにんしよう",
+          modelRomaji: "Shinjuku desu ka?",
+          modelKana: "しんじゅく ですか？",
+          modelAudio: "assets/audio/tabi_l01/d3.mp3",
+        },
+      ];
+      const CLOSING_TURN = {
+        staffStart: 16.05,
+        speechEnd: 18.88,
+      };
+      const STAFF_SPEECH_END_SEC = TURNS[0].speechEnd;
+      const LISTEN_WINDOW_END_SEC = TURNS[0].listenEnd;
 
       const dialogueRows = Array.from(document.querySelectorAll("#dialogueList .dialogue-row"));
       const allAudioRows = Array.from(document.querySelectorAll(".audio-row"));
@@ -1186,15 +1346,18 @@
       const startChallengeBtn = document.getElementById("startChallengeBtn");
       const challengeBtnLabel = document.getElementById("challengeBtnLabel");
       const skipCountdownBtn = document.getElementById("skipCountdownBtn");
+      const scenarioTurnSec = document.getElementById("scenarioTurnSec");
       const staffPromptBlock = document.getElementById("staffPromptBlock");
+      const staffReplyBlock = document.getElementById("staffReplyBlock");
+      const staffClosingBlock = document.getElementById("staffClosingBlock");
       const turnPanel = document.getElementById("turnPanel");
+      const turnTitle = document.getElementById("turnTitle");
       const turnTimer = document.getElementById("turnTimer");
       const turnFill = document.getElementById("turnFill");
+      const turnCueKana = document.getElementById("turnCueKana");
+      const turnCueEn = document.getElementById("turnCueEn");
       const modelAnswerBlock = document.getElementById("modelAnswerBlock");
-      const replayStaffBtn = document.getElementById("replayStaffBtn");
-      const replayModelBtn = document.getElementById("replayModelBtn");
 
-      const MODEL_AUDIO = "assets/audio/tabi_l01/c1_model.mp3";
       const POSTER_URL = "assets/img/tabi_l01_pov_poster.jpg";
       const VIDEO_URL = "assets/video/tabi_l01_pov.mp4";
       const STAFF_AUDIO = VIDEO_URL ? "" : "assets/audio/tabi_l01/c1_staff.mp3";
@@ -1202,6 +1365,7 @@
       const povStage = document.getElementById("povStage");
       const povPoster = document.getElementById("povPoster");
       const povStatusText = document.getElementById("povStatusText");
+      const povTurnLabel = document.getElementById("povTurnLabel");
       const povTurnTime = document.getElementById("povTurnTime");
 
       let povVideo = null;
@@ -1226,8 +1390,9 @@
         idle: "Haneda Airport \u00b7 Arrival Lobby",
         staff: "Staff Speaking",
         countdown: "Your Turn \u00b7 Speak Aloud",
-        model: "Model Answer",
-        done: "Challenge Complete",
+        closing: "Staff Confirming",
+        model: "Model Answers",
+        done: "2-Turn Challenge Complete",
       };
 
       function stopStaffSpeechWatch() {
@@ -1245,12 +1410,30 @@
         }
       }
 
-      function setPovState(state, { keepVideoPlaying = false } = {}) {
-        povStage.setAttribute("data-state", state);
-        povStatusText.textContent = POV_STATUS_LABELS[state] || POV_STATUS_LABELS.idle;
+      function applyPreservesPitch(media) {
+        if (!media) return;
+        media.preservesPitch = true;
+        if ("webkitPreservesPitch" in media) media.webkitPreservesPitch = true;
+        if ("mozPreservesPitch" in media) media.mozPreservesPitch = true;
+      }
+
+      function computeAdaptiveSilentRate(turnObj, turnSec) {
+        const startCursor = povVideo
+          ? Math.max(turnObj.speechEnd, Math.min(povVideo.currentTime, turnObj.listenEnd - 0.8))
+          : turnObj.speechEnd;
+        const silentSpan = Math.max(2.0, turnObj.listenEnd - startCursor);
+        return Math.min(1.75, Math.max(0.5, silentSpan / turnSec));
+      }
+
+      function setPovState(state, { keepVideoPlaying = false, statusOverride = "" } = {}) {
+        const visualState = state === "closing" ? "staff" : state;
+        povStage.setAttribute("data-state", visualState);
+        povStatusText.textContent = statusOverride || POV_STATUS_LABELS[state] || POV_STATUS_LABELS.idle;
         if (povVideo && !keepVideoPlaying) {
           if (state === "idle" || state === "done" || state === "model") {
             povVideo.pause();
+            povVideo.playbackRate = playbackRate;
+            povVideo.volume = 1.0;
             if (state === "idle") {
               povVideo.muted = true;
               try { povVideo.currentTime = 0; } catch (_) {}
@@ -1259,29 +1442,36 @@
         }
       }
 
-      function playNativePovVideo({ onSpeechEnd = null, pauseAtSpeechEnd = false } = {}) {
+      function playPovSegment({ startSec = null, endSec, onReachedEnd = null, pauseAtEnd = false } = {}) {
         if (!povVideo) return;
         stopStaffSpeechWatch();
+        applyPreservesPitch(povVideo);
         povVideo.loop = false;
         povVideo.removeAttribute("loop");
         povVideo.removeAttribute("muted");
         povVideo.muted = false;
         povVideo.volume = 1.0;
         povVideo.playbackRate = playbackRate;
-        try { povVideo.currentTime = 0; } catch (_) {}
+        if (startSec !== null) {
+          try {
+            if (Math.abs(povVideo.currentTime - startSec) > 0.22 || startSec === 0) {
+              povVideo.currentTime = startSec;
+            }
+          } catch (_) {}
+        }
         const vp = povVideo.play();
         if (vp && typeof vp.catch === "function") vp.catch(() => {});
 
         let fired = false;
         function checkSpeechBoundary() {
           if (fired || !povVideo) return;
-          if (povVideo.currentTime >= STAFF_SPEECH_END_SEC || povVideo.ended) {
+          if (povVideo.currentTime >= endSec || povVideo.ended) {
             fired = true;
             stopStaffSpeechWatch();
-            if (pauseAtSpeechEnd) {
+            if (pauseAtEnd) {
               povVideo.pause();
             }
-            if (onSpeechEnd) onSpeechEnd();
+            if (onReachedEnd) onReachedEnd();
             return;
           }
         }
@@ -1321,12 +1511,48 @@
         btn.addEventListener("click", () => {
           playbackRate = parseFloat(btn.getAttribute("data-speed-btn"));
           player.playbackRate = playbackRate;
-          if (povVideo) povVideo.playbackRate = playbackRate;
+          if (povVideo && challengeState !== "countdown") {
+            povVideo.playbackRate = playbackRate;
+          }
           document.querySelectorAll("[data-speed-btn]").forEach((b) => {
             b.setAttribute("aria-pressed", String(b === btn));
           });
         });
       });
+
+      // Level / Response Time toggle (入門 8s / 初級 5s / 実践 3s)
+      document.querySelectorAll("[data-turn-sec]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sec = parseInt(btn.getAttribute("data-turn-sec"), 10);
+          if (!Number.isFinite(sec) || sec <= 0) return;
+          targetTurnSec = sec;
+          if (scenarioTurnSec) scenarioTurnSec.textContent = String(sec);
+          document.querySelectorAll("[data-turn-sec]").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          if (challengeState === "countdown") {
+            activeTurnMs = targetTurnSec * 1000;
+            countdownStart = performance.now();
+            if (povVideo) {
+              const turnObj = TURNS[currentTurnIdx] || TURNS[0];
+              const adaptiveRate = computeAdaptiveSilentRate(turnObj, targetTurnSec);
+              applyPreservesPitch(povVideo);
+              povVideo.playbackRate = adaptiveRate;
+              povVideo.volume = Math.abs(adaptiveRate - 1.0) > 0.05 ? 0.35 : 0.85;
+            }
+          } else {
+            const label = targetTurnSec.toFixed(1);
+            turnTimer.textContent = label;
+            povTurnTime.textContent = `${label}s`;
+          }
+        });
+      });
+
+      function clearStaffHighlights() {
+        staffPromptBlock.classList.remove("is-active");
+        if (staffReplyBlock) staffReplyBlock.classList.remove("is-active");
+        if (staffClosingBlock) staffClosingBlock.classList.remove("is-active");
+      }
 
       function clearRowStates() {
         allAudioRows.forEach((row) => {
@@ -1355,11 +1581,13 @@
         player.onended = null;
         if (povVideo) {
           povVideo.pause();
+          povVideo.playbackRate = playbackRate;
+          povVideo.volume = 1.0;
         }
         isPlayingAll = false;
         playAllIndex = -1;
         playAllLabel.textContent = "Play All";
-        staffPromptBlock.classList.remove("is-active");
+        clearStaffHighlights();
         modelAnswerBlock.classList.remove("is-active");
         if (challengeState !== "done") {
           challengeState = "idle";
@@ -1386,9 +1614,7 @@
         };
         const p = player.play();
         if (p && typeof p.catch === "function") {
-          p.catch(() => {
-            // Autoplay or transient playback error handled gracefully
-          });
+          p.catch(() => {});
         }
       }
 
@@ -1505,35 +1731,120 @@
         stepPlayAll();
       });
 
-      // POV Speaking Challenge
-      function revealModelAnswer() {
+      // 2-Turn POV Speaking Challenge
+      function revealModelAnswers({ allowTailFinish = false } = {}) {
         stopStaffSpeechWatch();
         stopCountdown();
-        staffPromptBlock.classList.remove("is-active");
+        clearStaffHighlights();
+        if (staffReplyBlock) staffReplyBlock.classList.add("is-shown");
+        if (staffClosingBlock) staffClosingBlock.classList.add("is-shown");
         challengeState = "done";
-        setPovState("done");
+        if (povVideo) {
+          povVideo.playbackRate = playbackRate;
+          povVideo.volume = 0.85;
+        }
+        const canFinishTail = Boolean(
+          allowTailFinish &&
+          povVideo &&
+          !povVideo.paused &&
+          !povVideo.ended &&
+          (!Number.isFinite(povVideo.duration) || povVideo.currentTime < povVideo.duration - 0.08)
+        );
+        setPovState("done", { keepVideoPlaying: canFinishTail });
+        if (canFinishTail && povVideo) {
+          povVideo.onended = () => {
+            povVideo.onended = null;
+          };
+        }
         modelAnswerBlock.classList.add("is-revealed");
         modelAnswerBlock.classList.remove("is-active");
         challengeBtnLabel.textContent = "Replay Challenge";
       }
 
-      function startCountdown() {
+      function runStaffClosingAndFinish() {
+        stopCountdown();
+        clearStaffHighlights();
+        if (staffClosingBlock) {
+          staffClosingBlock.classList.add("is-shown", "is-active");
+        }
+        challengeState = "closing";
+        setPovState("closing", { keepVideoPlaying: true, statusOverride: "Staff Confirming" });
+        if (povVideo) {
+          playPovSegment({
+            startSec: CLOSING_TURN.staffStart,
+            endSec: CLOSING_TURN.speechEnd,
+            pauseAtEnd: false,
+            onReachedEnd: () => {
+              if (challengeState === "closing") {
+                revealModelAnswers({ allowTailFinish: true });
+              }
+            },
+          });
+        } else {
+          revealModelAnswers({ allowTailFinish: false });
+        }
+      }
+
+      function startTurnCountdown(turnIdx) {
+        currentTurnIdx = turnIdx;
+        const turnObj = TURNS[turnIdx];
+        const totalTurns = TURNS.length;
+        const turnBadgeText = `Your Turn ${turnObj.turnNumber} / ${totalTurns}`;
+
         challengeState = "countdown";
-        setPovState("countdown", { keepVideoPlaying: true });
+        activeTurnMs = targetTurnSec * 1000;
+        clearStaffHighlights();
+        setPovState("countdown", {
+          keepVideoPlaying: true,
+          statusOverride: `${turnBadgeText} \u00b7 Speak Aloud`,
+        });
+
+        if (povTurnLabel) povTurnLabel.textContent = turnBadgeText;
+        if (turnTitle) turnTitle.textContent = turnBadgeText;
+        if (turnCueKana) turnCueKana.textContent = turnObj.cueKana;
+        if (turnCueEn) turnCueEn.textContent = turnObj.cueEn;
+        skipCountdownBtn.textContent = turnIdx < totalTurns - 1 ? "Next Turn" : "Reveal Answers Now";
+
+        if (povVideo) {
+          const adaptiveRate = computeAdaptiveSilentRate(turnObj, targetTurnSec);
+          applyPreservesPitch(povVideo);
+          povVideo.playbackRate = adaptiveRate;
+          povVideo.volume = Math.abs(adaptiveRate - 1.0) > 0.05 ? 0.35 : 0.85;
+          if (povVideo.paused && !povVideo.ended) {
+            const vp = povVideo.play();
+            if (vp && typeof vp.catch === "function") vp.catch(() => {});
+          }
+        }
+
         turnPanel.classList.add("is-visible");
         skipCountdownBtn.hidden = false;
         countdownStart = performance.now();
 
         function tick(now) {
           const elapsed = now - countdownStart;
-          const remaining = Math.max(0, COUNTDOWN_MS - elapsed);
+          const remaining = Math.max(0, activeTurnMs - elapsed);
           const secs = (remaining / 1000).toFixed(1);
           turnTimer.textContent = secs;
           povTurnTime.textContent = `${secs}s`;
-          turnFill.style.transform = `scaleX(${remaining / COUNTDOWN_MS})`;
+          turnFill.style.transform = `scaleX(${remaining / activeTurnMs})`;
+
+          // Prevent crossing into next cut's speech before learner turn finishes
+          if (povVideo && remaining > 90) {
+            if (povVideo.currentTime >= turnObj.listenEnd - 0.05 || povVideo.ended) {
+              try {
+                povVideo.currentTime = Math.max(turnObj.speechEnd + 0.3, turnObj.listenEnd - 0.65);
+                const vp = povVideo.play();
+                if (vp && typeof vp.catch === "function") vp.catch(() => {});
+              } catch (_) {}
+            }
+          }
 
           if (remaining <= 0) {
-            revealModelAnswer();
+            if (turnIdx + 1 < TURNS.length) {
+              runTurnStaffSpeech(turnIdx + 1);
+            } else {
+              runStaffClosingAndFinish();
+            }
             return;
           }
           countdownRaf = requestAnimationFrame(tick);
@@ -1541,81 +1852,110 @@
         countdownRaf = requestAnimationFrame(tick);
       }
 
+      function runTurnStaffSpeech(turnIdx) {
+        stopCountdown();
+        currentTurnIdx = turnIdx;
+        const turnObj = TURNS[turnIdx];
+        clearStaffHighlights();
+        if (turnIdx === 0) {
+          staffPromptBlock.classList.add("is-active");
+        } else if (staffReplyBlock) {
+          staffReplyBlock.classList.add("is-shown", "is-active");
+        }
+        challengeState = "staff";
+        setPovState("staff", {
+          keepVideoPlaying: true,
+          statusOverride: `Turn ${turnObj.turnNumber} / ${TURNS.length} \u00b7 Staff Speaking`,
+        });
+
+        if (povVideo) {
+          playPovSegment({
+            startSec: turnObj.staffStart,
+            endSec: turnObj.speechEnd,
+            pauseAtEnd: false,
+            onReachedEnd: () => {
+              clearStaffHighlights();
+              if (challengeState === "staff") {
+                startTurnCountdown(turnIdx);
+              }
+            },
+          });
+        } else if (STAFF_AUDIO) {
+          playFile(STAFF_AUDIO, {
+            muted: false,
+            onEnded: () => {
+              clearStaffHighlights();
+              if (challengeState === "staff") {
+                startTurnCountdown(turnIdx);
+              }
+            },
+          });
+        }
+      }
+
       startChallengeBtn.addEventListener("click", () => {
         loopingId = null;
         document.querySelectorAll(".loop-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));
         stopAllAudio();
         modelAnswerBlock.classList.remove("is-revealed", "is-active");
-        challengeState = "staff";
-        setPovState("staff", { keepVideoPlaying: true });
+        if (staffReplyBlock) staffReplyBlock.classList.remove("is-shown", "is-active");
+        if (staffClosingBlock) staffClosingBlock.classList.remove("is-shown", "is-active");
         challengeBtnLabel.textContent = "Restart Challenge";
-        staffPromptBlock.classList.add("is-active");
-
-        if (povVideo) {
-          playNativePovVideo({
-            pauseAtSpeechEnd: false,
-            onSpeechEnd: () => {
-              staffPromptBlock.classList.remove("is-active");
-              if (challengeState === "staff") {
-                startCountdown();
-              }
-            },
-          });
-        } else if (STAFF_AUDIO) {
-          playFile(STAFF_AUDIO, {
-            muted: false,
-            onEnded: () => {
-              staffPromptBlock.classList.remove("is-active");
-              if (challengeState === "staff") {
-                startCountdown();
-              }
-            },
-          });
-        }
+        runTurnStaffSpeech(0);
       });
 
       skipCountdownBtn.addEventListener("click", () => {
-        if (challengeState === "countdown") {
-          revealModelAnswer();
+        if (challengeState !== "countdown") return;
+        if (currentTurnIdx + 1 < TURNS.length) {
+          runTurnStaffSpeech(currentTurnIdx + 1);
+        } else {
+          runStaffClosingAndFinish();
         }
       });
 
-      replayStaffBtn.addEventListener("click", () => {
-        const wasDone = challengeState === "done";
-        stopAllAudio();
-        setPovState("staff", { keepVideoPlaying: true });
-        staffPromptBlock.classList.add("is-active");
-        if (povVideo) {
-          playNativePovVideo({
-            pauseAtSpeechEnd: true,
-            onSpeechEnd: () => {
-              staffPromptBlock.classList.remove("is-active");
-              setPovState(wasDone ? "done" : "idle");
-            },
-          });
-        } else if (STAFF_AUDIO) {
-          playFile(STAFF_AUDIO, {
+      // Individual Staff segment replay buttons (Turn 1 / Turn 2 / Closing)
+      document.querySelectorAll("[data-staff-segment]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const segIdx = parseInt(btn.getAttribute("data-staff-segment"), 10);
+          const wasDone = challengeState === "done";
+          stopAllAudio();
+          const seg = segIdx === 0
+            ? { start: TURNS[0].staffStart, end: TURNS[0].speechEnd, block: staffPromptBlock }
+            : segIdx === 1
+              ? { start: TURNS[1].staffStart, end: TURNS[1].speechEnd, block: staffReplyBlock }
+              : { start: CLOSING_TURN.staffStart, end: CLOSING_TURN.speechEnd, block: staffClosingBlock };
+          if (seg.block) seg.block.classList.add("is-shown", "is-active");
+          setPovState("staff", { keepVideoPlaying: true });
+          if (povVideo) {
+            playPovSegment({
+              startSec: seg.start,
+              endSec: seg.end,
+              pauseAtEnd: true,
+              onReachedEnd: () => {
+                clearStaffHighlights();
+                setPovState(wasDone ? "done" : "idle");
+              },
+            });
+          }
+        });
+      });
+
+      // Individual Model Answer replay buttons (Turn 1: c1_model.mp3 / Turn 2: d3.mp3)
+      document.querySelectorAll("[data-model-audio]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const audioSrc = btn.getAttribute("data-model-audio");
+          const wasDone = challengeState === "done";
+          stopAllAudio();
+          setPovState("model");
+          modelAnswerBlock.classList.add("is-revealed", "is-active");
+          playFile(audioSrc, {
             muted: false,
             onEnded: () => {
-              staffPromptBlock.classList.remove("is-active");
+              modelAnswerBlock.classList.remove("is-active");
+              challengeState = wasDone ? "done" : challengeState;
               setPovState(wasDone ? "done" : "idle");
             },
           });
-        }
-      });
-
-      replayModelBtn.addEventListener("click", () => {
-        const wasDone = challengeState === "done";
-        stopAllAudio();
-        setPovState("model");
-        modelAnswerBlock.classList.add("is-revealed", "is-active");
-        playFile(MODEL_AUDIO, {
-          muted: false,
-          onEnded: () => {
-            modelAnswerBlock.classList.remove("is-active");
-            challengeState = wasDone ? "done" : challengeState;
-            setPovState(wasDone ? "done" : "idle");
-          },
         });
       });
     })();
